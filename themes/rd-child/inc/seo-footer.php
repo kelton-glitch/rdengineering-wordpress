@@ -105,7 +105,7 @@ add_action('kadence_before_footer', function () {
 		'quote' => 'Request a quote',
 		'quote_url' => home_url('/contact/'),
 	);
-	$phone = apply_filters('rd_phone', '+237695981047');
+	$phone = apply_filters('rd_phone', '+237655900902');
 	?>
 	<?php /* Compact footer: who we are, where to go, one way to reach us. Hours and the quote button live in the page CTA, the header and the mobile dock. */ ?>
 	<section class="rd-footer-contact rd-footer-contact--slim" aria-label="<?php echo esc_attr($t['title']); ?>">
