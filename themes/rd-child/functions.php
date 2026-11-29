@@ -114,8 +114,8 @@ add_filter('wp_lazy_loading_enabled', '__return_true');
  *  - Services sub-items get a desk icon and a one-line description (from the menu item's description field)
  */
 function rd_phone_parts() {
-	$tel = apply_filters('rd_phone', '+237695981047');
-	return array($tel, apply_filters('rd_phone_display', '+237 695 981 047'));
+	$tel = apply_filters('rd_phone', '+237655900902');
+	return array($tel, apply_filters('rd_phone_display', '+237 655 900 902'));
 }
 
 add_filter('wp_nav_menu_items', function ($items, $args) {
@@ -192,8 +192,8 @@ add_filter('kadence_entry_header_show', function ($show) {
 
 /** Mobile bar: call, WhatsApp, quote — icon + short label. */
 add_action('wp_footer', function () {
-	$phone    = apply_filters('rd_phone', '+237695981047');
-	$whatsapp = apply_filters('rd_whatsapp', '237695981047');
+	$phone    = apply_filters('rd_phone', '+237655900902');
+	$whatsapp = apply_filters('rd_whatsapp', '237655900902');
 	$quote    = apply_filters('rd_quote_url', home_url(rd_is_fr() ? '/fr/nous-contacter/' : '/contact/'));
 	$fr       = rd_is_fr();
 	?>

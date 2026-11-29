@@ -4,7 +4,7 @@ Theme URI:    https://rdengineeringsol.com
 Description:  Design system for RD Engineering Solution on top of Kadence: Guidelines v2 tokens, Field Report UX, accessibility and performance rules.
 Author:       RD Engineering Solution
 Template:     kadence
-Version:      0.3.3
+Version:      0.4.0
 Text Domain:  rd-child
 */
 
@@ -534,17 +534,116 @@ html[lang^="fr"] .rd-land__title {
 	max-width: 34ch;
 	letter-spacing: 0.005em;
 }
-.rd-land__title .rd-word {
-	display: inline-block; color: #fff; position: relative;
+.rd-land__title .rd-word,
+.rd-land__sub--lead .rd-word {
+	display: inline-block; color: inherit; position: relative;
 	background-image: linear-gradient(var(--rd-energy), var(--rd-energy));
 	background-size: 0% 0.12em; background-position: 0 100%; background-repeat: no-repeat;
 }
 .rd-land__sub { color: #fff; font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.28rem); font-weight: 400; line-height: 1.55; max-width: 34rem; margin: 0 0 1.75rem; opacity: 0.92; }
+.rd-land__sub--lead {
+	font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.03em;
+	font-size: clamp(1.15rem, 1rem + 0.8vw, 1.55rem); line-height: 1.2; opacity: 1; color: var(--rd-accent);
+}
+.rd-land__sub--lead .rd-word { color: var(--rd-accent); }
 .rd-land__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.rd-land__checks { list-style: none; margin: 1.35rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+.rd-land__checks li { display: flex; align-items: center; gap: 0.55rem; margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.92); }
+.rd-land__checks .rd-ico { color: var(--rd-energy); flex-shrink: 0; }
 .rd-land__tagline {
-	margin: 2.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(22, 196, 214, 0.45);
-	font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em;
-	font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem); line-height: 1; color: var(--rd-accent);
+	margin: auto 0 0; padding-top: 1.25rem; border-top: 1px solid rgba(22, 196, 214, 0.45);
+	font-family: Georgia, "Times New Roman", serif; font-style: italic; text-transform: none; letter-spacing: 0;
+	font-size: clamp(1.15rem, 1rem + 0.7vw, 1.55rem); line-height: 1.35; color: #fff; font-weight: 400;
+}
+.rd-mark { color: var(--rd-energy); font-style: italic; }
+.rd-land__stats--strip { grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
+.rd-land__stats--strip li { padding: 0.35rem 0 0.35rem 1rem; }
+.rd-land__stat-label {
+	display: block; margin-top: 0.2rem; font-family: var(--rd-head); text-transform: uppercase;
+	letter-spacing: 0.06em; font-size: 0.95rem; color: var(--rd-primary-dark); font-weight: 700;
+}
+.rd-land__lead { max-width: 48rem; margin: 0 0 1.75rem; color: var(--rd-muted); line-height: 1.55; }
+.rd-metiers { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
+.rd-metier {
+	background: #fff; border: 1px solid var(--rd-line); border-top: 4px solid var(--rd-primary);
+	padding: 1.5rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: 0.85rem;
+}
+.rd-metier--works { border-top-color: var(--rd-energy); background: var(--rd-primary-dark); color: #fff; }
+.rd-metier--works h3, .rd-metier--works p, .rd-metier--works strong { color: #fff; }
+.rd-metier--works .rd-metier__txt { color: rgba(255,255,255,0.82); }
+.rd-metier--works .rd-metier__ico { color: var(--rd-energy); }
+.rd-metier__badge {
+	display: inline-block; align-self: flex-start; margin: 0; padding: 0.35rem 0.65rem;
+	font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem;
+	background: var(--rd-mist); color: var(--rd-primary); border: 0;
+}
+.rd-metier__badge--energy { background: var(--rd-energy); color: var(--rd-primary-dark); }
+.rd-metier h3 { margin: 0; font-family: var(--rd-head); text-transform: uppercase; font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.05; }
+.rd-metier > p { margin: 0; max-width: 40rem; }
+.rd-metier__list { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.85rem; }
+.rd-metier__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; margin: 0; align-items: start; }
+.rd-metier__ico { color: var(--rd-primary); margin-top: 0.15rem; }
+.rd-metier__txt { display: block; margin-top: 0.2rem; font-size: 0.92rem; color: var(--rd-muted); line-height: 1.45; }
+.rd-metier__cta { margin: 0.75rem 0 0; }
+.rd-pair { display: grid; gap: 1rem; }
+.rd-pair__item { background: #fff; border-left: 3px solid var(--rd-primary); padding: 1.15rem 1.1rem; }
+.rd-pair__ico { display: inline-flex; color: var(--rd-primary); margin-bottom: 0.45rem; }
+.rd-pair__item h3 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+.rd-pair__item p { margin: 0; color: var(--rd-muted); }
+.rd-text-link { font-weight: 600; text-decoration: none; }
+.rd-text-link:hover { text-decoration: underline; }
+.rd-band { background: var(--rd-primary-dark); color: #fff; padding: 3.25rem 1rem; }
+.rd-band__line {
+	margin: 0 0 1rem; font-family: Georgia, "Times New Roman", serif; font-style: italic;
+	font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.2rem); line-height: 1.25; max-width: 28rem;
+}
+.rd-band__body { margin: 0 0 1.5rem; max-width: 40rem; opacity: 0.92; line-height: 1.55; }
+.rd-sectors { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.rd-sectors li {
+	margin: 0; padding: 1.2rem 1rem; border-top: 3px solid var(--rd-primary); background: var(--rd-mist);
+	display: flex; flex-direction: column; gap: 0.4rem;
+}
+.rd-sectors__ico { color: var(--rd-primary); }
+.rd-sectors strong { font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.03em; font-size: 1.2rem; }
+.rd-sectors span { color: var(--rd-muted); font-size: 0.95rem; line-height: 1.45; }
+.rd-paths { display: grid; gap: 1.25rem; }
+.rd-path { background: #fff; border: 1px solid var(--rd-line); padding: 1.35rem 1.15rem; }
+.rd-path h3 { margin: 0 0 0.85rem; font-family: var(--rd-head); text-transform: uppercase; font-size: 1.35rem; }
+.rd-path__steps {
+	list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.15rem; align-items: center;
+}
+.rd-path__steps li {
+	margin: 0; padding: 0.4rem 0.65rem; background: var(--rd-mist); font-family: var(--rd-head);
+	text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; color: var(--rd-primary-dark);
+}
+.rd-path__steps li:not(:last-child)::after {
+	content: "→"; margin-left: 0.45rem; color: var(--rd-primary); font-weight: 700;
+}
+.rd-path p { margin: 0; color: var(--rd-muted); }
+.rd-refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.rd-refs li { margin: 0; padding: 1.25rem 1.1rem; background: var(--rd-mist); border-left: 3px solid var(--rd-energy); }
+.rd-refs__tag {
+	margin: 0 0 0.45rem; font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em;
+	font-size: 0.78rem; color: var(--rd-primary);
+}
+.rd-refs h3 { margin: 0 0 0.55rem; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.2; }
+.rd-refs p { margin: 0; color: var(--rd-muted); }
+.rd-expertise { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.rd-expertise li { margin: 0; display: grid; gap: 0.35rem; color: #fff; }
+.rd-expertise__ico { color: var(--rd-energy); }
+.rd-expertise strong { font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.15rem; }
+.rd-expertise span { opacity: 0.9; line-height: 1.45; max-width: 28rem; }
+@media (min-width: 700px) {
+	.rd-land__stats--strip { grid-template-columns: repeat(4, 1fr); }
+	.rd-metiers { grid-template-columns: 1fr 1fr; }
+	.rd-pair { grid-template-columns: 1fr 1fr; }
+	.rd-sectors { grid-template-columns: repeat(2, 1fr); }
+	.rd-paths { grid-template-columns: 1fr 1fr; }
+	.rd-refs { grid-template-columns: repeat(3, 1fr); }
+	.rd-expertise { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1000px) {
+	.rd-sectors { grid-template-columns: repeat(3, 1fr); }
 }
 .rd-land__cta .rd-btn { min-height: 56px; padding-inline: 1.75rem; }
 .rd-land__primary { background: #FFB81C; border-color: #FFB81C; color: #061B3A !important; }
@@ -740,7 +839,8 @@ html[lang^="fr"] .rd-land__title {
 @media (prefers-reduced-motion: no-preference) {
 	.rd-land__flow { animation: rd-flow-drift 32s linear infinite; }
 	.rd-land h1, .rd-land__title { animation: rd-fade-up 0.55s cubic-bezier(0.22, 0.7, 0.2, 1) both; }
-	.rd-land__title .rd-word {
+	.rd-land__title .rd-word,
+	.rd-land__sub--lead .rd-word {
 		animation: rd-word-in 0.7s cubic-bezier(0.22, 0.7, 0.2, 1) both;
 		animation-delay: calc(0.14s + (var(--rd-i, 1) * 0.09s));
 	}
