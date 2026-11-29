@@ -20,7 +20,6 @@
 <link rel="preload" href="wp-content/themes/rd-child/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="wp-content/themes/rd-child/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 			<script>
-			/* First visit → French home. Choosing EN sets rd_lang=en and keeps the English root. */
 			(function () {
 				var params = new URLSearchParams(location.search);
 				if (params.get('lang') === 'en') {
@@ -68,7 +67,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='kadence-header-css' href='wp-content/themes/kadence/assets/css/header.min.css?ver=1795721133' media='all' />
 <link rel='stylesheet' id='kadence-content-css' href='wp-content/themes/kadence/assets/css/content.min.css?ver=1795721133' media='all' />
 <link rel='stylesheet' id='kadence-footer-css' href='wp-content/themes/kadence/assets/css/footer.min.css?ver=1795721133' media='all' />
-<link rel='stylesheet' id='rd-child-css' href='wp-content/themes/rd-child/style.css?ver=1795918318' media='all' />
+<link rel='stylesheet' id='rd-child-css' href='wp-content/themes/rd-child/style.css?ver=1795933833' media='all' />
 <link rel='stylesheet' id='kadence-polylang-css' href='wp-content/themes/kadence/assets/css/polylang.min.css?ver=1.6.0' media='all' />
 <link rel="https://api.w.org/" href="wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="wp-json/wp/v2/pages/17" /><link rel="canonical" href="./" />
 <link rel="icon" href="wp-content/uploads/2026/11/site-icon-150x150.png" sizes="32x32" />
@@ -207,12 +206,47 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 									<p class="rd-land__tagline">The <span class="rd-mark">rigour</span> of study, the <span class="rd-mark">solidity</span> of the works.</p>
 							</div>
 		</div>
-				<div class="rd-land__photo" data-rd-hero-process data-rd-hero-static>
-							<figure class="rd-land__slide is-active" data-cap="Borehole drilling">
-					<img class="rd-land__img" src="wp-content/themes/rd-child/img/hero-drilling.jpg" width="700" height="938" alt="Driller operating a borehole drilling rig" fetchpriority="high" decoding="async">
+				<div class="rd-land__photo" data-rd-hero-process>
+							<figure class="rd-land__slide is-active" data-cap="Water treatment unit check">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/hero-ingenieur-inspection.jpg" width="1280" height="1280" alt="R&amp;D engineer in PPE inspecting a water treatment unit" fetchpriority="high" decoding="async">
 				</figure>
-										<span class="rd-hero__cap" data-rd-hero-cap>Borehole drilling</span>
-								</div>
+							<figure class="rd-land__slide" data-cap="Control panel setup">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/tableau-commande-rd.jpg" width="468" height="1040" alt="Technician configuring a control screen in company PPE" loading="lazy" decoding="async">
+				</figure>
+							<figure class="rd-land__slide" data-cap="Stainless reservoir assembly">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Technician fitting the lid of a stainless reservoir" loading="lazy" decoding="async">
+				</figure>
+							<figure class="rd-land__slide" data-cap="Membrane filtration setup">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/reglage-filtration-membranaire.jpg" width="468" height="1040" alt="Technician adjusting valves on a membrane filtration unit" loading="lazy" decoding="async">
+				</figure>
+							<figure class="rd-land__slide" data-cap="Pre-commissioning checks">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/bureau-etudes-controle.jpg" width="1280" height="1280" alt="Engineer checking a filtration installation with a control notebook" loading="lazy" decoding="async">
+				</figure>
+							<figure class="rd-land__slide" data-cap="Pollution control: effluent analysis">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/pollution-analyse-echantillon.jpg" width="825" height="1100" alt="Technician in protective gear analysing an effluent sample" loading="lazy" decoding="async">
+				</figure>
+							<figure class="rd-land__slide" data-cap="In the lab: reviewing results">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="608" height="1080" alt="Two lab team members reviewing results" loading="lazy" decoding="async">
+				</figure>
+							<figure class="rd-land__slide" data-cap="Activated-carbon filtration">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1080" height="1080" alt="Activated-carbon cartridges in a stainless filter" loading="lazy" decoding="async">
+				</figure>
+							<figure class="rd-land__slide" data-cap="Equipped and trained teams">
+					<img class="rd-land__img" src="wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="720" height="1280" alt="R&amp;D Engineering Solutions team member in PPE" loading="lazy" decoding="async">
+				</figure>
+										<span class="rd-hero__cap" data-rd-hero-cap>Water treatment unit check</span>
+										<div class="rd-land__process" role="group" aria-label="What we do">
+											<button type="button" class="rd-land__dot is-active" data-rd-hero-dot aria-label="Water treatment unit check" aria-current="true"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="Control panel setup" aria-current="false"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="Stainless reservoir assembly" aria-current="false"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="Membrane filtration setup" aria-current="false"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="Pre-commissioning checks" aria-current="false"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="Pollution control: effluent analysis" aria-current="false"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="In the lab: reviewing results" aria-current="false"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="Activated-carbon filtration" aria-current="false"></button>
+											<button type="button" class="rd-land__dot" data-rd-hero-dot aria-label="Equipped and trained teams" aria-current="false"></button>
+									</div>
+					</div>
 	</section>
 
 	<section class="rd-section rd-section--tight rd-reveal" id="stats" aria-label="Key figures">
@@ -246,6 +280,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		<div class="rd-container">
 			<div class="rd-head"><p class="rd-index">01</p><p class="rd-eyebrow">Two lines, one engineering standard</p><h2>Trust us with engineering, works — or both, on separate projects.</h2></div>			<div class="rd-metiers">
 				<article class="rd-metier">
+					<figure class="rd-metier__pic"><img class="rd-metier__img" src="wp-content/themes/rd-child/img/site/bureau-etudes-controle.jpg" width="1280" height="1280" alt="Engineer checking a filtration installation with a control notebook" loading="lazy" decoding="async"></figure>
 					<p class="rd-metier__badge">Engineering office</p>
 					<h3>Engineering and advice</h3>
 					<p>Independent engineering beside you — from the first study to works handover.</p>
@@ -274,6 +309,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					<p class="rd-metier__cta"><a class="rd-btn rd-btn--ico" href="services/engineering-services/"><svg class="rd-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/></svg><span>Request an engineering proposal</span></a></p>
 				</article>
 				<article class="rd-metier rd-metier--works">
+					<figure class="rd-metier__pic"><img class="rd-metier__img" src="wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Technician fitting the lid of a stainless reservoir" loading="lazy" decoding="async"></figure>
 					<p class="rd-metier__badge rd-metier__badge--energy">Works</p>
 					<h3>Works and construction</h3>
 					<p>Works delivered by a contractor that thinks like an engineer — to your drawings, or design–build.</p>
@@ -309,7 +345,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					<h3>Our independence rule</h3>
 					<p>On the same project we act either as engineering office or as works contractor — never both. We never supervise or take over our own works.</p>
 				</div>
-				<div class="rd-pair__item">
+				<div class="rd-pair__item rd-pair__item--media">
+					<figure class="rd-pair__pic"><img class="rd-pair__img" src="wp-content/themes/rd-child/img/site/labo-protocoles-prelevement.jpg" width="608" height="1080" alt="Lab team reviewing sampling protocols" loading="lazy" decoding="async"></figure>
 					<span class="rd-pair__ico" aria-hidden="true"><svg class="rd-ico" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6M10 3.5v5L5.5 18a3 3 0 0 0 2.6 4.5h8a3 3 0 0 0 2.6-4.5L14 8.5v-5"/></svg></span>
 					<h3>Integrated water analysis laboratory</h3>
 					<p>Physico-chemical and microbiological analyses support both lines — studies, commissioning tests and follow-up.</p>
@@ -408,12 +445,52 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						<p>Boreholes, kiosks, networks and treatment — designed, built, rehabilitated and improved to last.</p>
 					</li>
 							</ul>
+			<ul class="rd-shots" aria-label="Teams in the field">
+									<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1080" height="1080" alt="Activated-carbon filtration cartridges" loading="lazy" decoding="async"><span>Activated-carbon filtration cartridges</span></li>
+									<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-montage.jpg" width="1280" height="1280" alt="Technician assembling stainless treatment parts" loading="lazy" decoding="async"><span>Technician assembling stainless treatment parts</span></li>
+									<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="720" height="1280" alt="Field team member in PPE" loading="lazy" decoding="async"><span>Field team member in PPE</span></li>
+									<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="608" height="1080" alt="Laboratory team reviewing results" loading="lazy" decoding="async"><span>Laboratory team reviewing results</span></li>
+							</ul>
 		</div>
 	</section>
 
-	<section class="rd-band rd-band--expertise rd-reveal" id="expertise">
+	<section class="rd-section rd-section--mist rd-reveal" id="experts">
 		<div class="rd-container">
-			<ul class="rd-expertise">
+			<div class="rd-head"><p class="rd-index">05</p><p class="rd-eyebrow">Experts</p><h2>The engineers behind every work.</h2></div>			<ul class="rd-team">
+									<li class="rd-reveal" style="--rd-stagger: 0">
+						<figure class="rd-team__pic"><img class="rd-team__img" src="wp-content/themes/rd-child/img/site/christian-ngang.jpg" width="1000" height="1250" alt="Portrait of Ngang Christian Fru" loading="lazy" decoding="async"></figure>
+						<div class="rd-team__body">
+							<strong>Ngang Christian Fru</strong>
+							<span class="rd-team__role">Founder · Water, sanitation and health engineer</span>
+							<span class="rd-team__line">10+ years of infrastructure engineering across Central, West and East Africa; Chevening scholar (University of Leeds).</span>
+						</div>
+					</li>
+									<li class="rd-reveal" style="--rd-stagger: 1">
+						<figure class="rd-team__pic"><img class="rd-team__img" src="wp-content/themes/rd-child/img/site/patrick-lazo-bahati.jpg" width="432" height="432" alt="Portrait of Patrick Lazo Bahati" loading="lazy" decoding="async"></figure>
+						<div class="rd-team__body">
+							<strong>Patrick Lazo Bahati</strong>
+							<span class="rd-team__role">Architect · Humanitarian and WASH infrastructure</span>
+							<span class="rd-team__line">Project leadership for WASH and humanitarian works: quality, international standards and local realities.</span>
+						</div>
+					</li>
+									<li class="rd-reveal" style="--rd-stagger: 2">
+						<figure class="rd-team__pic"><img class="rd-team__img" src="wp-content/themes/rd-child/img/site/guylain-ntumba.jpg" width="247" height="298" alt="Portrait of Guylain Ntumba Paswanzambi" loading="lazy" decoding="async"></figure>
+						<div class="rd-team__body">
+							<strong>Guylain Ntumba Paswanzambi</strong>
+							<span class="rd-team__role">Civil engineer · Hydraulics and works supervision</span>
+							<span class="rd-team__line">Design, sizing and bills of quantities for WASH works, then on-site construction supervision.</span>
+						</div>
+					</li>
+									<li class="rd-reveal" style="--rd-stagger: 3">
+						<figure class="rd-team__pic"><img class="rd-team__img" src="wp-content/themes/rd-child/img/site/pamelo-malengera.jpg" width="789" height="1000" alt="Portrait of Pamelo Mulindwa Malengera" loading="lazy" decoding="async"></figure>
+						<div class="rd-team__body">
+							<strong>Pamelo Mulindwa Malengera</strong>
+							<span class="rd-team__role">Hydraulic engineer · Design and WASH estimates</span>
+							<span class="rd-team__line">Drawings, bills of quantities and execution schedules for WASH, shelter and health infrastructure, then site follow-up.</span>
+						</div>
+					</li>
+							</ul>
+			<ul class="rd-expertise rd-expertise--light">
 									<li>
 						<span class="rd-expertise__ico" aria-hidden="true"><svg class="rd-ico" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3z"/><path d="M21 5h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8z"/></svg></span>
 						<strong>Specialised training</strong>

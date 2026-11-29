@@ -4,7 +4,7 @@ Theme URI:    https://rdengineeringsol.com
 Description:  Design system for RD Engineering Solution on top of Kadence: Guidelines v2 tokens, Field Report UX, accessibility and performance rules.
 Author:       RD Engineering Solution
 Template:     kadence
-Version:      0.4.0
+Version:      0.4.1
 Text Domain:  rd-child
 */
 
@@ -566,8 +566,16 @@ html[lang^="fr"] .rd-land__title {
 .rd-metiers { display: grid; gap: 1.25rem; margin-bottom: 2rem; }
 .rd-metier {
 	background: #fff; border: 1px solid var(--rd-line); border-top: 4px solid var(--rd-primary);
-	padding: 1.5rem 1.25rem 1.35rem; display: flex; flex-direction: column; gap: 0.85rem;
+	padding: 0 0 1.35rem; display: flex; flex-direction: column; gap: 0.85rem; overflow: hidden;
 }
+.rd-metier__pic { margin: 0 0 0.15rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--rd-mist); }
+.rd-metier__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rd-metier > .rd-metier__badge,
+.rd-metier > h3,
+.rd-metier > p,
+.rd-metier > .rd-metier__list,
+.rd-metier > .rd-metier__cta { margin-inline: 1.25rem; }
+.rd-metier > .rd-metier__badge { margin-top: 0.25rem; }
 .rd-metier--works { border-top-color: var(--rd-energy); background: var(--rd-primary-dark); color: #fff; }
 .rd-metier--works h3, .rd-metier--works p, .rd-metier--works strong { color: #fff; }
 .rd-metier--works .rd-metier__txt { color: rgba(255,255,255,0.82); }
@@ -587,9 +595,28 @@ html[lang^="fr"] .rd-land__title {
 .rd-metier__cta { margin: 0.75rem 0 0; }
 .rd-pair { display: grid; gap: 1rem; }
 .rd-pair__item { background: #fff; border-left: 3px solid var(--rd-primary); padding: 1.15rem 1.1rem; }
+.rd-pair__item--media { display: grid; gap: 0.65rem; }
+.rd-pair__pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--rd-mist); }
+.rd-pair__img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: 50% 20%; }
 .rd-pair__ico { display: inline-flex; color: var(--rd-primary); margin-bottom: 0.45rem; }
 .rd-pair__item h3 { margin: 0 0 0.45rem; font-size: 1.15rem; }
 .rd-pair__item p { margin: 0; color: var(--rd-muted); }
+.rd-shots { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.85rem; grid-template-columns: 1fr 1fr; }
+.rd-shots li { margin: 0; display: grid; gap: 0.4rem; }
+.rd-shots__img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.rd-shots span { font-size: 0.85rem; color: var(--rd-muted); line-height: 1.35; }
+.rd-team { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1.25rem; }
+.rd-team li { margin: 0; display: grid; gap: 0.85rem; background: #fff; border: 1px solid var(--rd-line); padding: 0 0 1.1rem; overflow: hidden; }
+.rd-team__pic { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--rd-mist); }
+.rd-team__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
+.rd-team__body { display: grid; gap: 0.3rem; padding: 0 1rem; }
+.rd-team__body strong { font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.03em; font-size: 1.15rem; }
+.rd-team__role { font-weight: 600; color: var(--rd-primary); font-size: 0.92rem; }
+.rd-team__line { color: var(--rd-muted); font-size: 0.92rem; line-height: 1.45; }
+.rd-expertise--light { color: var(--rd-ink); }
+.rd-expertise--light li { color: var(--rd-ink); }
+.rd-expertise--light .rd-expertise__ico { color: var(--rd-primary); }
+.rd-expertise--light span { opacity: 1; color: var(--rd-muted); }
 .rd-text-link { font-weight: 600; text-decoration: none; }
 .rd-text-link:hover { text-decoration: underline; }
 .rd-band { background: var(--rd-primary-dark); color: #fff; padding: 3.25rem 1rem; }
@@ -641,9 +668,12 @@ html[lang^="fr"] .rd-land__title {
 	.rd-paths { grid-template-columns: 1fr 1fr; }
 	.rd-refs { grid-template-columns: repeat(3, 1fr); }
 	.rd-expertise { grid-template-columns: repeat(3, 1fr); }
+	.rd-shots { grid-template-columns: repeat(4, 1fr); }
+	.rd-team { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1000px) {
 	.rd-sectors { grid-template-columns: repeat(3, 1fr); }
+	.rd-team { grid-template-columns: repeat(4, 1fr); }
 }
 .rd-land__cta .rd-btn { min-height: 56px; padding-inline: 1.75rem; }
 .rd-land__primary { background: #FFB81C; border-color: #FFB81C; color: #061B3A !important; }

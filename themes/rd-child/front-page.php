@@ -115,6 +115,50 @@ $expertise = array(
 	array('users', $t('Multilingual teams', 'Équipes multilingues'), $t('We work in French, English and Swahili across the continent.', 'Nous travaillons en français, anglais et swahili sur tout le continent.')),
 );
 
+$site_dir = trailingslashit(get_stylesheet_directory()) . 'img/site/';
+$site_uri = trailingslashit(get_stylesheet_directory_uri()) . 'img/site/';
+$site_img = function ($file, $alt, $class = '') use ($site_dir, $site_uri) {
+	if (!file_exists($site_dir . $file)) {
+		return '';
+	}
+	list($w, $h) = @getimagesize($site_dir . $file) ?: array(800, 800);
+	return '<img' . ($class ? ' class="' . esc_attr($class) . '"' : '') . ' src="' . esc_url($site_uri . $file) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr($alt) . '" loading="lazy" decoding="async">';
+};
+
+$experts = array(
+	array(
+		'file'  => 'christian-ngang.jpg',
+		'name'  => 'Ngang Christian Fru',
+		'role'  => $t('Founder · Water, sanitation and health engineer', 'Fondateur · Ingénieur eau, assainissement et santé'),
+		'line'  => $t('10+ years of infrastructure engineering across Central, West and East Africa; Chevening scholar (University of Leeds).', 'Plus de 10 ans d’ingénierie et de projets d’infrastructures en Afrique centrale, de l’Ouest et de l’Est ; boursier Chevening (Université de Leeds).'),
+	),
+	array(
+		'file'  => 'patrick-lazo-bahati.jpg',
+		'name'  => 'Patrick Lazo Bahati',
+		'role'  => $t('Architect · Humanitarian and WASH infrastructure', 'Architecte · Infrastructures humanitaires et EAH'),
+		'line'  => $t('Project leadership for WASH and humanitarian works: quality, international standards and local realities.', 'Pilotage de projets EAH et d’infrastructures humanitaires : qualité des ouvrages, normes internationales et adaptation aux réalités locales.'),
+	),
+	array(
+		'file'  => 'guylain-ntumba.jpg',
+		'name'  => 'Guylain Ntumba Paswanzambi',
+		'role'  => $t('Civil engineer · Hydraulics and works supervision', 'Ingénieur BTP · Hydraulique et supervision des travaux'),
+		'line'  => $t('Design, sizing and bills of quantities for WASH works, then on-site construction supervision.', 'Conception, dimensionnement et devis des ouvrages EAH, puis supervision de leur construction sur le terrain.'),
+	),
+	array(
+		'file'  => 'pamelo-malengera.jpg',
+		'name'  => 'Pamelo Mulindwa Malengera',
+		'role'  => $t('Hydraulic engineer · Design and WASH estimates', 'Ingénieur hydraulicien · Conception et devis EAH'),
+		'line'  => $t('Drawings, bills of quantities and execution schedules for WASH, shelter and health infrastructure, then site follow-up.', 'Plans, devis quantitatifs et plannings d’exécution des ouvrages EAH, abris et infrastructures de santé, puis suivi de chantier.'),
+	),
+);
+
+$field_shots = array(
+	array('terrain-filtres-charbon.jpg', $t('Activated-carbon filtration cartridges', 'Cartouches de filtration au charbon actif')),
+	array('terrain-montage.jpg', $t('Technician assembling stainless treatment parts', 'Technicien assemblant une pièce inox d’une unité de traitement')),
+	array('terrain-equipe-rd.jpg', $t('Field team member in PPE', 'Membre de l’équipe en tenue de sécurité sur chantier')),
+	array('labo-equipe-analyse.jpg', $t('Laboratory team reviewing results', 'Équipe du laboratoire échangeant sur des résultats')),
+);
+
 $head = function ($num, $eyebrow, $title) {
 	echo '<div class="rd-head"><p class="rd-index">' . esc_html($num) . '</p><p class="rd-eyebrow">' . esc_html($eyebrow) . '</p><h2>' . esc_html($title) . '</h2></div>';
 };
@@ -165,51 +209,64 @@ get_header();
 			</div>
 		</div>
 		<?php
-		$upload    = wp_upload_dir();
-		$up_base   = trailingslashit($upload['basedir']) . '2026/11/';
-		$up_url    = trailingslashit($upload['baseurl']) . '2026/11/';
-		$theme_img = trailingslashit(get_stylesheet_directory()) . 'img/';
-		$theme_uri = trailingslashit(get_stylesheet_directory_uri()) . 'img/';
-
 		$hero_slides = array(
 			array(
-				'file'  => 'hero-drilling.jpg',
-				'theme' => true,
-				'w'     => 700,
-				'h'     => 938,
-				'cap'   => $t('Borehole drilling', 'Forage'),
-				'alt'   => $t('Driller operating a borehole drilling rig', 'Foreur actionnant une foreuse de forage'),
-			),
-			array(
-				'file' => 'engineering-768x768.webp',
+				'file' => 'hero-ingenieur-inspection.jpg',
 				'cap'  => $t('Water treatment unit check', 'Contrôle d’une unité de traitement d’eau'),
-				'alt'  => $t('Engineer checking a water treatment unit', 'Ingénieur contrôlant une unité de traitement d’eau'),
+				'alt'  => $t('R&D engineer in PPE inspecting a water treatment unit', 'Ingénieur R&D, casque et gilet, contrôlant une unité de traitement d’eau'),
 			),
 			array(
-				'file' => 'laboratory-768x768.webp',
-				'cap'  => $t('Membrane filtration setup', 'Réglage de la filtration membranaire'),
-				'alt'  => $t('Laboratory technicians testing water samples', 'Techniciens de laboratoire analysant des échantillons d’eau'),
+				'file' => 'tableau-commande-rd.jpg',
+				'cap'  => $t('Control panel setup', 'Paramétrage du tableau de commande'),
+				'alt'  => $t('Technician configuring a control screen in company PPE', 'Technicien R&D paramétrant un écran de commande'),
 			),
 			array(
-				'file' => 'products-768x768.webp',
+				'file' => 'travaux-reservoir.jpg',
 				'cap'  => $t('Stainless reservoir assembly', 'Montage des réservoirs inox'),
-				'alt'  => $t('Water treatment products and kits', 'Produits et kits de traitement d’eau'),
+				'alt'  => $t('Technician fitting the lid of a stainless reservoir', 'Technicien montant le couvercle d’un réservoir inox'),
 			),
 			array(
-				'file' => 'training-768x768.webp',
+				'file' => 'reglage-filtration-membranaire.jpg',
+				'cap'  => $t('Membrane filtration setup', 'Réglage de la filtration membranaire'),
+				'alt'  => $t('Technician adjusting valves on a membrane filtration unit', 'Technicien réglant les vannes d’une unité de filtration membranaire'),
+			),
+			array(
+				'file' => 'bureau-etudes-controle.jpg',
 				'cap'  => $t('Pre-commissioning checks', 'Vérification avant mise en service'),
-				'alt'  => $t('Training session in progress', 'Session de formation en cours'),
+				'alt'  => $t('Engineer checking a filtration installation with a control notebook', 'Ingénieur vérifiant une installation de filtration, carnet de contrôle en main'),
+			),
+			array(
+				'file' => 'pollution-analyse-echantillon.jpg',
+				'cap'  => $t('Pollution control: effluent analysis', 'Contrôle de la pollution : analyse d’effluents'),
+				'alt'  => $t('Technician in protective gear analysing an effluent sample', 'Technicienne en tenue de protection analysant un échantillon d’effluent'),
+			),
+			array(
+				'file' => 'labo-equipe-analyse.jpg',
+				'cap'  => $t('In the lab: reviewing results', 'Au laboratoire : revue des résultats d’analyse'),
+				'alt'  => $t('Two lab team members reviewing results', 'Deux membres de l’équipe en blouse de laboratoire échangeant sur des résultats'),
+			),
+			array(
+				'file' => 'terrain-filtres-charbon.jpg',
+				'cap'  => $t('Activated-carbon filtration', 'Filtration au charbon actif'),
+				'alt'  => $t('Activated-carbon cartridges in a stainless filter', 'Cartouches de filtration au charbon actif dans un filtre inox'),
+			),
+			array(
+				'file' => 'terrain-equipe-rd.jpg',
+				'cap'  => $t('Equipped and trained teams', 'Des équipes équipées et formées'),
+				'alt'  => $t('R&D Engineering Solutions team member in PPE', 'Membre de l’équipe R&D Engineering Solutions en tenue de sécurité'),
 			),
 		);
 
 		$slides_ready = array();
 		foreach ($hero_slides as $slide) {
-			$from_theme = !empty($slide['theme']);
-			$path       = $from_theme ? ($theme_img . $slide['file']) : ($up_base . $slide['file']);
+			$path = $site_dir . $slide['file'];
 			if (!file_exists($path)) {
 				continue;
 			}
-			$slide['src']   = $from_theme ? ($theme_uri . $slide['file']) : ($up_url . $slide['file']);
+			list($w, $h) = @getimagesize($path) ?: array(1280, 1280);
+			$slide['src'] = $site_uri . $slide['file'];
+			$slide['w']   = $w;
+			$slide['h']   = $h;
 			$slides_ready[] = $slide;
 		}
 		?>
@@ -251,6 +308,7 @@ get_header();
 			<?php $head('01', $t('Two lines, one engineering standard', 'Deux métiers, une même exigence d’ingénierie'), $t('Trust us with engineering, works — or both, on separate projects.', 'Confiez-nous l’ingénierie, les travaux — ou les deux, sur des projets distincts.')); ?>
 			<div class="rd-metiers">
 				<article class="rd-metier">
+					<figure class="rd-metier__pic"><?php echo $site_img('bureau-etudes-controle.jpg', $t('Engineer checking a filtration installation with a control notebook', 'Ingénieur vérifiant une installation de filtration, carnet de contrôle en main'), 'rd-metier__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
 					<p class="rd-metier__badge"><?php echo $e('Engineering office', 'Bureau d’études'); ?></p>
 					<h3><?php echo $e('Engineering and advice', 'Ingénierie et conseil'); ?></h3>
 					<p><?php echo $e('Independent engineering beside you — from the first study to works handover.', 'Une ingénierie indépendante à vos côtés — de la première étude à la réception des travaux.'); ?></p>
@@ -265,6 +323,7 @@ get_header();
 					<p class="rd-metier__cta"><a class="rd-btn rd-btn--ico" href="<?php echo $url($eng_path); ?>"><?php echo rd_icon('doc', array('size' => 18)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo $e('Request an engineering proposal', 'Demander une offre de prestation'); ?></span></a></p>
 				</article>
 				<article class="rd-metier rd-metier--works">
+					<figure class="rd-metier__pic"><?php echo $site_img('travaux-reservoir.jpg', $t('Technician fitting the lid of a stainless reservoir', 'Technicien montant le couvercle d’un réservoir inox'), 'rd-metier__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
 					<p class="rd-metier__badge rd-metier__badge--energy"><?php echo $e('Works', 'Travaux'); ?></p>
 					<h3><?php echo $e('Works and construction', 'Travaux et construction'); ?></h3>
 					<p><?php echo $e('Works delivered by a contractor that thinks like an engineer — to your drawings, or design–build.', 'Des ouvrages réalisés par une entreprise qui pense en ingénieur — selon vos plans, ou en conception-réalisation.'); ?></p>
@@ -286,7 +345,8 @@ get_header();
 					<h3><?php echo $e('Our independence rule', 'Notre règle d’indépendance'); ?></h3>
 					<p><?php echo $e('On the same project we act either as engineering office or as works contractor — never both. We never supervise or take over our own works.', 'Sur un même projet, nous intervenons soit comme bureau d’études, soit comme entreprise de travaux — jamais les deux. Nous ne contrôlons ni ne réceptionnons jamais nos propres ouvrages.'); ?></p>
 				</div>
-				<div class="rd-pair__item">
+				<div class="rd-pair__item rd-pair__item--media">
+					<figure class="rd-pair__pic"><?php echo $site_img('labo-protocoles-prelevement.jpg', $t('Lab team reviewing sampling protocols', 'Équipe du laboratoire consultant les protocoles de prélèvement'), 'rd-pair__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
 					<span class="rd-pair__ico" aria-hidden="true"><?php echo rd_icon('flask', array('size' => 28)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<h3><?php echo $e('Integrated water analysis laboratory', 'Laboratoire d’analyse de l’eau intégré'); ?></h3>
 					<p><?php echo $e('Physico-chemical and microbiological analyses support both lines — studies, commissioning tests and follow-up.', 'Nos analyses physico-chimiques et microbiologiques appuient les deux métiers — études, essais de mise en service et suivi.'); ?></p>
@@ -362,12 +422,30 @@ get_header();
 					</li>
 				<?php endforeach; ?>
 			</ul>
+			<ul class="rd-shots" aria-label="<?php echo esc_attr($t('Teams in the field', 'Nos équipes en action')); ?>">
+				<?php foreach ($field_shots as $shot) : ?>
+					<li><?php echo $site_img($shot[0], $shot[1], 'rd-shots__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html($shot[1]); ?></span></li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 	</section>
 
-	<section class="rd-band rd-band--expertise rd-reveal" id="expertise">
+	<section class="rd-section rd-section--mist rd-reveal" id="experts">
 		<div class="rd-container">
-			<ul class="rd-expertise">
+			<?php $head('05', $t('Experts', 'Experts'), $t('The engineers behind every work.', 'Les ingénieurs derrière chaque ouvrage.')); ?>
+			<ul class="rd-team">
+				<?php foreach ($experts as $i => $ex) : ?>
+					<li class="rd-reveal" style="--rd-stagger: <?php echo (int) $i; ?>">
+						<figure class="rd-team__pic"><?php echo $site_img($ex['file'], $t('Portrait of ', 'Portrait de ') . $ex['name'], 'rd-team__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
+						<div class="rd-team__body">
+							<strong><?php echo esc_html($ex['name']); ?></strong>
+							<span class="rd-team__role"><?php echo esc_html($ex['role']); ?></span>
+							<span class="rd-team__line"><?php echo esc_html($ex['line']); ?></span>
+						</div>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<ul class="rd-expertise rd-expertise--light">
 				<?php foreach ($expertise as $x) : ?>
 					<li>
 						<span class="rd-expertise__ico" aria-hidden="true"><?php echo rd_icon($x[0], array('size' => 26)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
