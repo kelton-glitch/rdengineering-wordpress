@@ -14,14 +14,16 @@ Authority: `PRODUCT.md` + `DESIGN.md`. Theme CSS: `themes/rd-child/style.css` on
 
 ## Owner must confirm before live cutover
 
-- [ ] WhatsApp available on +237 695 981 047 (or remove WhatsApp CTAs)
-- [ ] Contact Form 7 recipients: services@ / waterlab@ (and training@ / products@ as needed)
+- [ ] Confirm WhatsApp on primary +237 655 900 902 (site now uses it)
+- [ ] Contact Form 7 recipients: services@ / rd_waterlab@ (and training@ / products@ as needed)
 - [ ] Privacy page legal review
 - [ ] Supply verified metric figures **or** leave gaps
-- [ ] Real project photos to replace AI illustrations
+- [x] Real field/lab/team photos wired on home and service heroes (profile set)
+- [ ] Portraits for Ange Danielle Maguia Tonou and Kum Solange Mbong (initials placeholders for now)
 - [ ] License Deutschlander (optional) or keep Bebas permanently
 - [ ] Visual sign-off of http://127.0.0.1:8090/ and /fr/ at 390 and 1440
 - [ ] Explicit approval to switch live from LabtechCO + Elementor to Kadence + rd-child
+- [x] About page removed; experts live on home `#experts`
 
 ## Cutover notes
 
