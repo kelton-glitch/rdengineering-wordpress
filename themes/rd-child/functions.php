@@ -64,7 +64,23 @@ add_action('wp_body_open', function () {
  * When redirecting, force pll_language=fr so Polylang's earlier Set-Cookie:en on / does not cancel French-first.
  */
 add_action('template_redirect', function () {
-	if (is_admin() || wp_doing_ajax() || !function_exists('pll_home_url') || !is_front_page()) {
+	if (is_admin() || wp_doing_ajax()) {
+		return;
+	}
+
+	// About page removed: send bookmarks to the experts section on the home page.
+	$request = isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '';
+	$path = wp_parse_url($request, PHP_URL_PATH);
+	$path = is_string($path) ? untrailingslashit($path) : '';
+	if (preg_match('#/(?:fr/)?a-propos$#', $path) || preg_match('#/about$#', $path)) {
+		$target = (false !== strpos($path, '/fr/') || preg_match('#/fr/a-propos$#', $path))
+			? home_url('/fr/#experts')
+			: home_url('/#experts');
+		wp_safe_redirect($target, 301);
+		exit;
+	}
+
+	if (!function_exists('pll_home_url') || !is_front_page()) {
 		return;
 	}
 	if (function_exists('pll_current_language') && 'fr' === pll_current_language()) {

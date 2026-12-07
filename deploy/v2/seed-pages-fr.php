@@ -30,22 +30,26 @@ $GLOBALS['rd_todo']       = 'À compléter :';
  * Images (imported by the English seeder) with French alt text
  * ------------------------------------------------------------------------- */
 $img = array(
-	'hero'        => rd_find_image('hero.webp'),
-	'engineering' => rd_find_image('engineering.webp'),
-	'laboratory'  => rd_find_image('laboratory.webp'),
-	'training'    => rd_find_image('training.webp'),
-	'products'    => rd_find_image('products.webp'),
-	'team'        => rd_find_image('team-meeting.webp'),
-	'community'   => rd_find_image('community.webp'),
+	'hero'         => rd_find_image('bureau-etudes-controle.jpg'),
+	'engineering'  => rd_find_image('bureau-etudes-controle.jpg'),
+	'laboratory'   => rd_find_image('labo-equipe-analyse.jpg'),
+	'training'     => rd_find_image('terrain-equipe-rd.jpg'),
+	'products'     => rd_find_image('terrain-filtres-charbon.jpg'),
+	'works'        => rd_find_image('travaux-reservoir.jpg'),
+	'pollution1'   => rd_find_image('pollution-prelevement-effluent.jpg'),
+	'pollution2'   => rd_find_image('pollution-echantillon-effluent.jpg'),
+	'labProtocols' => rd_find_image('labo-protocoles-prelevement.jpg'),
 );
 $altFr = array(
-	'hero'        => 'Illustration : un ingénieur accroupi près d’un point d’eau à pompe manuelle, avec des enfants et des bidons d’eau à proximité',
-	'engineering' => 'Illustration : des ingénieurs devant des équipements de traitement de l’eau et des panneaux solaires dans une salle d’exposition',
-	'laboratory'  => 'Illustration : des techniciens de laboratoire en blouse blanche analysant des échantillons d’eau',
-	'training'    => 'Illustration : un technicien présente une pompe à eau solaire à un groupe de la communauté',
-	'products'    => 'Illustration : des produits de traitement de l’eau et des filtres sur une table devant un groupe de la communauté',
-	'team'        => 'Illustration : une réunion d’équipe avec une présentation sur des projets d’eau',
-	'community'   => 'Illustration : un site de traitement de l’eau alimenté par l’énergie solaire, avec des éoliennes et une communauté autour d’une pompe',
+	'hero'         => 'Ingénieur vérifiant une installation de filtration, carnet de contrôle en main',
+	'engineering'  => 'Ingénieur vérifiant une installation de filtration, carnet de contrôle en main',
+	'laboratory'   => 'Équipe du laboratoire échangeant sur des résultats d’analyse',
+	'training'     => 'Membre de l’équipe R&D Engineering Solutions en tenue de sécurité',
+	'products'     => 'Cartouches de filtration au charbon actif dans un filtre inox',
+	'works'        => 'Technicien montant le couvercle d’un réservoir inox',
+	'pollution1'   => 'Technicienne prélevant un échantillon d’effluent',
+	'pollution2'   => 'Technicienne tenant un flacon d’échantillon d’effluent',
+	'labProtocols' => 'Équipe du laboratoire consultant les protocoles de prélèvement',
 );
 $GLOBALS['rd_alt'] = array();
 foreach ($altFr as $k => $alt) {
@@ -66,19 +70,19 @@ $U = array(
 	'water-laboratory'     => '/fr/nos-services/laboratoire-eau/',
 	'professional-training' => '/fr/nos-services/formation-professionnelle/',
 	'products'             => '/fr/nos-services/produits/',
-	'about'                => '/fr/a-propos/',
 	'tenders'              => '/fr/appels-d-offres/',
 	'faq'                  => '/fr/foire-aux-questions/',
 	'contact'              => '/fr/nous-contacter/',
 	'privacy'              => '/fr/confidentialite/',
+	'experts'              => '/fr/#experts',
 );
 
-$cta = rd_btns(array(array('Demander un devis', $U['contact']), array('Appeler le +237 695 981 047', 'tel:+237695981047', true)));
+$cta = rd_btns(array(array('Demander un devis', $U['contact']), array('Appeler le +237 655 900 902', 'tel:+237655900902', true)));
 $serviceCards = array(
-	array('Services d’ingénierie', 'Conception, construction, installation, maintenance et conseil pour le traitement de l’eau, le génie civil et les systèmes industriels.', $U['engineering-services'], null, $img['engineering']),
-	array('Laboratoire d’analyse de l’eau', 'Analyses chimiques, physiques et microbiologiques de l’eau, avec prélèvement sur site si nécessaire.', $U['water-laboratory'], null, $img['laboratory']),
-	array('Formation professionnelle', 'Formation technique et professionnelle en ingénierie, analyse de laboratoire, gestion de projet, sécurité et utilisation d’équipements.', $U['professional-training'], null, $img['training']),
-	array('Produits', 'Équipements de traitement de l’eau, instruments d’analyse, kits de forage et d’analyse de l’eau, pièces détachées et consommables.', $U['products'], null, $img['products']),
+	array('Services d’ingénierie', 'Bureau d’études indépendant et entreprise de travaux pour l’eau, l’assainissement et l’énergie.', $U['engineering-services'], null, $img['engineering']),
+	array('Laboratoire d’analyse de l’eau', 'Laboratoire de contrôle de pollution agréé MINMIDT : physico-chimie, microbiologie et suivi d’effluents.', $U['water-laboratory'], null, $img['laboratory']),
+	array('Formation professionnelle', 'Formations courtes certifiantes avec AWA et RDWB — à Makepe, en ligne ou sur site.', $U['professional-training'], null, $img['training']),
+	array('Produits', 'Aquatabs, filtres, Mini RO, eau distillée, réactifs et équipements de laboratoire.', $U['products'], null, $img['products']),
 );
 
 /* ---------------------------------------------------------------------------
@@ -111,12 +115,8 @@ $pages['products'] = array('Produits', 'produits', 'services/products', 'service
 	'Équipements de traitement de l’eau, instruments d’analyse, kits de forage et d’analyse de l’eau, pièces détachées et consommables.',
 	$C['products']);
 
-$pages['about'] = array('À propos', 'a-propos', 'about', '', 'À propos | RD Engineering Solution',
-	'RD Engineering Solution est une entreprise d’ingénierie dans les domaines de l’eau, de l’assainissement et de l’énergie, basée à Bonassama-Douala, au Cameroun.',
-	$C['about']);
-
 $pages['tenders'] = array('Appels d’offres et marchés', 'appels-d-offres', 'tenders', '', 'Appels d’offres et marchés | RD Engineering Solution',
-	'Informations sur l’entreprise pour les acheteurs institutionnels, les ONG et les équipes achats.',
+	'Informations sur l’entreprise pour les acheteurs institutionnels, les ONG et les équipes achats — Makepe, Douala.',
 	$C['tenders']);
 
 $pages['faq'] = array('Foire aux questions', 'foire-aux-questions', 'faq', '', 'Foire aux questions | RD Engineering Solution',
@@ -173,19 +173,25 @@ foreach ($pages as $key => $p) {
  * ------------------------------------------------------------------------- */
 $main = rd_build_menu('Menu principal', array(
 	array('Services', 'services'),
-	array('Ingénierie', 'engineering-services', 'services', 'rd-sub-hardhat', 'Concevoir, construire et superviser les ouvrages d’eau, d’assainissement et d’énergie.'),
-	array('Laboratoire de l’eau', 'water-laboratory', 'services', 'rd-sub-flask', 'Analyses chimiques, physiques et microbiologiques, prélèvement sur demande.'),
-	array('Formation', 'professional-training', 'services', 'rd-sub-book', 'Formations techniques avec certificat ; options entreprise et sur site.'),
-	array('Produits', 'products', 'services', 'rd-sub-box', 'Kits, solaire et SAV : prix sur demande.'),
-	array('À propos', 'about'),
+	array('Ingénierie', 'engineering-services', 'services', 'rd-sub-hardhat', 'Études, conception, contrôle ou travaux — jamais les deux sur le même projet.'),
+	array('Laboratoire de l’eau', 'water-laboratory', 'services', 'rd-sub-flask', 'Physico-chimie, microbiologie et contrôle de pollution agréés MINMIDT.'),
+	array('Formation', 'professional-training', 'services', 'rd-sub-book', 'Cours AWA / RDWB à Makepe, en ligne ou sur site.'),
+	array('Produits', 'products', 'services', 'rd-sub-box', 'Aquatabs, filtres, Mini RO et eau distillée : prix sur demande.'),
 	array('FAQ', 'faq'),
 	array('Contact', 'contact'),
 	array('Demander un devis', 'contact', null, 'menu-cta'),
 ), $ids);
 $footer = rd_build_menu('Menu de pied de page', array(
-	array('Services', 'services'), array('À propos', 'about'), array('Appels d’offres et marchés', 'tenders'),
+	array('Services', 'services'), array('Appels d’offres et marchés', 'tenders'),
 	array('FAQ', 'faq'), array('Contact', 'contact'), array('Politique de confidentialité', 'privacy'),
 ), $ids);
+
+// Retire the French About page if a previous seed created it.
+$oldAboutFr = get_page_by_path('a-propos', OBJECT, 'page');
+if ($oldAboutFr) {
+	wp_trash_post($oldAboutFr->ID);
+	echo "trashed a-propos => {$oldAboutFr->ID}\n";
+}
 
 $sw = wp_update_nav_menu_item($main, 0, array('menu-item-type' => 'custom', 'menu-item-url' => '#pll_switcher', 'menu-item-title' => 'Langues', 'menu-item-status' => 'publish', 'menu-item-position' => 99));
 if (!is_wp_error($sw)) {

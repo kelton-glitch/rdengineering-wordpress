@@ -93,19 +93,20 @@ add_action('kadence_before_footer', function () {
 	$t = $fr ? array(
 		'title' => 'RD Engineering Solution',
 		'tag'   => 'Eau, assainissement et énergie en Afrique',
-		'addr'  => 'Bonassama-Douala, Cameroun',
+		'addr'  => 'Makepe, Douala 5e, Cameroun',
 		'hours' => 'Lun au ven, 9h à 18h ; samedi sur rendez-vous',
 		'quote' => 'Demander un devis',
 		'quote_url' => home_url('/fr/nous-contacter/'),
 	) : array(
 		'title' => 'RD Engineering Solution',
 		'tag'   => 'Water, Sanitation and Energy in Africa',
-		'addr'  => 'Bonassama-Douala, Cameroon',
+		'addr'  => 'Makepe, Douala 5e, Cameroon',
 		'hours' => 'Mon to Fri, 9:00 to 18:00; Saturday by appointment',
 		'quote' => 'Request a quote',
 		'quote_url' => home_url('/contact/'),
 	);
 	$phone = apply_filters('rd_phone', '+237655900902');
+	$phone_display = apply_filters('rd_phone_display', '+237 655 900 902');
 	?>
 	<?php /* Compact footer: who we are, where to go, one way to reach us. Hours and the quote button live in the page CTA, the header and the mobile dock. */ ?>
 	<section class="rd-footer-contact rd-footer-contact--slim" aria-label="<?php echo esc_attr($t['title']); ?>">
@@ -126,7 +127,7 @@ add_action('kadence_before_footer', function () {
 			));
 			?>
 			<div class="rd-footer-contact__meta">
-				<p><a class="rd-footer-contact__tel" href="tel:<?php echo esc_attr($phone); ?>"><?php echo rd_icon('phone', array('size' => 16, 'class' => 'rd-ico rd-ico--inline')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html('+237 695 981 047'); ?></span></a></p>
+				<p><a class="rd-footer-contact__tel" href="tel:<?php echo esc_attr($phone); ?>"><?php echo rd_icon('phone', array('size' => 16, 'class' => 'rd-ico rd-ico--inline')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html($phone_display); ?></span></a></p>
 				<p><?php echo rd_icon('pin', array('size' => 16, 'class' => 'rd-ico rd-ico--inline')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html($t['addr']); ?></span></p>
 				<?php rd_social_nav('compact'); ?>
 			</div>

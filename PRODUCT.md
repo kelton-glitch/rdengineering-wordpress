@@ -16,7 +16,7 @@ Other audiences named by the company: private companies, individuals, students a
 
 ## Product Purpose
 
-The company website for RD Engineering Solution, based in Bonassama-Douala, Cameroon. It presents four service lines (engineering, a water testing laboratory, professional training, products), lets a buyer see what the company can and cannot yet document, and turns interest into a quote request, a water-test request or a call. Success is a qualified enquiry reaching the right desk, from a reader who trusts what they read.
+The company website for R&D Engineering Solutions SARL, based in Makepe, Douala 5e, Cameroon. It presents four service lines (engineering office and works, a MINMIDT-approved water testing laboratory, professional training with AWA/RDWB, products), lets a buyer see what the company can and cannot yet document, and turns interest into a quote request, a water-test request or a call. Success is a qualified enquiry reaching the right desk, from a reader who trusts what they read.
 
 ## Positioning
 
@@ -24,22 +24,24 @@ Four service lines from one Douala base, in English and French, working across A
 
 ## Operating Context
 
-- Base: Bonassama-Douala, Cameroon. Hours: Monday to Friday 9:00 to 18:00, Saturday by appointment.
-- Phone +237 695 981 047. WhatsApp availability on that number is not yet confirmed.
-- Separate public desks by email: services@ (engineering), waterlab@ (laboratory), training@ (training), products@ (products) at rdengineeringsol.com.
-- Languages: English and French, both first-class.
+- Base: Makepe, Douala 5e, Cameroon. Hours: Monday to Friday 9:00 to 18:00, Saturday by appointment.
+- Primary phone +237 655 900 902 (WhatsApp on that line). Alternate +237 695 981 047.
+- Separate public desks by email: services@ (engineering), rd_waterlab@ (laboratory), training@ (training), products@ (products) at rdengineeringsol.com.
+- Working languages: French, English and Swahili. Site languages: English and French, both first-class.
+- Legal name: R&D Engineering Solutions SARL. NIU: M122518240901Y.
 - The live site still runs an older theme. The redesign is built and verified locally first; nothing reaches the live server without the owner's approval.
 
 ## Capabilities and Constraints
 
-Confirmed service content (from the company's own pages):
+Confirmed service content (from the December 2026 company profile and published pages):
 
-- Engineering: design, construction, installation, maintenance and consultancy for water treatment, civil works and industrial systems; feasibility studies; renewable energy infrastructure; capacity building; climate resilience planning and environmental and social impact assessments.
-- Water laboratory: chemical, physical and microbiological analysis (pH, turbidity, total dissolved solids, hardness, nitrates, heavy metals, E. coli); on-site sampling available.
-- Training: technical and professional programmes; certificates on completion; corporate and on-site training.
-- Products: water treatment and sanitation products, renewable energy products, drilling and water testing kits, after-sales support. Prices on request.
+- Engineering office: hydraulic and energy studies, design, tender dossiers, works supervision, assessments and audits. Works: boreholes, water supply, sanitation, solar/hybrid, design–build. Independence rule: never both roles on the same project.
+- Water laboratory: MINMIDT-approved (Order no. 000479/A/MINMIDT/SG/DDQ of 1 December 2026); physico-chemistry, microbiology, pollution/effluent monitoring, treatment advice, equipment and reagents.
+- Training: short practical certificating courses with Advanced WASH Africa (AWA) and RDWB — Makepe, online or on-site.
+- Products: Aquatabs, household/institutional filters, Mini RO, distilled water; prices on request.
+- Named team (six people) and recent Cameroon interventions (Limbe, Douala 3e, Douala-Bonabéri) as in the company profile.
 
-Explicitly undecided or unknown (never to be invented): company registration and tax numbers, UNGM status, laboratory accreditation and its tested methods, named team members and qualifications, client references, named projects and results, turnaround times, prices, WhatsApp availability, the legal text of the privacy policy.
+Still unknown or not published as downloads (never invent): RCCM scan, UNGM status, detailed lab methods/limits, turnaround times, prices, insurance packs, full project sheets, the legal text of the privacy policy.
 
 ## Brand Commitments
 
@@ -49,10 +51,11 @@ Explicitly undecided or unknown (never to be invented): company registration and
 
 ## Evidence on Hand
 
-- The company's own published service text, contact details and FAQ.
-- Logo files and an owner photograph of the logo.
-- Pictures that are AI-generated illustrations (visible watermark). They are not evidence of work and must stay labelled "Illustrative image".
-- Absent, and not to be fabricated: team photos and names, project photos, client logos and permissions, certificates, case studies, testimonials.
+- Company profile PDF (December 2026): vision, mission, values, services tables, lab accreditation, NIU, team bios, recent interventions, partner names, contacts.
+- Logo files and real field/lab/team photographs in `themes/rd-child/img/site/` (use without "Illustrative image" captions).
+- Older AI WebP illustrations remain in `deploy/v2/images/` for fallback only; if used, keep the illustrative caption.
+- Partner names may be listed as text. Partner logos need permission before use.
+- Absent, and not to be fabricated: partner logos without permission, RCCM/insurance scans, full case-study metrics, testimonials.
 
 ## Product Principles
 

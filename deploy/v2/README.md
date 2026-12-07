@@ -28,7 +28,7 @@ wp eval 'PLL()->model->clean_languages_cache(); flush_rewrite_rules();'
 | `images/` | Optimised WebP images, imported into the media library once |
 
 ## Copy rules
-Only facts the company already publishes. Unknown facts (registration numbers, accreditation, team, references, prices) show as visible "To be supplied" boxes. The pictures are AI-generated illustrations and carry an "Illustrative image" caption until real photos replace them.
+Only facts the company already publishes (including the December 2026 company profile). Unknown facts (RCCM scan, UNGM, method limits, prices) show as visible "To be supplied" boxes. Real photos in `themes/rd-child/img/site/` ship without the illustrative caption; leftover AI WebPs keep it.
 
 ## Quality gate
 Run after any UI change. It only reads: the site over HTTP, `DESIGN.md` and the theme CSS.
@@ -39,7 +39,7 @@ It checks: every page returns 200, exactly one h1, no skipped heading levels, ti
 It cannot check what needs a browser: Lighthouse, tap targets, overflow at 390px, French string length, and how the page looks. Those are listed at the end of its output and in `CLAUDE.md`.
 
 ## To confirm with the owner before launch
-- WhatsApp availability on +237 695 981 047
-- Form recipients: `services@rdengineeringsol.com` (quotes), `waterlab@rdengineeringsol.com` (water tests)
+- WhatsApp on primary +237 655 900 902
+- Form recipients: `services@rdengineeringsol.com` (quotes), `rd_waterlab@rdengineeringsol.com` (water tests)
 - The privacy page is a draft and needs a legal review
 - Turn search-engine indexing on only at launch

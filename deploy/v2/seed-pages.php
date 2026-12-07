@@ -21,26 +21,28 @@ require_once $rdDeploy . 'content.php';
 /* ---------------------------------------------------------------------------
  * Page content
  * ------------------------------------------------------------------------- */
-$cta = rd_btns(array(array('Request a quote', '/contact/'), array('Call +237 695 981 047', 'tel:+237695981047', true)));
+$cta = rd_btns(array(array('Request a quote', '/contact/'), array('Call +237 655 900 902', 'tel:+237655900902', true)));
 $serviceCards = array(
-	array('Engineering Services', 'Design, construction, installation, maintenance and consultancy for water treatment, civil works and industrial systems.', '/services/engineering-services/'),
-	array('Water Laboratory', 'Chemical, physical and microbiological water analysis, with on-site sampling when needed.', '/services/water-laboratory/'),
-	array('Professional Training', 'Technical and professional training in engineering, laboratory analysis, project management, safety and equipment operation.', '/services/professional-training/'),
-	array('Products', 'Water treatment equipment, testing instruments, drilling and water testing kits, spare parts and consumables.', '/services/products/'),
+	array('Engineering Services', 'Independent engineering office and works contractor for water, sanitation and energy.', '/services/engineering-services/'),
+	array('Water Laboratory', 'MINMIDT-approved physico-chemical, microbiological and pollution-control analysis.', '/services/water-laboratory/'),
+	array('Professional Training', 'Short certificating courses with AWA and RDWB — Makepe, online or on-site.', '/services/professional-training/'),
+	array('Products', 'Aquatabs, filters, Mini RO, distilled water, reagents and laboratory equipment.', '/services/products/'),
 );
 
-/* Pictures used on the live site, optimised. Alt text describes what is shown and says it is an illustration. */
+/* Real site photos first; AI WebPs kept only as logo/social fallbacks. */
 $img = array(
-	'hero'        => rd_image('hero.webp', 'Illustration of an engineer with a clipboard kneeling at a hand-pump water point, with children and water containers nearby'),
-	'engineering' => rd_image('engineering.webp', 'Illustration of engineers beside water treatment equipment and solar panels in an exhibition hall'),
-	'laboratory'  => rd_image('laboratory.webp', 'Illustration of laboratory technicians in white coats testing water samples'),
-	'training'    => rd_image('training.webp', 'Illustration of a technician demonstrating a solar-powered water pump to a community group'),
-	'products'    => rd_image('products.webp', 'Illustration of water treatment products and filters on a table in front of a community group'),
-	'team'        => rd_image('team-meeting.webp', 'Illustration of a team meeting with a presentation about water projects'),
-	'community'   => rd_image('community.webp', 'Illustration of a solar-powered water treatment site with wind turbines and a community at a pump'),
-	'logo'        => rd_image('logo-rd.webp', 'RD Engineering Solutions, Water Sanitation and Energy'),
-	'icon'        => rd_image('site-icon.png', 'RD Engineering Solutions icon'),
-	'social'      => rd_image('social-share.jpg', 'RD Engineering Solution: Innovating for a sustainable future'),
+	'hero'         => rd_image('bureau-etudes-controle.jpg', 'Engineer checking a filtration installation with a control notebook'),
+	'engineering'  => rd_image('bureau-etudes-controle.jpg', 'Engineer checking a filtration installation with a control notebook'),
+	'laboratory'   => rd_image('labo-equipe-analyse.jpg', 'Laboratory team members reviewing analysis results'),
+	'training'     => rd_image('terrain-equipe-rd.jpg', 'R&D Engineering Solutions team member in PPE on site'),
+	'products'     => rd_image('terrain-filtres-charbon.jpg', 'Activated-carbon filtration cartridges in a stainless filter'),
+	'works'        => rd_image('travaux-reservoir.jpg', 'Technician fitting the lid of a stainless reservoir'),
+	'pollution1'   => rd_image('pollution-prelevement-effluent.jpg', 'Technician sampling effluent at a stainless sink'),
+	'pollution2'   => rd_image('pollution-echantillon-effluent.jpg', 'Technician holding a glass effluent sample bottle'),
+	'labProtocols' => rd_image('labo-protocoles-prelevement.jpg', 'Lab team reviewing sampling protocols'),
+	'logo'         => rd_image('logo-rd.webp', 'RD Engineering Solutions, Water Sanitation and Energy'),
+	'icon'         => rd_image('site-icon.png', 'RD Engineering Solutions icon'),
+	'social'       => rd_image('social-share.jpg', 'RD Engineering Solution: Innovating for a sustainable future'),
 );
 $serviceCards[0][4] = $img['engineering'];
 $serviceCards[1][4] = $img['laboratory'];
@@ -68,10 +70,7 @@ $pages['professional-training'] = array('Professional Training', 'Professional T
 $pages['products'] = array('Products', 'Products | RD Engineering Solution', 'Water treatment equipment, testing instruments, drilling and water testing kits, spare parts and consumables.',
 	$C['products']);
 
-$pages['about'] = array('About', 'About Us | RD Engineering Solution', 'RD Engineering Solution is a water, sanitation and energy engineering company based in Bonassama-Douala, Cameroon.',
-	$C['about']);
-
-$pages['tenders'] = array('Tenders and Procurement', 'Tenders and Procurement | RD Engineering Solution', 'Company information for institutional buyers, NGOs and procurement teams.',
+$pages['tenders'] = array('Tenders and Procurement', 'Tenders and Procurement | RD Engineering Solution', 'Company information for institutional buyers, NGOs and procurement teams — Makepe, Douala.',
 	$C['tenders']);
 
 $pages['faq'] = array('FAQ', 'Frequently Asked Questions | RD Engineering Solution', 'Answers about engineering services, the water laboratory, training, products and contacting RD Engineering Solution.',
@@ -132,20 +131,26 @@ if (isset($ids['home'])) {
 
 $main = rd_build_menu('Main menu', array(
 	array('Services', 'services'),
-	array('Engineering', 'engineering-services', 'services', 'rd-sub-hardhat', 'Design, build and supervise water, sanitation and energy works.'),
-	array('Water Laboratory', 'water-laboratory', 'services', 'rd-sub-flask', 'Chemical, physical and microbiological tests, with sampling on request.'),
-	array('Training', 'professional-training', 'services', 'rd-sub-book', 'Technical courses with certificates; corporate and on-site options.'),
-	array('Products', 'products', 'services', 'rd-sub-box', 'Treatment kits, solar gear and after-sales: prices on request.'),
-	array('About', 'about'),
+	array('Engineering', 'engineering-services', 'services', 'rd-sub-hardhat', 'Studies, design, supervision or works — never both on the same project.'),
+	array('Water Laboratory', 'water-laboratory', 'services', 'rd-sub-flask', 'MINMIDT-approved physico-chemistry, microbiology and pollution control.'),
+	array('Training', 'professional-training', 'services', 'rd-sub-book', 'AWA / RDWB courses in Makepe, online or on-site.'),
+	array('Products', 'products', 'services', 'rd-sub-box', 'Aquatabs, filters, Mini RO and distilled water: prices on request.'),
 	array('FAQ', 'faq'),
 	array('Contact', 'contact'),
 	array('Request a quote', 'contact', null, 'menu-cta'),
 ), $ids);
 
 $footer = rd_build_menu('Footer menu', array(
-	array('Services', 'services'), array('About', 'about'), array('Tenders and procurement', 'tenders'),
+	array('Services', 'services'), array('Tenders and procurement', 'tenders'),
 	array('FAQ', 'faq'), array('Contact', 'contact'), array('Privacy policy', 'privacy'),
 ), $ids);
+
+// Retire the About page if a previous seed created it.
+$oldAbout = get_page_by_path('about', OBJECT, 'page');
+if ($oldAbout) {
+	wp_trash_post($oldAbout->ID);
+	echo "trashed about => {$oldAbout->ID}\n";
+}
 
 $locations = get_theme_mod('nav_menu_locations', array());
 $locations['primary'] = $main;

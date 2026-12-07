@@ -73,7 +73,7 @@ function rd_cf7_form($lang, $kind) {
 			. '<p>[submit "Send test request"]</p></div>';
 		$mail = array(
 			'subject' => $fr ? '[Analyse d’eau] [source] de [your-name]' : '[Water test] [source] from [your-name]',
-			'recipient' => 'waterlab@rdengineeringsol.com',
+			'recipient' => 'rd_waterlab@rdengineeringsol.com',
 			'body' => $fr
 				? "Nom : [your-name]\nE-mail : [your-email]\nTéléphone : [your-phone]\nOrigine de l’eau : [source]\nÉchantillon : [how]\nLieu : [place]\n\nMotif et paramètres :\n[your-message]\n\n-- Envoyé depuis le formulaire d’analyse d’eau du site (version française)"
 				: "Name: [your-name]\nEmail: [your-email]\nPhone: [your-phone]\nWater source: [source]\nSample: [how]\nLocation: [place]\n\nReason and parameters:\n[your-message]\n\n-- Sent from the website water test form",
@@ -115,7 +115,7 @@ function rd_cf7_form($lang, $kind) {
 
 /**
  * Page bodies for one language. $img = image IDs keyed hero/engineering/laboratory/training/products/team/community.
- * Returns array(key => html) for: home, services, water-laboratory, about, tenders, contact.
+ * Returns array(key => html) for: home, services, service children, tenders, contact, faq, privacy.
  */
 function rd_pages_content($lang, array $img) {
 	$fr = 'fr' === $lang;
@@ -124,32 +124,34 @@ function rd_pages_content($lang, array $img) {
 	};
 	$U = $fr ? array(
 		'home' => '/fr/', 'services' => '/fr/nos-services/', 'eng' => '/fr/nos-services/services-ingenierie/', 'lab' => '/fr/nos-services/laboratoire-eau/',
-		'training' => '/fr/nos-services/formation-professionnelle/', 'products' => '/fr/nos-services/produits/', 'about' => '/fr/a-propos/',
-		'tenders' => '/fr/appels-d-offres/', 'contact' => '/fr/nous-contacter/',
+		'training' => '/fr/nos-services/formation-professionnelle/', 'products' => '/fr/nos-services/produits/',
+		'tenders' => '/fr/appels-d-offres/', 'contact' => '/fr/nous-contacter/', 'experts' => '/fr/#experts',
 	) : array(
 		'home' => '/', 'services' => '/services/', 'eng' => '/services/engineering-services/', 'lab' => '/services/water-laboratory/',
-		'training' => '/services/professional-training/', 'products' => '/services/products/', 'about' => '/about/',
-		'tenders' => '/tenders/', 'contact' => '/contact/',
+		'training' => '/services/professional-training/', 'products' => '/services/products/',
+		'tenders' => '/tenders/', 'contact' => '/contact/', 'experts' => '/#experts',
 	);
-	$tel = 'tel:+237695981047';
-	$wa = 'https://wa.me/237695981047';
-	$phone = '+237 695 981 047';
+	$tel = 'tel:+237655900902';
+	$wa = 'https://wa.me/237655900902';
+	$phone = '+237 655 900 902';
+	$phoneAlt = '+237 695 981 047';
 	$subjQuote = $x('Quote%20request', 'Demande%20de%20devis');
 	$tbs = $x('To be supplied', 'À fournir');
 	$tbc = $x('To be confirmed', 'À confirmer');
 	$sample = $x('Sample', 'Exemple');
-	$waNote = $x('WhatsApp availability on this number is to be confirmed.', 'La disponibilité de WhatsApp sur ce numéro reste à confirmer.');
+	$waNote = $x('WhatsApp on the main line; reply within one working day.', 'WhatsApp sur la ligne principale ; réponse sous un jour ouvrable.');
 	$GLOBALS['rd_sample'] = $sample;
 	$GLOBALS['rd_work_with'] = $x('Work with us', 'Travaillons ensemble');
 	$GLOBALS['rd_todo'] = $x('To be completed:', 'À compléter :');
 	$GLOBALS['rd_caption'] = $x('Illustrative image', 'Image d’illustration');
 	$sampleNote = $x(
-		'Sample layout only — replace photos, project facts and credentials with real material when the owner supplies them.',
-		'Mise en page d’exemple uniquement — remplacer photos, faits de projet et pièces par du matériel réel dès que le propriétaire les fournit.'
+		'Facts below come from the company profile (December 2026). Ask by email for documents not yet published as downloads.',
+		'Les faits ci-dessous viennent du profil d’entreprise (décembre 2026). Demandez par e-mail les pièces non encore publiées en téléchargement.'
 	);
-	$heroMedia = function ($id, $fallbackCap) use ($x) {
+	$heroMedia = function ($id, $fallbackCap, $real = true) use ($x) {
 		if ($id) {
-			return rd_img($id, 'rd-page-hero__media', $x('Illustrative image', 'Image d’illustration'), 'large', 'sizes="(max-width: 899px) 92vw, 38vw" loading="eager" decoding="async"');
+			$cap = $real ? '' : $x('Illustrative image', 'Image d’illustration');
+			return rd_img($id, 'rd-page-hero__media', $cap, 'large', 'sizes="(max-width: 899px) 92vw, 38vw" loading="eager" decoding="async"');
 		}
 		return rd_media_slot($fallbackCap);
 	};
@@ -157,7 +159,10 @@ function rd_pages_content($lang, array $img) {
 		return '<a href="mailto:' . $addr . '@rdengineeringsol.com">' . ($label ? $label : $addr . '@rdengineeringsol.com') . '</a>';
 	};
 	$hoursShort = $x('Mon to Fri, 9:00 to 18:00; Saturday by appointment', 'Du lundi au vendredi, de 9h à 18h ; samedi sur rendez-vous');
-	$base = $x('Bonassama-Douala, Cameroon', 'Bonassama-Douala, Cameroun');
+	$base = $x('Makepe, Douala 5e, Cameroon', 'Makepe, Douala 5e, Cameroun');
+	$niu = 'M122518240901Y';
+	$labOrder = $x('Order no. 000479/A/MINMIDT/SG/DDQ of 1 December 2026', 'Arrêté n° 000479/A/MINMIDT/SG/DDQ du 1er décembre 2026');
+	$legalName = 'R&D Engineering Solutions SARL';
 
 	// Primary action is the only filled blue button. Call and WhatsApp are outline, and desktop-only in the hero (the phone dock holds them).
 	$heroBtns = rd_btns(array(
@@ -173,20 +178,21 @@ function rd_pages_content($lang, array $img) {
 
 	$emails = rd_ulc(array(
 		'<span>' . $x('Engineering', 'Ingénierie') . '</span>' . $mail('services'),
-		'<span>' . $x('Laboratory', 'Laboratoire') . '</span>' . $mail('waterlab'),
+		'<span>' . $x('Laboratory', 'Laboratoire') . '</span>' . $mail('rd_waterlab'),
 		'<span>' . $x('Training', 'Formation') . '</span>' . $mail('training'),
 		'<span>' . $x('Products', 'Produits') . '</span>' . $mail('products'),
 	), 'rd-contacts');
 
-	// Supplier due-diligence file: ONE compact list, one chip per row. Nothing is claimed as available.
+	// Supplier due-diligence file: ONE compact list, one chip per row. Known PDF facts are shown; the rest stay gaps.
 	$askDocs = $x('Request by email', 'Demander par e-mail');
 	$fileRows = array(
-		array($x('Company registration certificate', 'Certificat d’immatriculation de l’entreprise'), $tbs),
-		array($x('Tax identification number', 'Numéro d’identification fiscale'), $tbs),
+		array($x('Legal name', 'Raison sociale'), $legalName),
+		array($x('Tax identification number (NIU)', 'Numéro d’identification unique (NIU)'), $niu),
+		array($x('Company registration certificate (RCCM scan)', 'Certificat d’immatriculation (scan RCCM)'), $tbs),
 		array($x('UNGM registration', 'Enregistrement UNGM'), $tbc),
-		array($x('Laboratory accreditation', 'Accréditation du laboratoire'), $tbc),
-		array($x('Professional certifications and team CVs', 'Certifications professionnelles et CV de l’équipe'), $tbs),
-		array($x('Client references and past project sheets', 'Références clients et fiches de projets réalisés'), $tbs),
+		array($x('Laboratory accreditation (MINMIDT)', 'Accréditation du laboratoire (MINMIDT)'), $labOrder),
+		array($x('Professional certifications and team CVs', 'Certifications professionnelles et CV de l’équipe'), $x('Named team on the home page; full CVs on request', 'Équipe nommée sur l’accueil ; CV complets sur demande')),
+		array($x('Client references and past project sheets', 'Références clients et fiches de projets réalisés'), $x('Recent interventions listed; full sheets on request', 'Interventions récentes listées ; fiches complètes sur demande')),
 		array($x('Anti-corruption policy', 'Politique anti-corruption'), $tbs),
 		array($x('Conflict-of-interest policy', 'Politique sur les conflits d’intérêts'), $tbs),
 		array($x('Warranty terms for works and products', 'Conditions de garantie des travaux et des produits'), $x('To be defined', 'À définir')),
@@ -194,10 +200,10 @@ function rd_pages_content($lang, array $img) {
 		array($x('Insurance and financial statements', 'Assurances et états financiers'), $tbs),
 	);
 	$fileBlock = rd_file($fileRows)
-		. rd_p($x('No capability statement PDF exists yet, so none is offered as a download. You can request it and it will be sent once the company has produced it.', 'Aucun dossier de présentation (PDF) n’existe encore : il n’est donc pas proposé en téléchargement. Vous pouvez le demander, et il vous sera envoyé dès que l’entreprise l’aura produit.'), 'rd-note')
+		. rd_p($x('The company profile (December 2026) is available on request by email. Ask for any missing scan or policy and it will be sent when ready.', 'Le profil d’entreprise (décembre 2026) est disponible sur demande par e-mail. Demandez tout scan ou politique manquant : il sera envoyé dès qu’il sera prêt.'), 'rd-note')
 		. rd_btns(array(
 			array($x('Ask for the supplier documents', 'Demander les documents fournisseur'), 'mailto:services@rdengineeringsol.com?subject=' . $x('Supplier%20documents%20request', 'Demande%20de%20documents%20fournisseur'), true),
-			array($x('Request the capability statement', 'Demander le dossier de présentation'), 'mailto:services@rdengineeringsol.com?subject=' . $x('Capability%20statement%20request', 'Demande%20de%20dossier%20de%20pr%C3%A9sentation'), true),
+			array($x('Request the company profile', 'Demander le profil d’entreprise'), 'mailto:services@rdengineeringsol.com?subject=' . $x('Company%20profile%20request', 'Demande%20de%20profil%20d%27entreprise'), true),
 		));
 
 	$slots = rd_slots($x('Project', 'Projet'), array($x('Location', 'Lieu'), $x('Scope', 'Périmètre'), $x('Measured result and its source', 'Résultat mesuré et sa source')), $tbs);
@@ -205,18 +211,18 @@ function rd_pages_content($lang, array $img) {
 	/* ---------------------------------------------------------------- service cards */
 	$cards = array(
 		array($x('Engineering Services', 'Services d’ingénierie'),
-			$x('Design, construction, installation, maintenance and consultancy for water treatment, civil works and industrial systems.', 'Conception, construction, installation, maintenance et conseil pour le traitement de l’eau, le génie civil et les systèmes industriels.'),
+			$x('Independent engineering office and works contractor for water, sanitation and energy — studies, design, supervision or construction, never both on the same project.', 'Bureau d’études indépendant et entreprise de travaux pour l’eau, l’assainissement et l’énergie — études, conception, contrôle ou construction, jamais les deux sur le même projet.'),
 			$U['eng'], null, $img['engineering'],
-			array($x('Feasibility studies and system design', 'Études de faisabilité et conception de systèmes'), $x('Construction and supervision', 'Construction et supervision'), $x('Capacity building, research and innovation', 'Renforcement des capacités, recherche et innovation'), $x('Climate resilience planning, ESIAs', 'Résilience climatique, études d’impact (EIES)')),
+			array($x('Hydraulic and energy studies', 'Études hydrauliques et énergétiques'), $x('Design, tender dossiers and works supervision', 'Conception, DAO et contrôle des travaux'), $x('Boreholes, networks, sanitation and solar works', 'Forages, réseaux, assainissement et travaux solaires'), $x('Design–build when you want one counterpart', 'Conception-réalisation si vous voulez un interlocuteur unique')),
 			'engineering', rd_p($mail('services'), 'rd-card__mail')),
 		array($x('Water Laboratory', 'Laboratoire d’analyse de l’eau'),
-			$x('Chemical, physical and microbiological analysis: pH, turbidity, TDS, hardness, nitrates, heavy metals and E. coli. On-site sampling available.', 'Analyses chimiques, physiques et microbiologiques : pH, turbidité, TDS, dureté, nitrates, métaux lourds et E. coli. Prélèvement sur site possible.'),
-			$U['lab'], $x('How water testing works', 'Comment fonctionnent les analyses'), $img['laboratory'], array(), 'laboratory', rd_p($mail('waterlab'), 'rd-card__mail')),
+			$x('MINMIDT-approved pollution-control laboratory: physico-chemistry, microbiology, effluent monitoring, treatment advice and equipment supply.', 'Laboratoire de contrôle de pollution agréé MINMIDT : physico-chimie, microbiologie, suivi d’effluents, conseil en traitement et fourniture d’équipements.'),
+			$U['lab'], $x('How water testing works', 'Comment fonctionnent les analyses'), $img['laboratory'], array(), 'laboratory', rd_p($mail('rd_waterlab'), 'rd-card__mail')),
 		array($x('Professional Training', 'Formation professionnelle'),
-			$x('Technical training in WASH engineering, water testing and renewable energy. Certificates on completion. Short courses for NGOs, municipalities and companies, plus community training.', 'Formation technique en ingénierie WASH, analyse de l’eau et énergies renouvelables. Certificat à l’issue de la formation. Formations courtes pour ONG, municipalités et entreprises, et formation communautaire.'),
+			$x('Short, practical, certificating courses with Advanced WASH Africa (AWA) and RDWB — in Makepe, Douala, or online.', 'Formations courtes, pratiques et certifiantes avec Advanced WASH Africa (AWA) et RDWB — à Makepe, Douala, ou en ligne.'),
 			$U['training'], null, $img['training'], array(), 'training', rd_p($mail('training'), 'rd-card__mail')),
 		array($x('Products', 'Produits'),
-			$x('Filters, chlorine, latrine slabs, handwashing kits, solar pumps and lighting, efficient stoves, drilling and water testing kits. Distribution and after-sales support. Prices on request.', 'Filtres, chlore, dalles de latrines, kits de lavage des mains, pompes et éclairage solaires, foyers améliorés, kits de forage et d’analyse de l’eau. Distribution et service après-vente. Prix sur demande.'),
+			$x('Aquatabs, household and institutional filters, Mini RO (reverse osmosis), distilled water, plus reagents and field kits. Prices on request.', 'Aquatabs, filtres pour ménages et institutions, Mini RO (osmose inverse), eau distillée, plus réactifs et kits de terrain. Prix sur demande.'),
 			$U['products'], null, $img['products'], array(), 'products', rd_p($mail('products'), 'rd-card__mail')),
 	);
 	$cardsPlain = $cards;
@@ -231,7 +237,7 @@ function rd_pages_content($lang, array $img) {
 		rd_group(
 			rd_p($x('Water · Sanitation · Energy', 'Eau · Assainissement · Énergie'), 'rd-eyebrow') .
 			rd_h($x('Engineering, water testing, training and products for water, sanitation and energy.', 'Ingénierie, analyse de l’eau, formation et produits pour l’eau, l’assainissement et l’énergie.'), 1) .
-			rd_p($x('From Bonassama-Douala, Cameroon, for projects across Africa.', 'Depuis Bonassama-Douala, au Cameroun, pour des projets partout en Afrique.'), 'rd-lead') .
+			rd_p($x('From Makepe, Douala 5e, Cameroon, for projects across Africa.', 'Depuis Makepe, Douala 5e, Cameroun, pour des projets partout en Afrique.'), 'rd-lead') .
 			$heroBtns, 'rd-hero__text') .
 		rd_facts($x('Company details', 'Informations sur l’entreprise'), array(
 			array($x('Legal name', 'Dénomination'), 'RD Engineering Solution'),
@@ -298,62 +304,61 @@ function rd_pages_content($lang, array $img) {
 	$eng = rd_page_hero(
 		$x('Services · Engineering', 'Services · Ingénierie'),
 		$x('Engineering Services', 'Services d’ingénierie'),
-		$x('Design, construction, installation, maintenance and consultancy for water, sanitation and energy systems — from feasibility through handover.', 'Conception, construction, installation, maintenance et conseil pour des systèmes d’eau, d’assainissement et d’énergie — de la faisabilité jusqu’à la remise.'),
+		$x('Two lines under one engineering standard: independent studies and design, or works and construction — never both on the same project.', 'Deux métiers, une même exigence d’ingénierie : études et conception indépendantes, ou travaux et construction — jamais les deux sur le même projet.'),
 		$engBtns,
 		$heroMedia(isset($img['engineering']) ? $img['engineering'] : 0, $x('Field / works photo to be supplied', 'Photo de chantier à fournir'))
 	);
 	$eng .= rd_section(
-		rd_head('01', $x('Who this is for', 'Pour qui'), $x('Buyers who need a clear engineering desk', 'Acheteurs qui ont besoin d’un bureau d’ingénierie clair'), $x('Municipalities, NGOs, donors, private companies and programme managers who must scope works in Cameroon and across the region.', 'Municipalités, ONG, bailleurs, entreprises et chefs de programme qui doivent cadrer des travaux au Cameroun et dans la région.')) .
-		rd_p($sampleNote, 'rd-note'));
+		rd_head('01', $x('Who this is for', 'Pour qui'), $x('Buyers who need a clear engineering desk', 'Acheteurs qui ont besoin d’un bureau d’ingénierie clair'), $x('Governments, municipalities, NGOs, donors, companies and communities that must scope or build water, sanitation and energy works in Cameroon and across Africa.', 'Gouvernements, municipalités, ONG, bailleurs, entreprises et communautés qui doivent cadrer ou réaliser des ouvrages d’eau, d’assainissement et d’énergie au Cameroun et en Afrique.')) .
+		rd_p($x('Independence rule: on each project you choose our role — engineering office or works contractor. We never supervise or take over our own works.', 'Règle d’indépendance : sur chaque projet, vous choisissez notre rôle — bureau d’études ou entreprise de travaux. Nous ne contrôlons ni ne réceptionnons jamais nos propres ouvrages.'), 'rd-note'));
 	$eng .= rd_section(
-		rd_head('02', $x('Scope of work', 'Périmètre'), $x('Services provided and technical skills', 'Services fournis et compétences techniques'), $x('Draft lists for layout review. Owner will adjust wording and depth.', 'Listes provisoires pour valider la mise en page. Le propriétaire ajustera le texte et le niveau de détail.')) .
+		rd_head('02', $x('Scope of work', 'Périmètre'), $x('Engineering office and works', 'Bureau d’études et travaux'), $x('Deliverables match the company profile: study reports, drawings, bills of quantities, progress reports and as-built files.', 'Les livrables suivent le profil d’entreprise : rapports d’étude, plans, devis, rapports d’avancement et dossiers des ouvrages exécutés.')) .
 		rd_scope_grid(
-			$x('Services provided', 'Services fournis'),
+			$x('Engineering office', 'Bureau d’études'),
 			array(
-				$x('Feasibility studies and site advice', 'Études de faisabilité et conseil sur site'),
-				$x('System design for water supply, sanitation and energy', 'Conception de systèmes d’eau, d’assainissement et d’énergie'),
-				$x('Borehole development and pump installation (sample wording)', 'Développement de forages et installation de pompes (libellé d’exemple)'),
-				$x('Construction supervision and handover', 'Supervision de construction et remise'),
-				$x('Climate resilience planning and ESIAs', 'Planification de la résilience climatique et EIES'),
-				$x('Maintenance planning and after-sales support', 'Plan de maintenance et assistance après-vente'),
+				$x('Hydraulic and energy studies: feasibility, hydrogeology, geophysics, energy needs and solar potential', 'Études hydrauliques et énergétiques : faisabilité, hydrogéologie, géophysique, besoins énergétiques et potentiel solaire'),
+				$x('Design: water networks, pumping, treatment, PV and hybrid systems — drawings, specs and BoQs', 'Conception : réseaux d’eau, pompage, traitement, PV et hybrides — plans, spécifications et devis'),
+				$x('Tender dossiers (DAO) and technical bid evaluation', 'Dossiers d’appel d’offres (DAO) et évaluation technique des offres'),
+				$x('Works supervision: quality control, progress reporting, handover', 'Contrôle des travaux : maîtrise d’œuvre, contrôle qualité, réception'),
+				$x('Assessments and audits: diagnostics and costed rehabilitation plans', 'Évaluations et audits : diagnostics et plans de réhabilitation chiffrés'),
 			),
-			$x('Technical skills', 'Compétences techniques'),
+			$x('Works and construction', 'Travaux et construction'),
 			array(
-				$x('Hydraulics and pipe network design (sample)', 'Hydraulique et conception de réseaux (exemple)'),
-				$x('Civil works for water and sanitation structures (sample)', 'Génie civil pour ouvrages d’eau et d’assainissement (exemple)'),
-				$x('Electromechanical / solar pumping support (sample)', 'Support électromécanique / pompage solaire (exemple)'),
-				$x('Environmental and social screening inputs (sample)', 'Entrées de screening environnemental et social (exemple)'),
-				$x('As-built documentation and operator briefing (sample)', 'Dossiers de récolement et briefing opérateurs (exemple)'),
+				$x('Borehole drilling, development, pump installation and rehabilitation', 'Foration, développement, installation de pompes et réhabilitation de forages'),
+				$x('Water supply: storage, distribution networks, kiosks and treatment units', 'Adduction d’eau : stockage, réseaux, kiosques et unités de traitement'),
+				$x('Sanitation: latrines, septic tanks, handwashing and drainage', 'Assainissement : latrines, fosses septiques, lave-mains et drainage'),
+				$x('Solar and energy: solar pumping, PV and hybrid power', 'Solaire et énergie : pompage solaire, photovoltaïque et alimentation hybride'),
+				$x('Design–build: one contract from design to commissioning', 'Conception-réalisation : un seul contrat de la conception à la mise en service'),
 			)
 		), true);
 	$eng .= rd_section(
-		rd_head('03', $x('Project sheets', 'Fiches projet'), $x('How references will look', 'À quoi ressembleront les références'), $x('Dummy sheets for visual layout. Replace with real location, scope and measured results.', 'Fiches fictives pour la mise en page. À remplacer par le lieu, le périmètre et les résultats mesurés.')) .
+		rd_head('03', $x('Recent interventions', 'Interventions récentes'), $x('Documented work in Cameroon (2026)', 'Travaux documentés au Cameroun (2026)'), $x('Short sheets from the company profile. Full project packs on request.', 'Fiches courtes du profil d’entreprise. Dossiers complets sur demande.')) .
 		rd_group(
 			rd_group(
-				rd_p('<strong>' . $x('Sample 01 · Community borehole', 'Exemple 01 · Forage communautaire') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Where', 'Lieu') . ': Bonabéri, Douala · ' . $x('Scope', 'Périmètre') . ': ' . $x('Drilling, pump, briefing', 'Forage, pompe, briefing') . ' · ' . $x('Result', 'Résultat') . ': ' . $tbs),
+				rd_p('<strong>' . $x('Limbe · November 2026', 'Limbé · novembre 2026') . '</strong>') .
+				rd_p($x('Water treatment installation: cartridge replacement and water analysis.', 'Installation de traitement d’eau : remplacement de cartouches et analyse de l’eau.')),
 				'rd-slot'
 			) .
 			rd_group(
-				rd_p('<strong>' . $x('Sample 02 · WASH block', 'Exemple 02 · Bloc WASH') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Where', 'Lieu') . ': ' . $tbs . ' · ' . $x('Scope', 'Périmètre') . ': ' . $tbs . ' · ' . $x('Result', 'Résultat') . ': ' . $tbs),
+				rd_p('<strong>' . $x('Douala 3e · December 2026', 'Douala 3e · décembre 2026') . '</strong>') .
+				rd_p($x('Technical assessment of three boreholes before rehabilitation in a public facility.', 'Évaluation technique de trois forages avant réhabilitation, dans un établissement public.')),
 				'rd-slot'
 			) .
 			rd_group(
-				rd_p('<strong>' . $x('Sample 03 · Solar pump retrofit', 'Exemple 03 · Pompe solaire') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Where', 'Lieu') . ': ' . $tbs . ' · ' . $x('Scope', 'Périmètre') . ': ' . $tbs . ' · ' . $x('Result', 'Résultat') . ': ' . $tbs),
+				rd_p('<strong>' . $x('Douala-Bonabéri · 2026', 'Douala-Bonabéri · 2026') . '</strong>') .
+				rd_p($x('Effluent water analysis for a client in the port zone.', 'Analyse de rejets d’eau pour un client de la zone portuaire.')),
 				'rd-slot'
 			),
 			'rd-slots'
 		) .
-		rd_media_slot($x('Project photography to be supplied', 'Photographies de projet à fournir')));
+		(isset($img['works']) && $img['works'] ? rd_img($img['works'], 'rd-page-hero__media', '', 'large', 'sizes="(max-width: 900px) 92vw, 60vw" loading="lazy" decoding="async"') : ''));
 	$eng .= rd_section(
 		rd_head('04', $x('Credentials', 'Pièces'), $x('What engineering can document today', 'Ce que l’ingénierie peut documenter aujourd’hui')) .
 		rd_file(array(
-			array($x('Team CVs and licences', 'CV et licences de l’équipe'), $tbs),
+			array($x('Named team and roles', 'Équipe nommée et rôles'), $x('See home · Experts; full CVs on request', 'Voir Accueil · Experts ; CV complets sur demande')),
+			array($x('Recent intervention sheets', 'Fiches d’interventions récentes'), $x('Listed above; detailed packs on request', 'Listées ci-dessus ; dossiers détaillés sur demande')),
 			array($x('Sample method statements', 'Notes de méthode types'), $tbs),
 			array($x('Insurance certificates', 'Attestations d’assurance'), $tbs),
-			array($x('Past project references', 'Références de projets'), $tbs),
 		)) .
 		rd_p($mail('services'), 'rd-note'), true);
 	$eng .= rd_page_close(
@@ -373,62 +378,73 @@ function rd_pages_content($lang, array $img) {
 	$lab = rd_page_hero(
 		$x('Services · Water Laboratory', 'Services · Laboratoire d’analyse de l’eau'),
 		$x('Water Laboratory', 'Laboratoire d’analyse de l’eau'),
-		$x('Chemical, physical and microbiological analysis, with on-site sampling available. For individuals, private companies, municipalities, NGOs and government agencies.', 'Analyses chimiques, physiques et microbiologiques, avec prélèvement sur site possible. Pour les particuliers, les entreprises privées, les municipalités, les ONG et les administrations.'),
+		$x('MINMIDT-approved pollution-control laboratory in Makepe, Douala. Physico-chemistry, microbiology, effluent monitoring, treatment advice and equipment supply.', 'Laboratoire de contrôle de pollution agréé MINMIDT à Makepe, Douala. Physico-chimie, microbiologie, suivi d’effluents, conseil en traitement et fourniture d’équipements.'),
 		$labBtns,
 		$heroMedia(isset($img['laboratory']) ? $img['laboratory'] : 0, $x('Laboratory bench photo to be supplied', 'Photo de paillasse à fournir'))
 	);
 	$lab .= rd_section(
-		rd_head('01', $x('Scope of testing', 'Périmètre d’analyse'), $x('Services provided and methods', 'Services fournis et méthodes'), $x('Parameter list is confirmed. Methods and limits stay as gaps until documented.', 'La liste de paramètres est confirmée. Méthodes et limites restent en écart tant qu’elles ne sont pas documentées.')) .
+		rd_head('01', $x('Scope of testing', 'Périmètre d’analyse'), $x('Services provided and methods', 'Services fournis et méthodes'), $x('Each report compares results to applicable standards and recommends treatment when needed.', 'Chaque rapport compare les résultats aux normes applicables et recommande un traitement si nécessaire.')) .
 		rd_scope_grid(
 			$x('Services provided', 'Services fournis'),
 			array(
-				$x('Chemical analysis (pH, hardness, nitrates, heavy metals)', 'Analyses chimiques (pH, dureté, nitrates, métaux lourds)'),
-				$x('Physical analysis (turbidity, TDS)', 'Analyses physiques (turbidité, TDS)'),
-				$x('Microbiological analysis (E. coli)', 'Analyses microbiologiques (E. coli)'),
+				$x('Physico-chemistry: pH, turbidity, conductivity, hardness, iron, nitrates', 'Physico-chimie : pH, turbidité, conductivité, dureté, fer, nitrates'),
+				$x('Microbiology: total coliforms and E. coli', 'Microbiologie : coliformes totaux et E. coli'),
+				$x('Pollution control: effluents and environmental monitoring', 'Contrôle de pollution : effluents et suivi environnemental'),
+				$x('Treatment advice and installation support', 'Conseil en traitement et appui à l’installation'),
+				$x('Supply of equipment and reagents', 'Fourniture d’équipements et de réactifs'),
 				$x('On-site sampling on request', 'Prélèvement sur site sur demande'),
-				$x('Written results for your file (format to be confirmed)', 'Résultats écrits pour votre dossier (format à confirmer)'),
 			),
-			$x('Methods and skills', 'Méthodes et compétences'),
+			$x('Methods and status', 'Méthodes et statut'),
 			array(
 				$x('Sampling handling guidance (on request)', 'Consignes de prélèvement (sur demande)'),
-				$x('Standard methods used', 'Normes et méthodes utilisées') . ' — ' . rd_chip($tbs),
+				$x('Accreditation', 'Accréditation') . ' — ' . $labOrder,
+				$x('Standards and methods used', 'Normes et méthodes utilisées') . ' — ' . rd_chip($tbs),
 				$x('Reporting limits per parameter', 'Limites de rapport par paramètre') . ' — ' . rd_chip($tbs),
 				$x('Turnaround times', 'Délais de rendu') . ' — ' . rd_chip($tbc),
-				$x('Accreditation status', 'Statut d’accréditation') . ' — ' . rd_chip($tbs),
 			)
 		));
-	$noteChip = $x('Methods and reporting limits for each parameter:', 'Méthodes et limites de rapport pour chaque paramètre :') . ' ' . rd_chip($tbs);
+	$labPhotoStrip = '';
+	if (!empty($img['pollution1']) || !empty($img['pollution2']) || !empty($img['labProtocols'])) {
+		$labPhotoStrip = rd_group(
+			(!empty($img['pollution1']) ? rd_img($img['pollution1'], 'rd-shots__img', '', 'large', 'loading="lazy" decoding="async"') : '') .
+			(!empty($img['pollution2']) ? rd_img($img['pollution2'], 'rd-shots__img', '', 'large', 'loading="lazy" decoding="async"') : '') .
+			(!empty($img['labProtocols']) ? rd_img($img['labProtocols'], 'rd-shots__img', '', 'large', 'loading="lazy" decoding="async"') : ''),
+			'rd-shots rd-shots--lab'
+		);
+	}
 	$lab .= rd_section(
-		rd_head('02', $x('What we test', 'Ce que nous analysons'), $x('Seven named parameters, three kinds of analysis', 'Sept paramètres nommés, trois types d’analyse'), $x('These are the parameters we list today. Need something that is not on this list? Ask.', 'Voici les paramètres que nous listons aujourd’hui. Vous avez besoin d’autre chose ? Demandez-nous.')) .
+		rd_head('02', $x('What we test', 'Ce que nous analysons'), $x('Named parameters from the company profile', 'Paramètres nommés dans le profil d’entreprise'), $x('Need something that is not on this list? Ask.', 'Vous avez besoin d’autre chose ? Demandez-nous.')) .
 		rd_params(array(
-			array('pH', $x('Chemical', 'Chimique')),
-			array($x('Turbidity', 'Turbidité'), $x('Physical', 'Physique')),
-			array($x('Total dissolved solids (TDS)', 'Solides dissous totaux (TDS)'), $x('Physical', 'Physique')),
-			array($x('Hardness', 'Dureté'), $x('Chemical', 'Chimique')),
-			array($x('Nitrates', 'Nitrates'), $x('Chemical', 'Chimique')),
-			array($x('Heavy metals', 'Métaux lourds'), $x('Chemical', 'Chimique')),
-			array('E. coli', $x('Microbiological', 'Microbiologique')),
-		)) . rd_p($noteChip, 'rd-placeholder'), true);
+			array('pH', $x('Physico-chemistry', 'Physico-chimie')),
+			array($x('Turbidity', 'Turbidité'), $x('Physico-chemistry', 'Physico-chimie')),
+			array($x('Conductivity', 'Conductivité'), $x('Physico-chemistry', 'Physico-chimie')),
+			array($x('Hardness', 'Dureté'), $x('Physico-chemistry', 'Physico-chimie')),
+			array($x('Iron', 'Fer'), $x('Physico-chemistry', 'Physico-chimie')),
+			array($x('Nitrates', 'Nitrates'), $x('Physico-chemistry', 'Physico-chimie')),
+			array($x('Total coliforms', 'Coliformes totaux'), $x('Microbiology', 'Microbiologie')),
+			array('E. coli', $x('Microbiology', 'Microbiologie')),
+		)) . $labPhotoStrip .
+		rd_p($x('Detailed methods and reporting limits for each parameter:', 'Méthodes détaillées et limites de rapport pour chaque paramètre :') . ' ' . rd_chip($tbs), 'rd-note'), true);
 	$ask = function ($subj, $label) {
-		return '<a href="mailto:waterlab@rdengineeringsol.com?subject=' . $subj . '">' . $label . '</a>';
+		return '<a href="mailto:rd_waterlab@rdengineeringsol.com?subject=' . $subj . '">' . $label . '</a>';
 	};
 	$lab .= rd_section(
-		rd_head('03', $x('Status register', 'Registre des pièces'), $x('What the laboratory can document today', 'Ce que le laboratoire peut documenter aujourd’hui'), $x('Nothing below is claimed until it can be shown. Ask for any item by email.', 'Rien ci-dessous n’est affirmé tant que cela ne peut pas être montré. Demandez chaque pièce par e-mail.')) .
+		rd_head('03', $x('Status register', 'Registre des pièces'), $x('What the laboratory can document today', 'Ce que le laboratoire peut documenter aujourd’hui'), $x('Ask for any scan or method sheet by email.', 'Demandez tout scan ou fiche méthode par e-mail.')) .
 		rd_file(array(
-			array($x('Laboratory accreditation', 'Accréditation du laboratoire'), $tbs, $ask('Request%3A%20accreditation', $askDocs)),
+			array($x('Laboratory accreditation (MINMIDT)', 'Accréditation du laboratoire (MINMIDT)'), $labOrder, $ask('Request%3A%20accreditation', $askDocs)),
 			array($x('Standards and methods used', 'Normes et méthodes utilisées'), $tbs, $ask('Request%3A%20methods', $askDocs)),
 			array($x('Sample bottles and handling guidelines', 'Flacons et consignes de prélèvement'), $x('On request', 'Sur demande'), $ask('Request%3A%20sampling%20guidelines', $x('Ask before collecting', 'À demander avant de prélever'))),
 			array($x('Turnaround times', 'Délais de rendu'), $x('Not yet confirmed', 'Pas encore confirmés'), $ask('Request%3A%20turnaround', $x('Ask by email', 'Demander par e-mail'))),
 			array($x('Prices', 'Prix'), $tbc, $ask('Request%3A%20price', $x('Ask by email', 'Demander par e-mail'))),
 		)));
-	$lab .= rd_quote_band($x('We would rather leave a clear gap than fill it with claims we cannot document.', 'Nous préférons laisser un vide visible plutôt que le remplir avec des affirmations que nous ne pouvons pas documenter.'));
+	$lab .= rd_quote_band($x('We certify only what we have verified — and every report states the applicable standard.', 'Nous ne certifions que ce que nous avons vérifié — et chaque rapport cite la norme applicable.'));
 	$lab .= rd_section(
 		rd_head('04', $x('How it works', 'Comment ça se passe'), $x('Four steps, from first message to results', 'Quatre étapes, du premier message aux résultats')) .
 		rd_ol(array(
 			'<strong>' . $x('Tell us about your project', 'Parlez-nous de votre projet') . '</strong><span>' . $x('What water, where, and what it is for.', 'Quelle eau, où, et pour quel usage.') . '</span>',
 			'<strong>' . $x('We propose a testing plan', 'Nous proposons un plan d’analyses') . '</strong><span>' . $x('You receive a proposal for your project.', 'Vous recevez une proposition pour votre projet.') . '</span>',
-			'<strong>' . $x('Testing begins', 'Les analyses commencent') . '</strong><span>' . $x('Visit the laboratory, or ask for on-site sampling.', 'Venez au laboratoire ou demandez un prélèvement sur site.') . '</span>',
-			'<strong>' . $x('Reports are delivered', 'Remise des rapports') . '</strong><span>' . $x('You receive your results.', 'Vous recevez vos résultats.') . '</span>',
+			'<strong>' . $x('Testing begins', 'Les analyses commencent') . '</strong><span>' . $x('Visit the laboratory in Makepe, or ask for on-site sampling.', 'Venez au laboratoire à Makepe, ou demandez un prélèvement sur site.') . '</span>',
+			'<strong>' . $x('Reports are delivered', 'Remise des rapports') . '</strong><span>' . $x('You receive results compared to applicable standards, with treatment advice when needed.', 'Vous recevez des résultats comparés aux normes applicables, avec conseil de traitement si besoin.') . '</span>',
 		), 'rd-steps'), true);
 	$lab .= rd_section(
 		rd_head('05', $x('Submit a sample', 'Soumettre un échantillon'), $x('Before you write, have these ready', 'Avant de nous écrire, préparez ceci')) .
@@ -441,40 +457,8 @@ function rd_pages_content($lang, array $img) {
 		), 'rd-check') .
 		rd_h($x('Water test request', 'Demande d’analyse d’eau'), 3) .
 		rd_form_block(rd_cf7_form($lang, 'water'), $x('Water test request', 'Demande d’analyse d’eau')) .
-		rd_p($x('Prefer to write? ', 'Vous préférez écrire ? ') . $mail('waterlab') . ' &middot; ' . $x('Call', 'Appeler') . ' <a href="' . $tel . '">' . $phone . '</a>. ' . $hoursShort . '.', 'rd-note'), false, '', 'water-test');
+		rd_p($x('Prefer to write? ', 'Vous préférez écrire ? ') . $mail('rd_waterlab') . ' &middot; ' . $x('Call', 'Appeler') . ' <a href="' . $tel . '">' . $phone . '</a>. ' . $hoursShort . '.', 'rd-note'), false, '', 'water-test');
 	$out['water-laboratory'] = $lab;
-
-	/* ---------------------------------------------------------------- ABOUT */
-	$out['about'] = rd_page_hero(
-			$x('About', 'À propos'),
-			$x('About RD Engineering Solution', 'À propos de RD Engineering Solution'),
-			$x('Water, sanitation and energy from Bonassama-Douala — engineering, laboratory, training and products under one roof.', 'Eau, assainissement et énergie depuis Bonassama-Douala — ingénierie, laboratoire, formation et produits sous le même toit.'),
-			$closeBtns,
-			$heroMedia(isset($img['team']) ? $img['team'] : 0, $x('Team / office photo to be supplied', 'Photo d’équipe / bureau à fournir'))
-		) .
-		rd_section(
-			rd_p($x('RD Engineering Solution works on water, sanitation and energy in Africa. From Bonassama-Douala, Cameroon, we combine engineering services, a water testing laboratory, professional training and a range of products.', 'RD Engineering Solution intervient dans l’eau, l’assainissement et l’énergie en Afrique. Depuis Bonassama-Douala, au Cameroun, nous réunissons des services d’ingénierie, un laboratoire d’analyse de l’eau, de la formation professionnelle et une gamme de produits.')) .
-			rd_h($x('What drives our work', 'Ce qui guide notre travail'), 2) .
-			rd_ul(array(
-				'<strong>' . $x('Research and development:', 'Recherche et développement :') . '</strong> ' . $x('developing affordable and accessible water treatment solutions.', 'mise au point de solutions de traitement de l’eau abordables et accessibles.'),
-				'<strong>' . $x('Training and awareness:', 'Formation et sensibilisation :') . '</strong> ' . $x('building community and institutional capacity on water safety.', 'renforcement des capacités des communautés et des institutions en matière de sécurité de l’eau.'),
-				'<strong>' . $x('Local relevance:', 'Pertinence locale :') . '</strong> ' . $x('engineering solutions tailored to local contexts.', 'solutions d’ingénierie adaptées aux contextes locaux.'),
-			)) .
-			rd_p($sampleNote, 'rd-note')) .
-		rd_section(
-			rd_head('01', $x('Company record', 'Dossier de l’entreprise'), $x('What we cannot show yet', 'Ce que nous ne pouvons pas encore montrer')) .
-			rd_file(array(
-				array($x('Team members: names, roles and qualifications', 'Équipe : noms, fonctions et qualifications'), $tbs),
-				array($x('Company registration and tax numbers', 'Numéros d’immatriculation et d’identifiant fiscal'), $tbs),
-				array($x('Partners and references', 'Partenaires et références'), $tbs),
-			)) .
-			rd_h($x('Projects', 'Projets'), 3) . $slots, true) .
-		rd_page_close(
-			$x('Tell us about your project', 'Parlez-nous de votre projet'),
-			$x('NGOs, municipalities, companies and individuals are welcome.', 'ONG, municipalités, entreprises et particuliers sont les bienvenus.'),
-			$closeBtns,
-			$emails
-		);
 
 	/* ---------------------------------------------------------------- TENDERS */
 	$out['tenders'] = rd_page_hero(
@@ -489,29 +473,35 @@ function rd_pages_content($lang, array $img) {
 		rd_section(
 			rd_h($x('Company details', 'Informations sur l’entreprise'), 2) .
 			rd_ul(array(
-				'<strong>' . $x('Legal name:', 'Dénomination :') . '</strong> RD Engineering Solution',
+				'<strong>' . $x('Legal name:', 'Raison sociale :') . '</strong> ' . $legalName,
 				'<strong>' . $x('Base:', 'Siège :') . '</strong> ' . $base,
-				'<strong>' . $x('Telephone:', 'Téléphone :') . '</strong> <a href="' . $tel . '">' . $phone . '</a>',
+				'<strong>' . $x('NIU:', 'NIU :') . '</strong> ' . $niu,
+				'<strong>' . $x('Telephone:', 'Téléphone :') . '</strong> <a href="' . $tel . '">' . $phone . '</a> · ' . $phoneAlt,
 				'<strong>' . $x('Hours:', 'Horaires :') . '</strong> ' . $hoursShort,
+				'<strong>' . $x('Working languages:', 'Langues de travail :') . '</strong> ' . $x('French, English and Swahili', 'Français, anglais et swahili'),
+				'<strong>' . $x('Intervention zone:', 'Zone d’intervention :') . '</strong> ' . $x('Central, West and East Africa', 'Afrique centrale, de l’Ouest et de l’Est'),
 			)) .
 			rd_h($x('Service categories', 'Catégories de services'), 2) .
 			rd_ul(array(
-				$x('Engineering and consultancy for water, sanitation and energy', 'Ingénierie et conseil pour l’eau, l’assainissement et l’énergie'),
-				$x('Water quality testing', 'Analyse de la qualité de l’eau'),
-				$x('Professional training', 'Formation professionnelle'),
-				$x('Supply of engineering and laboratory products', 'Fourniture de produits d’ingénierie et de laboratoire'),
-			))) .
+				$x('Engineering office: studies, design, tender dossiers, works supervision, audits', 'Bureau d’études : études, conception, DAO, contrôle des travaux, audits'),
+				$x('Works and construction: boreholes, water supply, sanitation, solar and design–build', 'Travaux et construction : forages, adduction, assainissement, solaire et conception-réalisation'),
+				$x('MINMIDT-approved water analysis laboratory', 'Laboratoire d’analyse de l’eau agréé MINMIDT'),
+				$x('Professional training with AWA / RDWB', 'Formation professionnelle avec AWA / RDWB'),
+				$x('Supply of water treatment products and reagents', 'Fourniture de produits de traitement de l’eau et de réactifs'),
+			)) .
+			rd_h($x('Clients and partners (named in the company profile)', 'Clients et partenaires (nommés dans le profil d’entreprise)'), 2) .
+			rd_p('AWA · RDWB · CAWST · SGS · HYDRAC · NMAG Group · ATZ · CSIPA · FNE · MINEPDED · Engineers Without Borders · ABC SARL', 'rd-note')) .
 		rd_section(
-			rd_head('01', $x('Procurement readiness', 'Pour les équipes achats'), $x('Supplier file: status of each item', 'Dossier fournisseur : état de chaque pièce'), $x('None of these documents is published yet. Ask for any of them by email and it will be supplied when available.', 'Aucune de ces pièces n’est encore publiée. Demandez-les par e-mail : elles seront fournies dès qu’elles seront disponibles.')) .
+			rd_head('01', $x('Procurement readiness', 'Pour les équipes achats'), $x('Supplier file: status of each item', 'Dossier fournisseur : état de chaque pièce'), $x('Known items from the December 2026 company profile are filled in. Ask for any scan not yet published as a download.', 'Les éléments connus du profil d’entreprise de décembre 2026 sont renseignés. Demandez tout scan non encore publié en téléchargement.')) .
 			$fileBlock, true);
 
 	/* ---------------------------------------------------------------- CONTACT */
 	$reach = rd_group(
 			rd_h($x('Other ways to reach us', 'Autres moyens de nous joindre'), 2) .
 			rd_ulc(array(
-				'<strong>' . $x('Phone:', 'Téléphone :') . '</strong> <a href="' . $tel . '">' . $phone . '</a> <span class="rd-note-inline">(' . $x('WhatsApp to be confirmed', 'WhatsApp à confirmer') . ')</span>',
+				'<strong>' . $x('Phone:', 'Téléphone :') . '</strong> <a href="' . $tel . '">' . $phone . '</a> · ' . $phoneAlt,
 				'<strong>' . $x('Engineering:', 'Ingénierie :') . '</strong> ' . $mail('services'),
-				'<strong>' . $x('Laboratory:', 'Laboratoire :') . '</strong> ' . $mail('waterlab'),
+				'<strong>' . $x('Laboratory:', 'Laboratoire :') . '</strong> ' . $mail('rd_waterlab'),
 				'<strong>' . $x('Training:', 'Formation :') . '</strong> ' . $mail('training'),
 				'<strong>' . $x('Products:', 'Produits :') . '</strong> ' . $mail('products'),
 				'<strong>' . $x('Address:', 'Adresse :') . '</strong> ' . $base,
@@ -541,60 +531,46 @@ function rd_pages_content($lang, array $img) {
 	$train = rd_page_hero(
 		$x('Services · Training', 'Services · Formation'),
 		$x('Professional Training', 'Formation professionnelle'),
-		$x('Technical courses with certificates — for technicians, engineers, NGOs, municipalities and companies. Corporate and on-site options.', 'Formations techniques avec certificat — pour techniciens, ingénieurs, ONG, municipalités et entreprises. Options entreprise et sur site.'),
+		$x('Short, practical, certificating courses with Advanced WASH Africa (AWA) and the NGO RDWB — in Makepe, Douala, or online.', 'Formations courtes, pratiques et certifiantes avec Advanced WASH Africa (AWA) et l’ONG RDWB — à Makepe, Douala, ou en ligne.'),
 		$trainBtns,
 		$heroMedia(isset($img['training']) ? $img['training'] : 0, $x('Training session photo to be supplied', 'Photo de session de formation à fournir'))
 	);
 	$train .= rd_section(
-		rd_head('01', $x('Who this is for', 'Pour qui'), $x('People and teams who need practical skills', 'Personnes et équipes qui ont besoin de compétences pratiques'), $x('Students, technicians, engineers, NGO and municipal staff, and private companies upgrading field skills.', 'Étudiants, techniciens, ingénieurs, agents d’ONG et de municipalités, et entreprises renforçant les compétences terrain.')) .
-		rd_p($sampleNote, 'rd-note'));
+		rd_head('01', $x('Who this is for', 'Pour qui'), $x('People and teams who need practical skills', 'Personnes et équipes qui ont besoin de compétences pratiques'), $x('Technicians, drillers, recent graduates and project teams — plus NGO and municipal staff upgrading field skills.', 'Techniciens, foreurs, jeunes diplômés et équipes de projet — ainsi que le personnel d’ONG et de municipalités renforçant les compétences terrain.')));
 	$train .= rd_section(
-		rd_head('02', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Draft programme list for layout. Owner will confirm titles, duration and certificates.', 'Liste provisoire pour la mise en page. Le propriétaire confirmera titres, durée et certificats.')) .
+		rd_head('02', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Detailed calendars and fees stay on request until published.', 'Calendriers et tarifs détaillés restent sur demande tant qu’ils ne sont pas publiés.')) .
 		rd_scope_grid(
 			$x('Programmes offered', 'Programmes proposés'),
 			array(
 				$x('Technical training in WASH engineering', 'Formation technique en ingénierie WASH'),
-				$x('Water testing and laboratory practice (sample)', 'Analyse de l’eau et pratique de laboratoire (exemple)'),
-				$x('Renewable energy / solar pumping (sample)', 'Énergie renouvelable / pompage solaire (exemple)'),
+				$x('Water testing and laboratory practice', 'Analyse de l’eau et pratique de laboratoire'),
+				$x('Renewable energy / solar pumping', 'Énergie renouvelable / pompage solaire'),
 				$x('Short courses for NGOs and municipalities', 'Formations courtes pour ONG et municipalités'),
 				$x('Community training on safe water and hygiene', 'Formation communautaire sur l’eau potable et l’hygiène'),
-				$x('Project management and monitoring workshops (sample)', 'Ateliers de gestion de projet et de suivi (exemple)'),
 			),
 			$x('Delivery and outcomes', 'Modalités et résultats'),
 			array(
+				$x('Delivered with AWA and RDWB', 'Dispensées avec AWA et RDWB'),
+				$x('In Makepe, Douala, or online', 'À Makepe, Douala, ou en ligne'),
 				$x('Certificate on successful completion', 'Certificat à l’issue de la formation'),
 				$x('Corporate / on-site training on request', 'Formation en entreprise / sur site sur demande'),
-				$x('Internship and mentorship (sample — to confirm)', 'Stage et mentorat (exemple — à confirmer)'),
 				$x('Course calendar and fees', 'Calendrier et tarifs') . ' — ' . rd_chip($tbs),
 				$x('Trainer CVs and outlines', 'CV des formateurs et plans de cours') . ' — ' . rd_chip($tbs),
 			)
 		), true);
 	$train .= rd_section(
-		rd_head('03', $x('Sample course sheets', 'Fiches cours types'), $x('How courses will be presented', 'Comment les cours seront présentés')) .
-		rd_group(
-			rd_group(
-				rd_p('<strong>' . $x('Sample · Safe water sampling', 'Exemple · Prélèvement d’eau potable') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Duration', 'Durée') . ': ' . $tbs . ' · ' . $x('Audience', 'Public') . ': ' . $tbs . ' · ' . $x('Outcome', 'Résultat') . ': ' . $x('Certificate', 'Certificat') . ' — ' . rd_chip($tbc)),
-				'rd-slot'
-			) .
-			rd_group(
-				rd_p('<strong>' . $x('Sample · Solar pump basics', 'Exemple · Bases pompe solaire') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Duration', 'Durée') . ': ' . $tbs . ' · ' . $x('Audience', 'Public') . ': ' . $tbs . ' · ' . $x('Outcome', 'Résultat') . ': ' . $tbs),
-				'rd-slot'
-			) .
-			rd_group(
-				rd_p('<strong>' . $x('Sample · Lab practice day', 'Exemple · Journée pratique labo') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Duration', 'Durée') . ': ' . $tbs . ' · ' . $x('Audience', 'Public') . ': ' . $tbs . ' · ' . $x('Outcome', 'Résultat') . ': ' . $tbs),
-				'rd-slot'
-			),
-			'rd-slots'
-		) .
-		rd_media_slot($x('Classroom / field training photo to be supplied', 'Photo de formation en salle / terrain à fournir')));
+		rd_head('03', $x('How to enrol', 'Comment s’inscrire'), $x('Tell us the audience and topic', 'Indiquez le public et le thème')) .
+		rd_ulc(array(
+			$x('Who will attend (role and number of people).', 'Qui participera (rôle et nombre de personnes).'),
+			$x('Preferred topic and whether Makepe, online or on-site.', 'Thème souhaité et modalité : Makepe, en ligne ou sur site.'),
+			$x('Preferred dates or urgency.', 'Dates souhaitées ou urgence.'),
+		), 'rd-check') .
+		(isset($img['training']) && $img['training'] ? rd_img($img['training'], '', '', 'large', 'loading="lazy" decoding="async"') : ''));
 	$train .= rd_section(
 		rd_head('04', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
-		rd_details($x('Who can enrol?', 'Qui peut s’inscrire ?'), $x('Students, technicians, engineers and professionals seeking to upgrade skills or meet certification needs.', 'Étudiants, techniciens, ingénieurs et professionnels souhaitant renforcer leurs compétences ou répondre à des exigences de certification.')) .
+		rd_details($x('Who can enrol?', 'Qui peut s’inscrire ?'), $x('Technicians, drillers, recent graduates, project teams, NGO and municipal staff, and private companies upgrading field skills.', 'Techniciens, foreurs, jeunes diplômés, équipes de projet, agents d’ONG et de municipalités, et entreprises renforçant les compétences terrain.')) .
 		rd_details($x('Do you provide certificates?', 'Délivrez-vous des certificats ?'), $x('Yes. Participants receive a certificate on successful completion of each programme.', 'Oui. Les participants reçoivent un certificat après avoir terminé avec succès chaque programme.')) .
-		rd_details($x('Can you train on site?', 'Pouvez-vous former sur site ?'), $x('Yes. We offer tailored corporate and on-site programmes.', 'Oui. Nous proposons des programmes sur mesure en entreprise et sur site.')), true);
+		rd_details($x('Where do courses run?', 'Où se déroulent les formations ?'), $x('At Makepe, Douala, online, or on-site for corporate programmes.', 'À Makepe, Douala, en ligne, ou sur site pour les programmes entreprise.')), true);
 	$train .= rd_page_close(
 		$x('Plan a training', 'Planifiez une formation'),
 		$x('Tell us the topic, audience and location. We reply from the training desk.', 'Indiquez le thème, le public et le lieu. Nous répondons depuis le bureau formation.'),
@@ -612,23 +588,22 @@ function rd_pages_content($lang, array $img) {
 	$prod = rd_page_hero(
 		$x('Services · Products', 'Services · Produits'),
 		$x('Products', 'Produits'),
-		$x('Water treatment, sanitation and energy products — plus kits and after-sales. Prices on request.', 'Produits pour l’eau, l’assainissement et l’énergie — plus kits et SAV. Prix sur demande.'),
+		$x('Drinking-water disinfection, filtration, Mini RO and distilled water — plus reagents and laboratory equipment. Prices on request.', 'Désinfection de l’eau de boisson, filtration, Mini RO et eau distillée — plus réactifs et équipements de laboratoire. Prix sur demande.'),
 		$prodBtns,
 		$heroMedia(isset($img['products']) ? $img['products'] : 0, $x('Product / catalogue photo to be supplied', 'Photo catalogue / produit à fournir'))
 	);
 	$prod .= rd_section(
-		rd_head('01', $x('Who this is for', 'Pour qui'), $x('Buyers who need supply with support', 'Acheteurs qui ont besoin de fourniture avec support'), $x('Projects, municipalities, NGOs and companies that need equipment, kits or consumables with clear after-sales.', 'Projets, municipalités, ONG et entreprises qui ont besoin d’équipements, kits ou consommables avec un SAV clair.')) .
-		rd_p($sampleNote, 'rd-note'));
+		rd_head('01', $x('Who this is for', 'Pour qui'), $x('Buyers who need supply with support', 'Acheteurs qui ont besoin de fourniture avec support'), $x('Households, institutions, projects, municipalities, NGOs and companies that need treatment products, kits or consumables with clear after-sales.', 'Ménages, institutions, projets, municipalités, ONG et entreprises qui ont besoin de produits de traitement, kits ou consommables avec un SAV clair.')));
 	$prod .= rd_section(
-		rd_head('02', $x('Catalogue outline', 'Esquisse du catalogue'), $x('Categories and support', 'Catégories et support'), $x('Sample category lists for layout. SKUs, prices and stock stay as gaps.', 'Listes de catégories pour la mise en page. Références, prix et stock restent en écart.')) .
+		rd_head('02', $x('Catalogue', 'Catalogue'), $x('Named products and support', 'Produits nommés et support'), $x('SKUs, pack sizes, stock and lead times stay on request.', 'Références, conditionnements, stock et délais restent sur demande.')) .
 		rd_scope_grid(
 			$x('Product lines', 'Gammes de produits'),
 			array(
-				$x('Water treatment and sanitation: filters, chlorine, latrine slabs, handwashing kits', 'Traitement de l’eau et assainissement : filtres, chlore, dalles, kits de lavage des mains'),
-				$x('Renewable energy: solar pumps, solar lighting, efficient stoves', 'Énergie renouvelable : pompes solaires, éclairage solaire, foyers améliorés'),
-				$x('Engineering and field kits: drilling kits, water testing kits', 'Kits d’ingénierie et de terrain : kits de forage, kits d’analyse'),
-				$x('Spare parts and consumables (sample)', 'Pièces détachées et consommables (exemple)'),
-				$x('Locally developed innovations (sample — to confirm)', 'Innovations locales (exemple — à confirmer)'),
+				$x('Aquatabs — to disinfect drinking water', 'Aquatabs — pour désinfecter l’eau de boisson'),
+				$x('Water filters for households and institutions', 'Filtres à eau pour ménages et institutions'),
+				$x('Mini RO (reverse osmosis)', 'Mini RO (osmose inverse)'),
+				$x('Distilled water for technical and laboratory use', 'Eau distillée pour usage technique et de laboratoire'),
+				$x('Laboratory equipment and reagents', 'Équipements et réactifs de laboratoire'),
 			),
 			$x('Commercial terms', 'Conditions commerciales'),
 			array(
@@ -640,44 +615,34 @@ function rd_pages_content($lang, array $img) {
 			)
 		), true);
 	$prod .= rd_section(
-		rd_head('03', $x('Sample product cards', 'Fiches produit types'), $x('How items will appear', 'Comment les articles apparaîtront')) .
+		rd_head('03', $x('Product cards', 'Fiches produit'), $x('What we list today', 'Ce que nous listons aujourd’hui')) .
 		rd_group(
 			rd_group(
-				rd_p('<strong>' . $x('Sample · Household filter kit', 'Exemple · Kit filtre domestique') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Use', 'Usage') . ': ' . $tbs . ' · ' . $x('Price', 'Prix') . ': ' . $tbc . ' · ' . $x('Photo', 'Photo') . ': ' . $tbs),
+				rd_p('<strong>Aquatabs</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Disinfect drinking water', 'Désinfecter l’eau de boisson') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
 				'rd-slot'
 			) .
 			rd_group(
-				rd_p('<strong>' . $x('Sample · Solar pump set', 'Exemple · Ensemble pompe solaire') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Use', 'Usage') . ': ' . $tbs . ' · ' . $x('Price', 'Prix') . ': ' . $tbc . ' · ' . $x('Photo', 'Photo') . ': ' . $tbs),
+				rd_p('<strong>' . $x('Water filters', 'Filtres à eau') . '</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Households and institutions', 'Ménages et institutions') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
 				'rd-slot'
 			) .
 			rd_group(
-				rd_p('<strong>' . $x('Sample · Field test kit', 'Exemple · Kit d’analyse terrain') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Use', 'Usage') . ': ' . $tbs . ' · ' . $x('Price', 'Prix') . ': ' . $tbc . ' · ' . $x('Photo', 'Photo') . ': ' . $tbs),
+				rd_p('<strong>Mini RO</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Reverse osmosis treatment', 'Traitement par osmose inverse') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
 				'rd-slot'
 			) .
 			rd_group(
-				rd_p('<strong>' . $x('Sample · Chlorine dosing set', 'Exemple · Ensemble dosage chlore') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Use', 'Usage') . ': ' . $tbs . ' · ' . $x('Price', 'Prix') . ': ' . $tbc . ' · ' . $x('Photo', 'Photo') . ': ' . $tbs),
-				'rd-slot'
-			) .
-			rd_group(
-				rd_p('<strong>' . $x('Sample · Handwashing station', 'Exemple · Station de lavage des mains') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Use', 'Usage') . ': ' . $tbs . ' · ' . $x('Price', 'Prix') . ': ' . $tbc . ' · ' . $x('Photo', 'Photo') . ': ' . $tbs),
-				'rd-slot'
-			) .
-			rd_group(
-				rd_p('<strong>' . $x('Sample · Spare parts pack', 'Exemple · Pack pièces détachées') . '</strong> ' . rd_chip($sample)) .
-				rd_p($x('Use', 'Usage') . ': ' . $tbs . ' · ' . $x('Price', 'Prix') . ': ' . $tbc . ' · ' . $x('Photo', 'Photo') . ': ' . $tbs),
+				rd_p('<strong>' . $x('Distilled water', 'Eau distillée') . '</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Technical and laboratory use', 'Usage technique et de laboratoire') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
 				'rd-slot'
 			),
 			'rd-slots'
 		) .
-		rd_media_slot($x('Catalogue photography to be supplied', 'Photographies catalogue à fournir')));
+		(isset($img['products']) && $img['products'] ? rd_img($img['products'], '', '', 'large', 'loading="lazy" decoding="async"') : ''));
 	$prod .= rd_section(
 		rd_head('04', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
-		rd_details($x('What do you supply?', 'Que fournissez-vous ?'), $x('Engineering and laboratory products such as water treatment equipment, testing instruments, spare parts and consumables.', 'Produits d’ingénierie et de laboratoire : équipements de traitement, instruments d’analyse, pièces et consommables.')) .
+		rd_details($x('What do you supply?', 'Que fournissez-vous ?'), $x('Aquatabs, filters, Mini RO, distilled water, reagents and laboratory equipment.', 'Aquatabs, filtres, Mini RO, eau distillée, réactifs et équipements de laboratoire.')) .
 		rd_details($x('After-sales support?', 'Service après-vente ?'), $x('Yes. Technical support, maintenance and replacement services.', 'Oui. Assistance technique, maintenance et remplacement.')) .
 		rd_details($x('How do I get a quote?', 'Comment obtenir un devis ?'), $x('Contact us with your product needs; we reply with pricing and availability.', 'Contactez-nous avec vos besoins ; nous répondons avec prix et disponibilité.')), true);
 	$prod .= rd_page_close(
@@ -702,20 +667,20 @@ function rd_pages_content($lang, array $img) {
 			rd_details($x('Custom solutions?', 'Solutions sur mesure ?'), $x('Yes. Designs and plans are tailored to the site and client needs.', 'Oui. Conceptions et plans adaptés au site et aux besoins du client.'))) .
 		rd_section(
 			rd_head('02', $x('Water laboratory', 'Laboratoire d’eau'), $x('Testing and sampling', 'Analyses et prélèvements')) .
-			rd_details($x('What does the laboratory offer?', 'Que propose le laboratoire ?'), $x('Chemical, physical and microbiological analyses for domestic, industrial and environmental use.', 'Analyses chimiques, physiques et microbiologiques pour usages domestiques, industriels et environnementaux.')) .
-			rd_details($x('Which parameters?', 'Quels paramètres ?'), $x('pH, turbidity, TDS, hardness, nitrates, heavy metals, E. coli and other key indicators.', 'pH, turbidité, TDS, dureté, nitrates, métaux lourds, E. coli et autres indicateurs clés.')) .
+			rd_details($x('What does the laboratory offer?', 'Que propose le laboratoire ?'), $x('MINMIDT-approved physico-chemical, microbiological and pollution-control analyses, plus treatment advice and equipment supply.', 'Analyses physico-chimiques, microbiologiques et de contrôle de pollution agréées MINMIDT, plus conseil en traitement et fourniture d’équipements.')) .
+			rd_details($x('Which parameters?', 'Quels paramètres ?'), $x('pH, turbidity, conductivity, hardness, iron, nitrates, total coliforms, E. coli and effluent monitoring.', 'pH, turbidité, conductivité, dureté, fer, nitrates, coliformes totaux, E. coli et suivi d’effluents.')) .
 			rd_details($x('Who can use it?', 'Qui peut y faire appel ?'), $x('Individuals, companies, municipalities, NGOs and government agencies.', 'Particuliers, entreprises, municipalités, ONG et administrations.')) .
-			rd_details($x('How do I submit a sample?', 'Comment soumettre un échantillon ?'), $x('Visit the laboratory or ask for sampling guidelines; on-site sampling is available.', 'Venez au laboratoire ou demandez les consignes ; le prélèvement sur site est possible.')), true) .
+			rd_details($x('How do I submit a sample?', 'Comment soumettre un échantillon ?'), $x('Visit the laboratory in Makepe or ask for sampling guidelines; on-site sampling is available.', 'Venez au laboratoire à Makepe ou demandez les consignes ; le prélèvement sur site est possible.')), true) .
 		rd_section(
 			rd_head('03', $x('Training and products', 'Formation et produits'), $x('Courses and supply', 'Cours et fourniture')) .
-			rd_details($x('What training do you provide?', 'Quelle formation proposez-vous ?'), $x('Technical and professional training in engineering, laboratory analysis, project management, safety and equipment operation.', 'Formation technique et professionnelle en ingénierie, analyse, gestion de projet, sécurité et utilisation d’équipements.')) .
+			rd_details($x('What training do you provide?', 'Quelle formation proposez-vous ?'), $x('Short, practical, certificating courses with AWA and RDWB — in Makepe, online or on-site.', 'Formations courtes, pratiques et certifiantes avec AWA et RDWB — à Makepe, en ligne ou sur site.')) .
 			rd_details($x('Certificates?', 'Certificats ?'), $x('Yes, on successful completion of each programme.', 'Oui, à l’issue réussie de chaque programme.')) .
-			rd_details($x('What products do you supply?', 'Quels produits fournissez-vous ?'), $x('Water treatment equipment, testing instruments, spare parts and consumables.', 'Équipements de traitement, instruments d’analyse, pièces et consommables.')) .
+			rd_details($x('What products do you supply?', 'Quels produits fournissez-vous ?'), $x('Aquatabs, filters, Mini RO, distilled water, reagents and laboratory equipment.', 'Aquatabs, filtres, Mini RO, eau distillée, réactifs et équipements de laboratoire.')) .
 			rd_details($x('After-sales?', 'SAV ?'), $x('Yes. Technical support, maintenance and replacement.', 'Oui. Assistance technique, maintenance et remplacement.'))) .
 		rd_section(
 			rd_head('04', $x('Contact', 'Contact'), $x('Reach the right desk', 'Joindre le bon bureau')) .
 			rd_details($x('How do I contact you?', 'Comment vous contacter ?'), $x('Use the contact form, email or phone for enquiries and bookings.', 'Formulaire de contact, e-mail ou téléphone pour les demandes et réservations.')) .
-			rd_details($x('Where are you based?', 'Où êtes-vous basés ?'), $x('Bonassama-Douala, Cameroon. We serve clients nationwide and across the region.', 'Bonassama-Douala, Cameroun. Nous servons des clients dans le pays et la région.')) .
+			rd_details($x('Where are you based?', 'Où êtes-vous basés ?'), $x('Makepe, Douala 5e, Cameroon. We work across Central, West and East Africa.', 'Makepe, Douala 5e, Cameroun. Nous intervenons en Afrique centrale, de l’Ouest et de l’Est.')) .
 			rd_details($x('Business hours?', 'Horaires ?'), $hoursShort), true) .
 		rd_page_close(
 			$x('Still need help?', 'Besoin d’aide encore ?'),
