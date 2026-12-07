@@ -489,14 +489,6 @@ get_header();
 					<li><?php echo $site_img($shot[0], $shot[1], 'rd-shots__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html($shot[1]); ?></span></li>
 				<?php endforeach; ?>
 			</ul>
-			<div class="rd-partners-names" aria-label="<?php echo esc_attr($t('Clients and partners', 'Clients et partenaires')); ?>">
-				<p class="rd-eyebrow"><?php echo $e('Clients and partners', 'Clients et partenaires'); ?></p>
-				<ul>
-					<?php foreach ($partners as $partner) : ?>
-						<li><?php echo esc_html($partner); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			</div>
 		</div>
 	</section>
 
@@ -530,6 +522,36 @@ get_header();
 					</li>
 				<?php endforeach; ?>
 			</ul>
+		</div>
+	</section>
+
+	<?php
+	$partners = apply_filters('rd_partners', $partners);
+	$partner_tiles = '';
+	foreach ($partners as $partner) {
+		$partner_tiles .= '<li><span class="rd-marquee__name">' . esc_html($partner) . '</span></li>';
+	}
+	?>
+	<section class="rd-partners rd-reveal" id="partners" aria-labelledby="rd-partners-title">
+		<div class="rd-container">
+			<input type="checkbox" id="rd-marquee-pause" class="rd-marquee__toggle" aria-controls="rd-partners-marquee">
+			<div class="rd-partners__head">
+				<div>
+					<p class="rd-eyebrow"><?php echo $e('06 · Network', '06 · Réseau'); ?></p>
+					<h2 id="rd-partners-title"><?php echo $e('Clients and partners', 'Clients et partenaires'); ?></h2>
+					<p class="rd-partners__note"><?php echo $e('Named in the company profile. Logos will replace these nameplates when permissions are confirmed.', 'Nommés dans le profil d’entreprise. Les logos remplaceront ces plaques dès que les autorisations seront confirmées.'); ?></p>
+				</div>
+				<label for="rd-marquee-pause" class="rd-marquee__btn">
+					<span class="rd-marquee__off"><?php echo $e('Pause scrolling', 'Mettre en pause'); ?></span>
+					<span class="rd-marquee__on"><?php echo $e('Resume scrolling', 'Reprendre le défilement'); ?></span>
+				</label>
+			</div>
+			<div class="rd-marquee" id="rd-partners-marquee">
+				<ul class="rd-marquee__track">
+					<?php echo $partner_tiles; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo str_replace('<li>', '<li aria-hidden="true">', $partner_tiles); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</ul>
+			</div>
 		</div>
 	</section>
 
