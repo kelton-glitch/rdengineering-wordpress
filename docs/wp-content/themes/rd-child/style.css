@@ -525,13 +525,13 @@ h3 { font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2rem); }
 .rd-land h1,
 .rd-land__title {
 	color: #fff; font-family: var(--rd-head); text-transform: uppercase;
-	font-size: clamp(1.55rem, 1.05rem + 2vw, 2.65rem); line-height: 1.08; letter-spacing: 0.01em;
-	max-width: 34ch; margin: 0 0 1.15rem; font-weight: 700;
+	font-size: clamp(1.65rem, 1.15rem + 2.2vw, 2.85rem); line-height: 1.08; letter-spacing: 0.01em;
+	max-width: 28ch; margin: 0 0 1.15rem; font-weight: 700;
 }
-/* French country line is longer — slightly tighter type, wider measure. */
+/* French bureau line is longer — slightly tighter type, wider measure so FR/EN heroes match height. */
 html[lang^="fr"] .rd-land__title {
-	font-size: clamp(1.35rem, 0.95rem + 1.7vw, 2.25rem);
-	max-width: 36ch;
+	font-size: clamp(1.45rem, 1.05rem + 1.85vw, 2.45rem);
+	max-width: 34ch;
 	letter-spacing: 0.005em;
 }
 .rd-land__title .rd-word,
@@ -547,43 +547,9 @@ html[lang^="fr"] .rd-land__title {
 }
 .rd-land__sub--lead .rd-word { color: var(--rd-accent); }
 .rd-land__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.rd-land__countries {
-	list-style: none; margin: 0 0 1.35rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem;
-}
-.rd-land__countries li {
-	margin: 0; padding: 0.45rem 0.8rem; border: 1px solid rgba(255, 255, 255, 0.35);
-	font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem;
-	color: #fff; line-height: 1.2; background: rgba(255, 255, 255, 0.06);
-}
-.rd-land__checks {
-	list-style: none; margin: 1.35rem 0 0; padding: 0;
-	display: flex; flex-wrap: wrap; gap: 0.45rem 0.85rem;
-}
-.rd-land__checks li { display: flex; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.9rem; color: rgba(255,255,255,0.92); }
+.rd-land__checks { list-style: none; margin: 1.35rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+.rd-land__checks li { display: flex; align-items: center; gap: 0.55rem; margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.92); }
 .rd-land__checks .rd-ico { color: var(--rd-energy); flex-shrink: 0; }
-.rd-metier__list--tight { gap: 0.65rem; }
-.rd-metier__list--tight strong { font-size: 0.98rem; line-height: 1.3; }
-.rd-land__stats--compact > li > span:not(.rd-land__stat-label) { display: none; }
-.rd-sectors--photo li {
-	padding: 0 0 1.15rem; overflow: hidden; background: #fff; border: 1px solid var(--rd-line);
-	border-top: 3px solid var(--rd-primary);
-}
-.rd-sectors__pic { margin: 0 0 0.85rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--rd-mist); }
-.rd-sectors__img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rd-sectors--photo .rd-sectors__ico,
-.rd-sectors--photo strong,
-.rd-sectors--photo > span:not(.rd-sectors__ico) { margin-inline: 1.1rem; }
-.rd-sectors--photo .rd-sectors__ico { margin-bottom: 0.25rem; }
-.rd-work { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
-.rd-work li { margin: 0; background: #fff; border: 1px solid var(--rd-line); overflow: hidden; display: grid; }
-.rd-work__pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--rd-mist); }
-.rd-work__img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rd-work__body { padding: 1.15rem 1.25rem 1.35rem; display: grid; gap: 0.45rem; }
-.rd-work__body h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
-.rd-work__body p { margin: 0; color: var(--rd-muted); line-height: 1.5; }
-@media (min-width: 700px) {
-	.rd-work { grid-template-columns: repeat(3, 1fr); }
-}
 .rd-land__tagline {
 	margin: auto 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(22, 196, 214, 0.45);
 	font-family: Georgia, "Times New Roman", serif; font-style: italic; text-transform: none; letter-spacing: 0;
