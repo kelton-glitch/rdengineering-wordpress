@@ -13,3 +13,8 @@ node_modules/
 Thumbs.db
 CLAUDE.md
 .claude/
+
+# Full-res Drive imports kept locally; commit web-optimized site copies only
+/assets/drive-import/originals/
+/assets/drive-import/rd-awa/
+/assets/drive-import/web-staging/
