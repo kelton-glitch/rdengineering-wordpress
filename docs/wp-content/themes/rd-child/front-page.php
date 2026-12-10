@@ -231,7 +231,7 @@ get_header();
 						<h1 class="rd-land__title">Engineering and works office · <span class="rd-word" style="--rd-i:1">Africa</span></h1>
 						<p class="rd-land__sub rd-land__sub--lead"><span class="rd-word" style="--rd-i:2">Hydraulic</span> and <span class="rd-word" style="--rd-i:3">energy</span> studies, <span class="rd-word" style="--rd-i:4">design</span> and <span class="rd-word" style="--rd-i:5">construction</span>.</p>
 					<?php endif; ?>
-					<p class="rd-land__sub"><?php echo $e('Water, sanitation and energy from Makepe, Douala — design, lab, training and supply under one roof.', 'Eau, assainissement et énergie depuis Makepe, Douala — conception, labo, formation et fourniture sous le même toit.'); ?></p>
+					<p class="rd-land__sub"><?php echo $e('Water, sanitation and energy — design, lab, training and supply under one roof.', 'Eau, assainissement et énergie — conception, labo, formation et fourniture sous le même toit.'); ?></p>
 					<div class="rd-land__cta">
 						<a class="rd-btn rd-land__primary rd-btn--ico" href="<?php echo esc_url($quote); ?>">
 							<?php echo rd_icon('quote', array('size' => 20)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
