@@ -607,10 +607,13 @@ html[lang^="fr"] .rd-land__title {
 .rd-shots--lab { margin-top: 1.5rem; }
 .rd-shots--lab .wp-block-image { margin: 0; }
 .rd-shots--lab img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-.rd-shots--training { margin-top: 1.75rem; }
-.rd-page .rd-shots--training { grid-template-columns: 1fr 1fr; }
+.rd-shots--training,
+.rd-shots--page { margin-top: 1.75rem; }
+.rd-page .rd-shots--training,
+.rd-page .rd-shots--page { grid-template-columns: 1fr 1fr; }
 @media (min-width: 700px) {
-	.rd-page .rd-shots--training { grid-template-columns: repeat(3, 1fr); }
+	.rd-page .rd-shots--training,
+	.rd-page .rd-shots--page { grid-template-columns: repeat(3, 1fr); }
 }
 .rd-recent { margin-top: 2.25rem; }
 .rd-recent > h3 {

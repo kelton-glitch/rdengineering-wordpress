@@ -143,6 +143,31 @@ function rd_media_slot($caption) {
 	);
 }
 
+/**
+ * Theme photo strip from themes/rd-child/img/site/.
+ * $shots = array of array($file, $caption).
+ */
+function rd_site_shots(array $shots, $aria = '', $extraClass = '') {
+	$themeUri = trailingslashit(get_stylesheet_directory_uri()) . 'img/site/';
+	$themeDir = trailingslashit(get_stylesheet_directory()) . 'img/site/';
+	$class = 'rd-shots' . ($extraClass ? ' ' . $extraClass : '');
+	$html = '<ul class="' . esc_attr($class) . '"' . ($aria ? ' aria-label="' . esc_attr($aria) . '"' : '') . '>';
+	$n = 0;
+	foreach ($shots as $shot) {
+		$file = $shot[0];
+		$cap = $shot[1];
+		$path = $themeDir . $file;
+		if (!file_exists($path)) {
+			continue;
+		}
+		list($w, $h) = @getimagesize($path) ?: array(1200, 1200);
+		$html .= '<li><img class="rd-shots__img" src="' . esc_url($themeUri . $file) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr($cap) . '" loading="lazy" decoding="async"><span>' . esc_html($cap) . '</span></li>';
+		$n++;
+	}
+	$html .= '</ul>';
+	return $n ? rd_html($html) : '';
+}
+
 /** Ingerop-style two lists: services provided + technical skills / methods. */
 function rd_scope_grid($servicesTitle, array $services, $skillsTitle, array $skills) {
 	$left = rd_h($servicesTitle, 2) . rd_ulc($services, 'rd-scope__list');
