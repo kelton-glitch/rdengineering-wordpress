@@ -558,6 +558,26 @@ function rd_pages_content($lang, array $img) {
 				$x('Trainer CVs and outlines', 'CV des formateurs et plans de cours') . ' — ' . rd_chip($tbs),
 			)
 		), true);
+	$trainShots = array(
+		array('training-awa-review.jpg', $x('Laptop review in PPE', 'Revue sur ordinateur en EPI')),
+		array('training-awa-instruction.jpg', $x('Classroom instruction', 'Instruction en salle')),
+		array('training-awa-group-demo.jpg', $x('Group demonstration', 'Démonstration de groupe')),
+		array('training-awa-equipment.jpg', $x('Equipment practice', 'Pratique matériel')),
+		array('training-awa-field-kit.jpg', $x('Field testing kit', 'Kit de test terrain')),
+		array('training-awa-team-circle.jpg', $x('Practical exercise', 'Exercice pratique')),
+	);
+	$trainGallery = '<ul class="rd-shots rd-shots--training" aria-label="' . esc_attr($x('Training sessions', 'Sessions de formation')) . '">';
+	$themeUri = trailingslashit(get_stylesheet_directory_uri()) . 'img/site/';
+	$themeDir = trailingslashit(get_stylesheet_directory()) . 'img/site/';
+	foreach ($trainShots as $shot) {
+		$path = $themeDir . $shot[0];
+		if (!file_exists($path)) {
+			continue;
+		}
+		list($w, $h) = @getimagesize($path) ?: array(1200, 1200);
+		$trainGallery .= '<li><img class="rd-shots__img" src="' . esc_url($themeUri . $shot[0]) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr($shot[1]) . '" loading="lazy" decoding="async"><span>' . esc_html($shot[1]) . '</span></li>';
+	}
+	$trainGallery .= '</ul>';
 	$train .= rd_section(
 		rd_head('03', $x('How to enrol', 'Comment s’inscrire'), $x('Tell us the audience and topic', 'Indiquez le public et le thème')) .
 		rd_ulc(array(
@@ -565,7 +585,7 @@ function rd_pages_content($lang, array $img) {
 			$x('Preferred topic and whether Makepe, online or on-site.', 'Thème souhaité et modalité : Makepe, en ligne ou sur site.'),
 			$x('Preferred dates or urgency.', 'Dates souhaitées ou urgence.'),
 		), 'rd-check') .
-		(isset($img['training']) && $img['training'] ? rd_img($img['training'], '', '', 'large', 'loading="lazy" decoding="async"') : ''));
+		$trainGallery);
 	$train .= rd_section(
 		rd_head('04', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
 		rd_details($x('Who can enrol?', 'Qui peut s’inscrire ?'), $x('Technicians, drillers, recent graduates, project teams, NGO and municipal staff, and private companies upgrading field skills.', 'Techniciens, foreurs, jeunes diplômés, équipes de projet, agents d’ONG et de municipalités, et entreprises renforçant les compétences terrain.')) .
