@@ -357,7 +357,9 @@ function rd_pages_content($lang, array $img) {
 			array('bureau-etudes-controle.jpg', $x('Pre-commissioning checks', 'Vérifications avant mise en service')),
 			array('terrain-montage.jpg', $x('Treatment parts assembly', 'Assemblage de pièces de traitement')),
 			array('reglage-filtration-membranaire.jpg', $x('Membrane filtration setup', 'Réglage de filtration membranaire')),
-			array('training-awa-equipment.jpg', $x('Technical equipment demonstration', 'Démonstration technique de matériel')),
+			array('tableau-commande-rd.jpg', $x('Control panel setup', 'Paramétrage du tableau de commande')),
+			array('terrain-equipe-rd.jpg', $x('Field team in PPE', 'Équipe terrain en EPI')),
+			array('pollution-analyse-echantillon.jpg', $x('Effluent analysis', 'Analyse d’effluents')),
 		), $x('Engineering and works in the field', 'Ingénierie et travaux sur le terrain'), 'rd-shots--page'));
 	$eng .= rd_section(
 		rd_head('04', $x('Credentials', 'Pièces'), $x('What engineering can document today', 'Ce que l’ingénierie peut documenter aujourd’hui')) .
@@ -575,13 +577,13 @@ function rd_pages_content($lang, array $img) {
 		rd_site_shots(array(
 			array('training-awa-review.jpg', $x('Laptop review in PPE', 'Revue sur ordinateur en EPI')),
 			array('training-awa-instruction.jpg', $x('Classroom instruction', 'Instruction en salle')),
-			array('training-awa-group-demo.jpg', $x('Group demonstration', 'Démonstration de groupe')),
-			array('training-awa-equipment.jpg', $x('Equipment practice', 'Pratique matériel')),
 			array('training-awa-field-kit.jpg', $x('Field testing kit', 'Kit de test terrain')),
-			array('training-awa-team-circle.jpg', $x('Practical exercise', 'Exercice pratique')),
-			array('training-awa-session.jpg', $x('Training session', 'Session de formation')),
+			array('training-awa-equipment.jpg', $x('Equipment practice', 'Pratique matériel')),
 			array('training-awa-mentor.jpg', $x('Mentoring at the desk', 'Mentorat au bureau')),
+			array('training-awa-session.jpg', $x('Training session', 'Session de formation')),
 			array('training-awa-banner.jpg', $x('AWA training room', 'Salle de formation AWA')),
+			array('training-awa-laptop-work.jpg', $x('Training workstation', 'Poste de formation')),
+			array('training-awa-desk.jpg', $x('Desk coaching', 'Accompagnement au bureau')),
 		), $x('Training sessions', 'Sessions de formation'), 'rd-shots--training'));
 	$train .= rd_section(
 		rd_head('04', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
@@ -662,7 +664,7 @@ function rd_pages_content($lang, array $img) {
 			array('reglage-filtration-membranaire.jpg', $x('Membrane filtration unit', 'Unité de filtration membranaire')),
 			array('tableau-commande-rd.jpg', $x('Control panel setup', 'Paramétrage du tableau de commande')),
 			array('travaux-reservoir.jpg', $x('Stainless reservoir components', 'Composants de réservoir inox')),
-			array('training-awa-device.jpg', $x('Portable field testing device', 'Appareil de test portable')),
+			array('hero-ingenieur-inspection.jpg', $x('Installed treatment equipment', 'Équipement de traitement installé')),
 		), $x('Equipment and supply', 'Équipements et fourniture'), 'rd-shots--page'));
 	$prod .= rd_section(
 		rd_head('04', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
