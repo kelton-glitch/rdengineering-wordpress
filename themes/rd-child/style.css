@@ -1,8 +1,8 @@
 /*
 Theme Name:   RD Engineering (Kadence Child)
 Theme URI:    https://rdengineeringsol.com
-Description:  Design system for RD Engineering Solution on top of Kadence: Guidelines v2 tokens, Field Report UX, accessibility and performance rules.
-Author:       RD Engineering Solution
+Description:  Design system for R&D Engineering Solutions on top of Kadence: Guidelines v2 tokens, Field Report UX, accessibility and performance rules.
+Author:       R&D Engineering Solutions
 Template:     kadence
 Version:      0.4.2
 Text Domain:  rd-child
@@ -564,34 +564,38 @@ html[lang^="fr"] .rd-land__title {
 .rd-land__lead { max-width: 48rem; margin: 0 0 1.75rem; color: var(--rd-muted); line-height: 1.65; }
 .rd-metiers { display: grid; gap: 1.5rem; margin-bottom: 2.25rem; }
 .rd-metier {
+	--rd-metier-pad: clamp(1.25rem, 1rem + 1vw, 1.85rem);
 	background: #fff; border: 1px solid var(--rd-line); border-top: 4px solid var(--rd-primary);
-	padding: 0 0 1.65rem; display: flex; flex-direction: column; gap: 1rem; overflow: hidden;
+	padding: 0 var(--rd-metier-pad) var(--rd-metier-pad);
+	display: flex; flex-direction: column; gap: 0.85rem; overflow: hidden;
 }
-.rd-metier__pic { margin: 0 0 0.35rem; aspect-ratio: 16 / 10; overflow: hidden; background: var(--rd-mist); }
+.rd-metier__pic {
+	margin: 0 calc(-1 * var(--rd-metier-pad)) 0.15rem;
+	width: calc(100% + (2 * var(--rd-metier-pad)));
+	aspect-ratio: 16 / 10; overflow: hidden; background: var(--rd-mist);
+}
 .rd-metier__img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.rd-metier > .rd-metier__badge,
-.rd-metier > h3,
-.rd-metier > p,
-.rd-metier > .rd-metier__list,
-.rd-metier > .rd-metier__cta { margin-inline: 1.45rem; }
-.rd-metier > .rd-metier__badge { margin-top: 0.55rem; }
+.rd-metier > .rd-metier__badge { margin: 0.7rem 0 0; }
 .rd-metier--works { border-top-color: var(--rd-energy); background: var(--rd-primary-dark); color: #fff; }
 .rd-metier--works h3, .rd-metier--works p, .rd-metier--works strong { color: #fff; }
 .rd-metier--works .rd-metier__txt { color: rgba(255,255,255,0.82); }
 .rd-metier--works .rd-metier__ico { color: var(--rd-energy); }
 .rd-metier__badge {
-	display: inline-block; align-self: flex-start; margin: 0; padding: 0.35rem 0.65rem;
+	display: inline-block; align-self: flex-start; margin: 0; padding: 0.35rem 0.7rem;
 	font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem;
 	background: var(--rd-mist); color: var(--rd-primary); border: 0;
 }
 .rd-metier__badge--energy { background: var(--rd-energy); color: var(--rd-primary-dark); }
-.rd-metier h3 { margin: 0; font-family: var(--rd-head); text-transform: uppercase; font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.08; }
-.rd-metier > p { margin: 0; max-width: 40rem; line-height: 1.6; }
-.rd-metier__list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
-.rd-metier__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; margin: 0; align-items: start; }
+.rd-metier h3 {
+	margin: 0; font-family: var(--rd-head); text-transform: uppercase;
+	font-size: clamp(1.35rem, 1.1rem + 0.75vw, 1.75rem); line-height: 1.12; max-width: 26ch;
+}
+.rd-metier > p { margin: 0; max-width: 36rem; line-height: 1.65; }
+.rd-metier__list { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 1.05rem; }
+.rd-metier__list li { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem; margin: 0; align-items: start; }
 .rd-metier__ico { color: var(--rd-primary); margin-top: 0.15rem; }
-.rd-metier__txt { display: block; margin-top: 0.35rem; font-size: 0.92rem; color: var(--rd-muted); line-height: 1.55; }
-.rd-metier__cta { margin: 0.9rem 0 0; }
+.rd-metier__txt { display: block; margin-top: 0.3rem; font-size: 0.92rem; color: var(--rd-muted); line-height: 1.55; }
+.rd-metier__cta { margin: auto 0 0; padding-top: 1.15rem; }
 .rd-pair { display: grid; gap: 1.25rem; }
 .rd-pair__item { background: #fff; border-left: 3px solid var(--rd-primary); padding: 1.45rem 1.35rem; }
 .rd-pair__item--media { display: grid; gap: 0.85rem; }

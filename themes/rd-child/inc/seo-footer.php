@@ -49,7 +49,7 @@ add_action('wp_head', function () {
 	$img   = wp_get_attachment_image_url((int) get_option('rd_og_image_id'), 'full');
 	$url   = is_singular() ? get_permalink() : home_url('/');
 	echo '<meta property="og:type" content="website">' . "\n";
-	echo '<meta property="og:site_name" content="RD Engineering Solution">' . "\n";
+	echo '<meta property="og:site_name" content="R&D Engineering Solutions">' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
 	if ($desc) {
 		echo '<meta property="og:description" content="' . esc_attr($desc) . '">' . "\n";
@@ -91,14 +91,14 @@ add_filter('wpcf7_load_css', function ($load) {
 add_action('kadence_before_footer', function () {
 	$fr = rd_is_fr();
 	$t = $fr ? array(
-		'title' => 'RD Engineering Solution',
+		'title' => 'R&D Engineering Solutions',
 		'tag'   => 'Eau, assainissement et énergie en Afrique',
 		'addr'  => 'Makepe, Douala 5e, Cameroun',
 		'hours' => 'Lun au ven, 9h à 18h ; samedi sur rendez-vous',
 		'quote' => 'Demander un devis',
 		'quote_url' => home_url('/fr/nous-contacter/'),
 	) : array(
-		'title' => 'RD Engineering Solution',
+		'title' => 'R&D Engineering Solutions',
 		'tag'   => 'Water, Sanitation and Energy in Africa',
 		'addr'  => 'Makepe, Douala 5e, Cameroon',
 		'hours' => 'Mon to Fri, 9:00 to 18:00; Saturday by appointment',
