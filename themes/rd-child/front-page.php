@@ -35,8 +35,8 @@ $experts_url = '#experts';
 $stats = array(
 	array('10+', $t('Years of experience', 'Ans d’expérience'), $t('In engineering and infrastructure across Africa', 'En ingénierie et infrastructures en Afrique')),
 	array('3', $t('African regions', 'Régions d’Afrique'), $t('Central, West and East', 'Centrale, de l’Ouest et de l’Est')),
-	array('2', $t('Lines of work', 'Métiers'), $t('Engineering office and works contractor', 'Bureau d’études et entreprise de travaux')),
-	array('1', $t('Integrated laboratory', 'Laboratoire intégré'), $t('To verify the quality of our works', 'Pour vérifier la qualité de nos ouvrages')),
+	array('2', $t('Areas of Work', 'Métiers'), $t('Engineering office and works contractor', 'Bureau d’études et entreprise de travaux')),
+	array('1', $t('Integrated laboratory', 'Laboratoire intégré'), $t('To verify the quality of our projects', 'Pour vérifier la qualité de nos ouvrages')),
 );
 
 $hero_checks = array(
@@ -90,7 +90,7 @@ $projects = array(
 		'tag'    => $t('Central Africa · Emergency', 'Afrique centrale · Urgence'),
 		'title'  => $t('Emergency WASH, shelter and health infrastructure', 'Infrastructures d’urgence EAH, abris et santé'),
 		'place'  => $t('Central Africa', 'Afrique centrale'),
-		'scope'  => $t('Rapid works for displaced populations to donor standards in difficult security settings.', 'Travaux réalisés rapidement pour des populations déplacées, selon les normes des bailleurs et en environnement sécuritaire difficile.'),
+		'scope'  => $t('Rapid projects for displaced persons in difficult security settings that align with donor standards.', 'Travaux réalisés rapidement pour des populations déplacées, selon les normes des bailleurs et en environnement sécuritaire difficile.'),
 		'result' => $t('Emergency delivery under constrained conditions', 'Livraison d’urgence en conditions contraintes'),
 	),
 	array(
@@ -118,7 +118,7 @@ $recent = array(
 	array(
 		'tag'   => $t('Douala 3e · Dec 2026', 'Douala 3e · déc. 2026'),
 		'title' => $t('Assessment of three boreholes', 'Évaluation de trois forages'),
-		'scope' => $t('Technical diagnosis before rehabilitation in a public facility.', 'Diagnostic technique avant réhabilitation, dans un établissement public.'),
+		'scope' => $t('Technical diagnosis and rehabilitation of a water system in a public facility.', 'Diagnostic technique avant réhabilitation, dans un établissement public.'),
 	),
 	array(
 		'tag'   => $t('Douala-Bonabéri · 2026', 'Douala-Bonabéri · 2026'),
@@ -140,7 +140,7 @@ $values = array(
 $expertise = array(
 	array('book', $t('Specialised training', 'Formation spécialisée'), $t('Master’s in water, sanitation and health engineering (University of Leeds).', 'Master d’ingénieur en eau, assainissement et santé (Université de Leeds).')),
 	array('doc', $t('Research-backed', 'Appuyés par la recherche'), $t('Peer-reviewed publications on climate vulnerability and innovation funded by the Royal Academy of Engineering.', 'Publications évaluées par les pairs sur la vulnérabilité climatique et innovation financée par la Royal Academy of Engineering.')),
-	array('users', $t('Multilingual teams', 'Équipes multilingues'), $t('We work in French, English and Swahili across the continent.', 'Nous travaillons en français, anglais et swahili sur tout le continent.')),
+	array('users', $t('Multilingual teams', 'Équipes multilingues'), $t('We work in French, English and Swahili.', 'Nous travaillons en français, anglais et swahili sur tout le continent.')),
 );
 
 $site_dir = trailingslashit(get_stylesheet_directory()) . 'img/site/';
@@ -352,13 +352,13 @@ get_header();
 
 	<section class="rd-section rd-section--mist rd-reveal" id="services">
 		<div class="rd-container">
-			<?php $head('01', $t('Two lines, one engineering standard', 'Deux métiers, une même exigence d’ingénierie'), $t('Trust us with engineering, works — or both, on separate projects.', 'Confiez-nous l’ingénierie, les travaux — ou les deux, sur des projets distincts.')); ?>
+			<?php $head('01', $t('Two aspects, one engineering standard', 'Deux métiers, une même exigence d’ingénierie'), $t('Trust us with engineering, works — or both, on separate projects.', 'Confiez-nous l’ingénierie, les travaux — ou les deux, sur des projets distincts.')); ?>
 			<div class="rd-metiers">
 				<article class="rd-metier">
 					<figure class="rd-metier__pic"><?php echo $site_img('bureau-etudes-controle.jpg', $t('Engineer checking a filtration installation with a control notebook', 'Ingénieur vérifiant une installation de filtration, carnet de contrôle en main'), 'rd-metier__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></figure>
 					<p class="rd-metier__badge"><?php echo $e('Engineering office', 'Bureau d’études'); ?></p>
-					<h3><?php echo $e('Engineering and advice', 'Ingénierie et conseil'); ?></h3>
-					<p><?php echo $e('Independent engineering beside you — from the first study to works handover.', 'Une ingénierie indépendante à vos côtés — de la première étude à la réception des travaux.'); ?></p>
+					<h3><?php echo $e('Independent engineering project supervision', 'Ingénierie et conseil'); ?></h3>
+					<p><?php echo $e('Independent engineering made accessible to you — from the first study to project handover.', 'Une ingénierie indépendante à vos côtés — de la première étude à la réception des travaux.'); ?></p>
 					<ul class="rd-metier__list">
 						<?php foreach ($bureau_items as $item) : ?>
 							<li>
@@ -423,7 +423,7 @@ get_header();
 
 	<section class="rd-section rd-reveal" id="sectors">
 		<div class="rd-container">
-			<?php $head('02', $t('Sectors', 'Secteurs'), $t('Our fields of intervention', 'Nos domaines d’intervention')); ?>
+			<?php $head('02', $t('Sectors', 'Secteurs'), $t('Our areas of intervention', 'Nos domaines d’intervention')); ?>
 			<ul class="rd-sectors">
 				<?php foreach ($sectors as $i => $sec) : ?>
 					<li class="rd-reveal" style="--rd-stagger: <?php echo (int) $i; ?>">
@@ -438,10 +438,10 @@ get_header();
 
 	<section class="rd-section rd-section--mist rd-reveal" id="process">
 		<div class="rd-container">
-			<?php $head('03', $t('How to work with us', 'Comment travailler avec nous'), $t('Choose the role you entrust to us.', 'Choisissez le rôle que vous nous confiez.')); ?>
+			<?php $head('03', $t('How to work with us', 'Comment travailler avec nous'), $t('Entrust any of these roles to us.', 'Choisissez le rôle que vous nous confiez.')); ?>
 			<div class="rd-paths">
 				<article class="rd-path">
-					<h3><?php echo $e('As engineering office', 'Comme bureau d’études'); ?></h3>
+					<h3><?php echo $e('As an engineering firm', 'Comme bureau d’études'); ?></h3>
 					<ol class="rd-path__steps">
 						<?php foreach ($bureau_path as $step) : ?>
 							<li><?php echo esc_html($step); ?></li>
@@ -450,13 +450,13 @@ get_header();
 					<p><?php echo $e('For public institutions, donors and NGOs that need technical control independent of the contractor.', 'Pour les institutions publiques, bailleurs et ONG qui ont besoin d’un contrôle technique indépendant de l’entreprise.'); ?></p>
 				</article>
 				<article class="rd-path">
-					<h3><?php echo $e('As works contractor', 'Comme entreprise de travaux'); ?></h3>
+					<h3><?php echo $e('As a project contractor', 'Comme entreprise de travaux'); ?></h3>
 					<ol class="rd-path__steps">
 						<?php foreach ($works_path as $step) : ?>
 							<li><?php echo esc_html($step); ?></li>
 						<?php endforeach; ?>
 					</ol>
-					<p><?php echo $e('For clients who already have drawings (or want design–build) and need compliant works.', 'Pour les clients qui disposent de plans (ou souhaitent une conception-réalisation) et veulent un ouvrage conforme.'); ?></p>
+					<p><?php echo $e('For clients who already have designs (or need design-builds) and need compliant works.', 'Pour les clients qui disposent de plans (ou souhaitent une conception-réalisation) et veulent un ouvrage conforme.'); ?></p>
 				</article>
 			</div>
 		</div>
@@ -564,7 +564,7 @@ get_header();
 			<h2><?php echo $e('Let’s talk about your project.', 'Parlons de votre projet.'); ?></h2>
 			<p><?php echo $e('Send us your terms of reference, tender or project idea. An engineer replies within one working day.', 'Envoyez-nous vos termes de référence, votre appel d’offres ou votre idée de projet. Un ingénieur vous répond sous un jour ouvrable.'); ?></p>
 			<ul class="rd-land__facts" aria-label="<?php echo esc_attr($t('How we help', 'Comment nous aidons')); ?>">
-				<li><?php echo rd_icon('doc', array('size' => 18)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo $e('Have ToRs or a tender? Say so in your message — we reply with a technical and financial offer.', 'Vous avez des TDR ou un appel d’offres ? Précisez-le dans votre message — nous répondons par une offre technique et financière.'); ?></span></li>
+				<li><?php echo rd_icon('doc', array('size' => 18)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo $e('Do you have a ToR or a tender? Say so in your message — we reply with technical and financial offer.', 'Vous avez des TDR ou un appel d’offres ? Précisez-le dans votre message — nous répondons par une offre technique et financière.'); ?></span></li>
 				<li><?php echo rd_icon('pin', array('size' => 18)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo $e('Based in Makepe, Douala 5e. We mobilise teams across Central, West and East Africa.', 'Basés à Makepe, Douala 5e. Nous mobilisons nos équipes en Afrique centrale, de l’Ouest et de l’Est.'); ?></span></li>
 			</ul>
 			<div class="rd-land__row">
