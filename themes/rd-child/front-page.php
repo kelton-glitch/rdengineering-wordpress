@@ -201,9 +201,9 @@ $field_shots = array(
 	array('pollution-echantillon-effluent.jpg', $t('Effluent sample ready for analysis', 'Échantillon d’effluent prêt pour analyse')),
 	array('terrain-equipe-rd.jpg', $t('Field team member in PPE', 'Membre de l’équipe en tenue de sécurité sur chantier')),
 	array('labo-equipe-analyse.jpg', $t('Laboratory team reviewing results', 'Équipe du laboratoire échangeant sur des résultats')),
-	array('training-awa-collaboration.jpg', $t('Team collaboration during AWA training', 'Collaboration d’équipe pendant une formation AWA')),
-	array('training-awa-pair-work.jpg', $t('Technicians reviewing results together', 'Techniciens passant en revue des résultats ensemble')),
-	array('training-awa-stand-demo.jpg', $t('Hands-on technical demonstration', 'Démonstration technique pratique')),
+	array('reglage-filtration-membranaire.jpg', $t('Membrane filtration setup', 'Réglage de filtration membranaire')),
+	array('tableau-commande-rd.jpg', $t('Control panel setup', 'Paramétrage du tableau de commande')),
+	array('travaux-reservoir.jpg', $t('Stainless reservoir assembly', 'Montage de réservoir inox')),
 );
 
 $head = function ($num, $eyebrow, $title) {
