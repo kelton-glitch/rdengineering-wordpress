@@ -194,15 +194,15 @@ $experts = array(
 );
 
 $field_shots = array(
-	array('terrain-filtres-charbon.jpg', $t('Activated-carbon filtration cartridges', 'Cartouches de filtration au charbon actif')),
-	array('terrain-montage.jpg', $t('Technician assembling stainless treatment parts', 'Technicien assemblant une pièce inox d’une unité de traitement')),
-	array('pollution-prelevement-effluent.jpg', $t('Effluent sampling in PPE', 'Prélèvement d’effluent en tenue de protection')),
-	array('pollution-echantillon-effluent.jpg', $t('Effluent sample ready for analysis', 'Échantillon d’effluent prêt pour analyse')),
-	array('terrain-equipe-rd.jpg', $t('Field team member in PPE', 'Membre de l’équipe en tenue de sécurité sur chantier')),
+	array('field-solar-roof-install.jpg', $t('Solar panel installation on a corrugated roof', 'Installation de panneaux solaires sur toiture')),
+	array('field-latrines-femme-medair.jpg', $t('Sanitation block with MEDAIR / USAID signage', 'Bloc sanitaire avec signalétique MEDAIR / USAID')),
+	array('field-solar-panel-lift.jpg', $t('Crew placing a solar panel on mounting rails', 'Équipe posant un panneau sur les rails')),
+	array('field-sanitation-block.jpg', $t('Completed community latrine block', 'Bloc de latrines communautaires achevé')),
+	array('field-site-infrastructure.jpg', $t('On-site infrastructure and monitoring works', 'Ouvrages et suivi sur site')),
+	array('field-handwash-station.jpg', $t('Handwashing station at a sanitation site', 'Station de lavage des mains sur un site sanitaire')),
+	array('field-solar-array.jpg', $t('Solar array install in progress', 'Champ solaire en cours d’installation')),
+	array('field-community-works.jpg', $t('Community works intervention', 'Intervention de travaux communautaires')),
 	array('labo-equipe-analyse.jpg', $t('Laboratory team reviewing results', 'Équipe du laboratoire échangeant sur des résultats')),
-	array('reglage-filtration-membranaire.jpg', $t('Membrane filtration setup', 'Réglage de filtration membranaire')),
-	array('tableau-commande-rd.jpg', $t('Control panel setup', 'Paramétrage du tableau de commande')),
-	array('travaux-reservoir.jpg', $t('Stainless reservoir assembly', 'Montage de réservoir inox')),
 );
 
 $head = function ($num, $eyebrow, $title) {
