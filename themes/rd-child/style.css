@@ -1544,3 +1544,13 @@ ul.rd-scope__list {
 .rd-video__link:focus-visible .rd-video__play {
 	transform: scale(1.06);
 }
+
+/* Honeypot for FormSubmit — keep off-screen for humans */
+.rd-honey {
+	position: absolute !important;
+	left: -10000px !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+	opacity: 0 !important;
+}

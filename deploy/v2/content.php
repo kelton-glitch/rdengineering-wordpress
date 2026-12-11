@@ -770,16 +770,16 @@ function rd_pages_content($lang, array $img) {
 			))
 		) .
 		rd_section(
-			rd_placeholder($x(
-				'DRAFT. This is a plain-language starting point. Have it reviewed against the applicable Cameroonian data protection rules before publishing.',
-				'BROUILLON. Point de départ en langage clair. À faire revoir au regard des règles camerounaises applicables avant publication.'
-			)) .
+			rd_p($x(
+				'Plain-language notice for this site. Have it reviewed against applicable Cameroonian data-protection rules when you formalise the legal text.',
+				'Avis en langage clair pour ce site. À faire revoir au regard des règles camerounaises applicables lorsque le texte juridique sera finalisé.'
+			), 'rd-note') .
 			rd_h($x('What we collect', 'Ce que nous collectons'), 2) .
-			rd_p($x('When you use the quote or contact form we receive the details you type: name, email, phone, organisation and your message.', 'Lorsque vous utilisez le formulaire de devis ou de contact, nous recevons les informations que vous saisissez : nom, e-mail, téléphone, organisation et message.')) .
+			rd_p($x('When you use the quote or contact form we receive the details you type: name, email, phone, organisation, service needed and your message. Phone calls, WhatsApp and direct emails also bring the details you choose to send.', 'Lorsque vous utilisez le formulaire de devis ou de contact, nous recevons les informations que vous saisissez : nom, e-mail, téléphone, organisation, besoin et message. Les appels, WhatsApp et e-mails directs apportent aussi les détails que vous choisissez d’envoyer.')) .
 			rd_h($x('How we use it', 'Comment nous l’utilisons'), 2) .
-			rd_p($x('We use these details only to reply to your request. We do not sell them.', 'Nous utilisons ces informations uniquement pour répondre à votre demande. Nous ne les vendons pas.')) .
+			rd_p($x('We use these details only to reply to your request and to follow up on the work you ask for. We do not sell them.', 'Nous utilisons ces informations uniquement pour répondre à votre demande et assurer le suivi du travail demandé. Nous ne les vendons pas.')) .
 			rd_h($x('Who sees it', 'Qui y a accès'), 2) .
-			rd_p($x('Our team receives the form by email. The website host stores the site and its backups.', 'Notre équipe reçoit le formulaire par e-mail. L’hébergeur conserve le site et ses sauvegardes.')) .
+			rd_p($x('Our team receives form submissions by email. Delivery uses ', 'Notre équipe reçoit les envois de formulaire par e-mail. L’acheminement passe par ') . '<a href="https://formsubmit.co/" rel="noopener noreferrer" target="_blank">FormSubmit</a>' . $x(', which processes the message so it can reach our inbox. The website host stores the site files and backups. Captcha and a honeypot field help limit automated abuse.', ', qui traite le message pour qu’il arrive dans notre boîte. L’hébergeur conserve les fichiers du site et les sauvegardes. Un captcha et un champ honeypot limitent les abus automatisés.')) .
 			rd_h($x('Your choices', 'Vos choix'), 2) .
 			rd_p($x('Write to ', 'Écrivez à ') . $mail('services') . $x(' to ask what we hold about you or to have it deleted.', ' pour savoir ce que nous détenons ou demander la suppression.')));
 
