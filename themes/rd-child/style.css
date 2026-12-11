@@ -1497,3 +1497,50 @@ ul.rd-scope__list {
 @media (min-width: 900px) {
 	.rd-scope { grid-template-columns: 1fr 1fr; }
 }
+
+/* YouTube / video CTA (lab sample section) */
+.rd-video { margin: var(--rd-s3) 0 var(--rd-s2); }
+.rd-video__link {
+	display: grid;
+	place-items: center;
+	gap: 0.65rem;
+	min-height: 14rem;
+	padding: 2rem 1.25rem;
+	text-decoration: none;
+	color: #fff;
+	background:
+		linear-gradient(135deg, rgba(8, 42, 58, 0.92), rgba(12, 92, 110, 0.88)),
+		url("img/site/labo-equipe-analyse.jpg") center / cover no-repeat;
+	border: 0;
+}
+.rd-video__play {
+	width: 3.25rem;
+	height: 3.25rem;
+	border-radius: 50%;
+	background: #e11d2e;
+	box-shadow: 0 0 0 0.55rem rgba(225, 29, 46, 0.22);
+	position: relative;
+}
+.rd-video__play::after {
+	content: "";
+	position: absolute;
+	left: 1.2rem;
+	top: 0.95rem;
+	border-style: solid;
+	border-width: 0.7rem 0 0.7rem 1.15rem;
+	border-color: transparent transparent transparent #fff;
+}
+.rd-video__label {
+	font-family: var(--rd-head, Georgia, serif);
+	font-size: 1.15rem;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+.rd-video__meta {
+	font-size: 0.9rem;
+	opacity: 0.85;
+}
+.rd-video__link:hover .rd-video__play,
+.rd-video__link:focus-visible .rd-video__play {
+	transform: scale(1.06);
+}
