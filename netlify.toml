@@ -1,0 +1,22 @@
+# Static export of the R&D Engineering site (same content as docs/ on GitHub Pages).
+[build]
+  publish = "docs"
+  command = "true"
+
+# Directory indexes already use trailing slashes in links; keep common bare paths tidy.
+[[redirects]]
+  from = "/contact"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/fr/nous-contacter"
+  to = "/fr/nous-contacter/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
