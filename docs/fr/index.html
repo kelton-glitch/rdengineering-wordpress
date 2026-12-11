@@ -51,7 +51,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='kadence-header-css' href='../wp-content/themes/kadence/assets/css/header.min.css?ver=1795721133' media='all' />
 <link rel='stylesheet' id='kadence-content-css' href='../wp-content/themes/kadence/assets/css/content.min.css?ver=1795721133' media='all' />
 <link rel='stylesheet' id='kadence-footer-css' href='../wp-content/themes/kadence/assets/css/footer.min.css?ver=1795721133' media='all' />
-<link rel='stylesheet' id='rd-child-css' href='../wp-content/themes/rd-child/style.css?ver=1796946000' media='all' />
+<link rel='stylesheet' id='rd-child-css' href='../wp-content/themes/rd-child/style.css?ver=1796948100' media='all' />
 <link rel='stylesheet' id='kadence-polylang-css' href='../wp-content/themes/kadence/assets/css/polylang.min.css?ver=1.6.0' media='all' />
 <link rel="https://api.w.org/" href="../wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="../wp-json/wp/v2/pages/50" /><link rel="canonical" href="./" />
 <link rel="icon" href="../wp-content/uploads/2026/11/site-icon-150x150.png" sizes="32x32" />
@@ -458,17 +458,38 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</li>
 				</ul>
 			</div>
-			<ul class="rd-shots" aria-label="Nos équipes en action">
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1280" height="1280" alt="Cartouches de filtration au charbon actif" loading="lazy" decoding="async"><span>Cartouches de filtration au charbon actif</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-montage.jpg" width="1280" height="1280" alt="Technicien assemblant une pièce inox d’une unité de traitement" loading="lazy" decoding="async"><span>Technicien assemblant une pièce inox d’une unité de traitement</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/pollution-prelevement-effluent.jpg" width="1280" height="1280" alt="Prélèvement d’effluent en tenue de protection" loading="lazy" decoding="async"><span>Prélèvement d’effluent en tenue de protection</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/pollution-echantillon-effluent.jpg" width="1280" height="1280" alt="Échantillon d’effluent prêt pour analyse" loading="lazy" decoding="async"><span>Échantillon d’effluent prêt pour analyse</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="1280" height="1280" alt="Membre de l’équipe en tenue de sécurité sur chantier" loading="lazy" decoding="async"><span>Membre de l’équipe en tenue de sécurité sur chantier</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="1280" height="1280" alt="Équipe du laboratoire échangeant sur des résultats" loading="lazy" decoding="async"><span>Équipe du laboratoire échangeant sur des résultats</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/reglage-filtration-membranaire.jpg" width="1280" height="1280" alt="Réglage de filtration membranaire" loading="lazy" decoding="async"><span>Réglage de filtration membranaire</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/tableau-commande-rd.jpg" width="1280" height="1280" alt="Paramétrage du tableau de commande" loading="lazy" decoding="async"><span>Paramétrage du tableau de commande</span></li>
-					<li><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Montage de réservoir inox" loading="lazy" decoding="async"><span>Montage de réservoir inox</span></li>
-				</ul>
+				<div class="rd-shots-marquee">
+					<input type="checkbox" id="rd-shots-marquee-pause" class="rd-marquee__toggle" aria-controls="rd-field-marquee">
+					<div class="rd-shots-marquee__head">
+						<p class="rd-shots-marquee__label">Nos équipes en action</p>
+						<label for="rd-shots-marquee-pause" class="rd-marquee__btn">
+							<span class="rd-marquee__off">Mettre en pause</span>
+							<span class="rd-marquee__on">Reprendre le défilement</span>
+						</label>
+					</div>
+					<div class="rd-marquee rd-marquee--shots" id="rd-field-marquee">
+						<ul class="rd-marquee__track" aria-label="Nos équipes en action">
+							<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1280" height="1280" alt="Cartouches de filtration au charbon actif" loading="lazy" decoding="async"><figcaption>Cartouches de filtration au charbon actif</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-montage.jpg" width="1280" height="1280" alt="Technicien assemblant une pièce inox d’une unité de traitement" loading="lazy" decoding="async"><figcaption>Technicien assemblant une pièce inox d’une unité de traitement</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/pollution-prelevement-effluent.jpg" width="1280" height="1280" alt="Prélèvement d’effluent en tenue de protection" loading="lazy" decoding="async"><figcaption>Prélèvement d’effluent en tenue de protection</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/pollution-echantillon-effluent.jpg" width="1280" height="1280" alt="Échantillon d’effluent prêt pour analyse" loading="lazy" decoding="async"><figcaption>Échantillon d’effluent prêt pour analyse</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="1280" height="1280" alt="Membre de l’équipe en tenue de sécurité sur chantier" loading="lazy" decoding="async"><figcaption>Membre de l’équipe en tenue de sécurité sur chantier</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="1280" height="1280" alt="Équipe du laboratoire échangeant sur des résultats" loading="lazy" decoding="async"><figcaption>Équipe du laboratoire échangeant sur des résultats</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/reglage-filtration-membranaire.jpg" width="1280" height="1280" alt="Réglage de filtration membranaire" loading="lazy" decoding="async"><figcaption>Réglage de filtration membranaire</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/tableau-commande-rd.jpg" width="1280" height="1280" alt="Paramétrage du tableau de commande" loading="lazy" decoding="async"><figcaption>Paramétrage du tableau de commande</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Montage de réservoir inox" loading="lazy" decoding="async"><figcaption>Montage de réservoir inox</figcaption></figure></li>
+							<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1280" height="1280" alt="Cartouches de filtration au charbon actif" loading="lazy" decoding="async"><figcaption>Cartouches de filtration au charbon actif</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-montage.jpg" width="1280" height="1280" alt="Technicien assemblant une pièce inox d’une unité de traitement" loading="lazy" decoding="async"><figcaption>Technicien assemblant une pièce inox d’une unité de traitement</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/pollution-prelevement-effluent.jpg" width="1280" height="1280" alt="Prélèvement d’effluent en tenue de protection" loading="lazy" decoding="async"><figcaption>Prélèvement d’effluent en tenue de protection</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/pollution-echantillon-effluent.jpg" width="1280" height="1280" alt="Échantillon d’effluent prêt pour analyse" loading="lazy" decoding="async"><figcaption>Échantillon d’effluent prêt pour analyse</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="1280" height="1280" alt="Membre de l’équipe en tenue de sécurité sur chantier" loading="lazy" decoding="async"><figcaption>Membre de l’équipe en tenue de sécurité sur chantier</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="1280" height="1280" alt="Équipe du laboratoire échangeant sur des résultats" loading="lazy" decoding="async"><figcaption>Équipe du laboratoire échangeant sur des résultats</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/reglage-filtration-membranaire.jpg" width="1280" height="1280" alt="Réglage de filtration membranaire" loading="lazy" decoding="async"><figcaption>Réglage de filtration membranaire</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/tableau-commande-rd.jpg" width="1280" height="1280" alt="Paramétrage du tableau de commande" loading="lazy" decoding="async"><figcaption>Paramétrage du tableau de commande</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Montage de réservoir inox" loading="lazy" decoding="async"><figcaption>Montage de réservoir inox</figcaption></figure></li>
+						</ul>
+					</div>
+				</div>
 </div>
 	</section>
 
@@ -508,11 +529,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</li>
 									<li class="rd-reveal" style="--rd-stagger: 4">
-						<figure class="rd-team__pic"><span class="rd-team__initials" aria-hidden="true">AD</span></figure>
+						<figure class="rd-team__pic"><img class="rd-team__img" src="../wp-content/themes/rd-child/img/site/ange-danielle-maguia-tonou.jpg" width="864" height="1080" alt="Portrait de Ange Danielle Maguia Tonou" loading="lazy" decoding="async"></figure>
 						<div class="rd-team__body">
 							<strong>Ange Danielle Maguia Tonou</strong>
-							<span class="rd-team__role">Technicienne de laboratoire · Analyses de l’eau</span>
-							<span class="rd-team__line">Master II en biochimie (Université de Yaoundé I). Pratique en microbiologie et physico-chimie des eaux au Centre Pasteur du Cameroun.</span>
+							<span class="rd-team__role">Biochimiste · Analyses de la qualité de l’eau · Physico-chimie et microbiologie</span>
+							<span class="rd-team__line">Expérience pratique du prélèvement et de l’analyse d’échantillons d’eaux propres et d’eaux usées. Compétences en analyses physico-chimiques et microbiologiques, au service du contrôle de la qualité de l’eau.</span>
 						</div>
 					</li>
 					<li class="rd-reveal" style="--rd-stagger: 5">

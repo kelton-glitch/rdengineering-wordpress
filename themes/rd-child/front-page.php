@@ -179,11 +179,10 @@ $experts = array(
 		'line'  => $t('Gravity schemes of 11 and 16 km: intake, reservoirs, standpipes. AutoCAD, Civil 3D, Epanet, QGIS.', 'Adductions gravitaires de 11 et 16 km : captage, réservoirs, bornes-fontaines. AutoCAD, Civil 3D, Epanet, QGIS.'),
 	),
 	array(
-		'file'  => '',
-		'initials' => 'AD',
+		'file'  => 'ange-danielle-maguia-tonou.jpg',
 		'name'  => 'Ange Danielle Maguia Tonou',
-		'role'  => $t('Laboratory technician · Water analysis', 'Technicienne de laboratoire · Analyses de l’eau'),
-		'line'  => $t('Master II in biochemistry (University of Yaoundé I). Microbiology and physico-chemistry practice at Centre Pasteur du Cameroun.', 'Master II en biochimie (Université de Yaoundé I). Pratique en microbiologie et physico-chimie des eaux au Centre Pasteur du Cameroun.'),
+		'role'  => $t('Biochemist · Water quality analysis · Physico-chemistry and microbiology', 'Biochimiste · Analyses de la qualité de l’eau · Physico-chimie et microbiologie'),
+		'line'  => $t('Hands-on experience sampling and analysing clean water and wastewater. Skills in physico-chemical and microbiological analyses for water quality control.', 'Expérience pratique du prélèvement et de l’analyse d’échantillons d’eaux propres et d’eaux usées. Compétences en analyses physico-chimiques et microbiologiques, au service du contrôle de la qualité de l’eau.'),
 	),
 	array(
 		'file'  => '',
@@ -487,11 +486,34 @@ get_header();
 					<?php endforeach; ?>
 				</ul>
 			</div>
-			<ul class="rd-shots" aria-label="<?php echo esc_attr($t('Teams in the field', 'Nos équipes en action')); ?>">
-				<?php foreach ($field_shots as $shot) : ?>
-					<li><?php echo $site_img($shot[0], $shot[1], 'rd-shots__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html($shot[1]); ?></span></li>
-				<?php endforeach; ?>
-			</ul>
+			<?php
+			$shot_tiles = '';
+			foreach ($field_shots as $shot) {
+				$img = $site_img($shot[0], $shot[1], 'rd-shots__img');
+				if ('' === $img) {
+					continue;
+				}
+				$shot_tiles .= '<li><figure class="rd-marquee__shot">' . $img . '<figcaption>' . esc_html($shot[1]) . '</figcaption></figure></li>';
+			}
+			?>
+			<?php if ($shot_tiles) : ?>
+				<div class="rd-shots-marquee">
+					<input type="checkbox" id="rd-shots-marquee-pause" class="rd-marquee__toggle" aria-controls="rd-field-marquee">
+					<div class="rd-shots-marquee__head">
+						<p class="rd-shots-marquee__label"><?php echo $e('Teams in the field', 'Nos équipes en action'); ?></p>
+						<label for="rd-shots-marquee-pause" class="rd-marquee__btn">
+							<span class="rd-marquee__off"><?php echo $e('Pause scrolling', 'Mettre en pause'); ?></span>
+							<span class="rd-marquee__on"><?php echo $e('Resume scrolling', 'Reprendre le défilement'); ?></span>
+						</label>
+					</div>
+					<div class="rd-marquee rd-marquee--shots" id="rd-field-marquee">
+						<ul class="rd-marquee__track" aria-label="<?php echo esc_attr($t('Teams in the field', 'Nos équipes en action')); ?>">
+							<?php echo $shot_tiles; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php echo str_replace('<li>', '<li aria-hidden="true">', $shot_tiles); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</ul>
+					</div>
+				</div>
+			<?php endif; ?>
 		</div>
 	</section>
 
