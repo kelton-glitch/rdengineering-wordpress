@@ -398,7 +398,7 @@ function rd_pages_content($lang, array $img) {
 			$x('Methods and status', 'Méthodes et statut'),
 			array(
 				$x('Sampling handling guidance (on request)', 'Consignes de prélèvement (sur demande)'),
-				$x('Accreditation', 'Accréditation') . ' — ' . $labOrder,
+				$x('Accreditation (MINMIDT)', 'Accréditation (MINMIDT)') . ' — ' . $labOrder,
 				$x('Standards and methods used', 'Normes et méthodes utilisées') . ' — ' . rd_chip($tbs),
 				$x('Reporting limits per parameter', 'Limites de rapport par paramètre') . ' — ' . rd_chip($tbs),
 				$x('Turnaround times', 'Délais de rendu') . ' — ' . rd_chip($tbc),
@@ -546,33 +546,62 @@ function rd_pages_content($lang, array $img) {
 	$train .= rd_section(
 		rd_head('01', $x('Who this is for', 'Pour qui'), $x('People and teams who need practical skills', 'Personnes et équipes qui ont besoin de compétences pratiques'), $x('Technicians, drillers, recent graduates and project teams — plus NGO and municipal staff upgrading field skills.', 'Techniciens, foreurs, jeunes diplômés et équipes de projet — ainsi que le personnel d’ONG et de municipalités renforçant les compétences terrain.')));
 	$train .= rd_section(
-		rd_head('02', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Detailed calendars and fees stay on request until published.', 'Calendriers et tarifs détaillés restent sur demande tant qu’ils ne sont pas publiés.')) .
+		rd_head('02', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Named courses from the Advanced WASH Africa brochure. Calendars and fees stay on request.', 'Cours nommés dans la brochure Advanced WASH Africa. Calendriers et tarifs restent sur demande.')) .
 		rd_scope_grid(
 			$x('Programmes offered', 'Programmes proposés'),
 			array(
-				$x('Technical training in WASH engineering', 'Formation technique en ingénierie WASH'),
-				$x('Water testing and laboratory practice (sample)', 'Analyse de l’eau et pratique de laboratoire (exemple)'),
-				$x('Renewable energy / solar pumping (sample)', 'Énergie renouvelable / pompage solaire (exemple)'),
-				$x('Short courses for NGOs and municipalities', 'Formations courtes pour ONG et municipalités'),
-				$x('Community training on safe water and hygiene', 'Formation communautaire sur l’eau potable et l’hygiène'),
-				$x('Project management and monitoring workshops (sample)', 'Ateliers de gestion de projet et de suivi (exemple)'),
+				$x('01 · Water Technician, Hygiene and Sanitation (WASH)', '01 · Technicien eau, hygiène et assainissement (WASH)'),
+				$x('02 · Water Supply System Technician', '02 · Technicien en systèmes d’adduction d’eau'),
+				$x('03 · Drilling and Hydrogeology Technician', '03 · Technicien forage et hydrogéologie'),
+				$x('04 · Laboratory Technician – Water Analysis', '04 · Technicien de laboratoire – analyse de l’eau'),
+				$x('05 · Biomedical Waste Management Technician', '05 · Technicien en gestion des déchets biomédicaux'),
+				$x('06 · Hydraulic Modeling Technician', '06 · Technicien en modélisation hydraulique'),
 			),
 			$x('Delivery and outcomes', 'Modalités et résultats'),
 			array(
-				$x('Certificate on successful completion', 'Certificat à l’issue de la formation'),
+				$x('Delivered with AWA and RDWB in Makepe, Douala', 'Dispensées avec AWA et RDWB à Makepe, Douala'),
+				$x('Teaching approach: about 30% theory and 70% practice', 'Approche pédagogique : environ 30 % théorie et 70 % pratique'),
+				$x('Duration: 3 months per programme', 'Durée : 3 mois par programme'),
+				$x('Professional Qualification Certificate (CQP) on successful completion', 'Certificat de qualification professionnelle (CQP) à l’issue réussie'),
 				$x('Corporate / on-site training on request', 'Formation en entreprise / sur site sur demande'),
-				$x('Internship and mentorship (sample — to confirm)', 'Stage et mentorat (exemple — à confirmer)'),
-				$x('Course calendar', 'Calendrier') . ' — ' . rd_chip($x('In progress', 'En cours')),
-				$x('Trainer CVs and outlines', 'CV des formateurs et plans de cours') . ' — ' . rd_chip($tbs),
+				$x('Course calendar and fees', 'Calendrier et tarifs') . ' — ' . rd_chip($x('On request', 'Sur demande')),
 			)
 		), true);
 	$train .= rd_section(
-		rd_head('03', $x('How to enrol', 'Comment s’inscrire'), $x('Tell us the audience and topic', 'Indiquez le public et le thème')) .
-		rd_ulc(array(
-			$x('Who will attend (role and number of people).', 'Qui participera (rôle et nombre de personnes).'),
-			$x('Preferred topic and whether Makepe, online or on-site.', 'Thème souhaité et modalité : Makepe, en ligne ou sur site.'),
-			$x('Preferred dates or urgency.', 'Dates souhaitées ou urgence.'),
-		), 'rd-check') .
+		rd_head('03', $x('Course sheets', 'Fiches de cours'), $x('Named programmes from the AWA brochure', 'Programmes nommés dans la brochure AWA'), $x('Entry levels and modules follow the brochure. Ask for the full outline of any course.', 'Niveaux d’entrée et modules suivent la brochure. Demandez le plan détaillé de tout cours.')) .
+		rd_group(
+			rd_group(
+				rd_p('<strong>01 · ' . $x('Water Technician, Hygiene and Sanitation (WASH)', 'Technicien eau, hygiène et assainissement (WASH)') . '</strong>') .
+				rd_p($x('Duration', 'Durée') . ': 3 ' . $x('months', 'mois') . ' · ' . $x('Diploma', 'Diplôme') . ': CQP · ' . $x('Entry', 'Entrée') . ': BEPC / CAP ' . $x('or equivalent', 'ou équivalent')),
+				'rd-slot'
+			) .
+			rd_group(
+				rd_p('<strong>02 · ' . $x('Water Supply System Technician', 'Technicien en systèmes d’adduction d’eau') . '</strong>') .
+				rd_p($x('Duration', 'Durée') . ': 3 ' . $x('months', 'mois') . ' · ' . $x('Diploma', 'Diplôme') . ': CQP · ' . $x('Entry', 'Entrée') . ': ' . $x('Minimum BEPC', 'BEPC minimum')),
+				'rd-slot'
+			) .
+			rd_group(
+				rd_p('<strong>03 · ' . $x('Drilling and Hydrogeology Technician', 'Technicien forage et hydrogéologie') . '</strong>') .
+				rd_p($x('Duration', 'Durée') . ': 3 ' . $x('months', 'mois') . ' · ' . $x('Diploma', 'Diplôme') . ': CQP · ' . $x('Entry', 'Entrée') . ': ' . $x('Scientific Baccalaureate recommended', 'Bac scientifique recommandé')),
+				'rd-slot'
+			) .
+			rd_group(
+				rd_p('<strong>04 · ' . $x('Laboratory Technician – Water Analysis', 'Technicien de laboratoire – analyse de l’eau') . '</strong>') .
+				rd_p($x('Duration', 'Durée') . ': 3 ' . $x('months', 'mois') . ' · ' . $x('Diploma', 'Diplôme') . ': CQP · ' . $x('Entry', 'Entrée') . ': ' . $x('Scientific Baccalaureate recommended', 'Bac scientifique recommandé')),
+				'rd-slot'
+			) .
+			rd_group(
+				rd_p('<strong>05 · ' . $x('Biomedical Waste Management Technician', 'Technicien en gestion des déchets biomédicaux') . '</strong>') .
+				rd_p($x('Duration', 'Durée') . ': 3 ' . $x('months', 'mois') . ' · ' . $x('Diploma', 'Diplôme') . ': CQP · ' . $x('Entry', 'Entrée') . ': ' . $x('Minimum BEPC', 'BEPC minimum')),
+				'rd-slot'
+			) .
+			rd_group(
+				rd_p('<strong>06 · ' . $x('Hydraulic Modeling Technician', 'Technicien en modélisation hydraulique') . '</strong>') .
+				rd_p($x('Duration', 'Durée') . ': 3 ' . $x('months', 'mois') . ' · ' . $x('Diploma', 'Diplôme') . ': CQP · ' . $x('Entry', 'Entrée') . ': ' . $x('Scientific Baccalaureate recommended', 'Bac scientifique recommandé')),
+				'rd-slot'
+			),
+			'rd-slots'
+		) .
 		rd_site_shots(array(
 			array('training-awa-review.jpg', $x('Laptop review in PPE', 'Revue sur ordinateur en EPI')),
 			array('training-awa-instruction.jpg', $x('Classroom instruction', 'Instruction en salle')),
@@ -585,10 +614,17 @@ function rd_pages_content($lang, array $img) {
 			array('training-awa-desk.jpg', $x('Desk coaching', 'Accompagnement au bureau')),
 		), $x('Training sessions', 'Sessions de formation'), 'rd-shots--training'));
 	$train .= rd_section(
-		rd_head('04', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
-		rd_details($x('Who can enrol?', 'Qui peut s’inscrire ?'), $x('Technicians, drillers, recent graduates, project teams, NGO and municipal staff, and private companies upgrading field skills.', 'Techniciens, foreurs, jeunes diplômés, équipes de projet, agents d’ONG et de municipalités, et entreprises renforçant les compétences terrain.')) .
-		rd_details($x('Do you provide certificates?', 'Délivrez-vous des certificats ?'), $x('Yes. Participants receive a certificate on successful completion of each programme.', 'Oui. Les participants reçoivent un certificat après avoir terminé avec succès chaque programme.')) .
-		rd_details($x('Where do courses run?', 'Où se déroulent les formations ?'), $x('At Makepe, Douala, online, or on-site for corporate programmes.', 'À Makepe, Douala, en ligne, ou sur site pour les programmes entreprise.')), true);
+		rd_head('04', $x('How to enrol', 'Comment s’inscrire'), $x('Tell us the audience and topic', 'Indiquez le public et le thème')) .
+		rd_ulc(array(
+			$x('Who will attend (role and number of people).', 'Qui participera (rôle et nombre de personnes).'),
+			$x('Preferred programme and whether Makepe, online or on-site.', 'Programme souhaité et modalité : Makepe, en ligne ou sur site.'),
+			$x('Preferred dates or urgency.', 'Dates souhaitées ou urgence.'),
+		), 'rd-check'), true);
+	$train .= rd_section(
+		rd_head('05', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
+		rd_details($x('Who can enrol?', 'Qui peut s’inscrire ?'), $x('Technicians, drillers, recent graduates, project teams, NGO and municipal staff, and private companies upgrading field skills. Entry levels are stated per programme in the AWA brochure.', 'Techniciens, foreurs, jeunes diplômés, équipes de projet, agents d’ONG et de municipalités, et entreprises renforçant les compétences terrain. Les niveaux d’entrée sont indiqués par programme dans la brochure AWA.')) .
+		rd_details($x('Do you provide certificates?', 'Délivrez-vous des certificats ?'), $x('Yes. Each listed programme leads to a Professional Qualification Certificate (CQP) on successful completion.', 'Oui. Chaque programme listé conduit à un certificat de qualification professionnelle (CQP) après réussite.')) .
+		rd_details($x('Where do courses run?', 'Où se déroulent les formations ?'), $x('At Makepe, Douala (entrance Marie-Lumière, opposite the Indonesian consulate), online, or on-site for corporate programmes.', 'À Makepe, Douala (entrée Marie-Lumière, en face du consulat d’Indonésie), en ligne, ou sur site pour les programmes entreprise.')));
 	$train .= rd_page_close(
 		$x('Plan a training', 'Planifiez une formation'),
 		$x('Tell us the topic, audience and location. We reply from the training desk.', 'Indiquez le thème, le public et le lieu. Nous répondons depuis le bureau formation.'),
@@ -617,51 +653,62 @@ function rd_pages_content($lang, array $img) {
 		rd_scope_grid(
 			$x('Product lines', 'Gammes de produits'),
 			array(
-				$x('Aquatabs — to disinfect drinking water', 'Aquatabs — pour désinfecter l’eau de boisson'),
-				$x('Water filters for households and institutions', 'Filtres à eau pour ménages et institutions'),
-				$x('Mini RO (reverse osmosis)', 'Mini RO (osmose inverse)'),
+				$x('Aquatabs / chlorine — to disinfect drinking water', 'Aquatabs / chlore — pour désinfecter l’eau de boisson'),
+				$x('Water purifiers and Mini RO filters', 'Purificateurs d’eau et filtres Mini RO'),
+				$x('Replacement cartridges for filtration units', 'Cartouches de rechange pour unités de filtration'),
+				$x('Solar panels for water and energy systems', 'Panneaux solaires pour systèmes d’eau et d’énergie'),
 				$x('Distilled water for technical and laboratory use', 'Eau distillée pour usage technique et de laboratoire'),
 				$x('Laboratory equipment and reagents', 'Équipements et réactifs de laboratoire'),
 			),
 			$x('Commercial terms', 'Conditions commerciales'),
 			array(
 				$x('Prices on request', 'Prix sur demande'),
-				$x('Distribution and delivery', 'Distribution et livraison') . ' — ' . rd_chip($tbs),
+				$x('Distribution and delivery', 'Distribution et livraison') . ' — ' . rd_chip($x('On request', 'Sur demande')),
 				$x('Warranty terms', 'Conditions de garantie') . ' — ' . rd_chip($tbs),
 				$x('After-sales and maintenance', 'SAV et maintenance'),
-				$x('Stock list / lead times', 'Stock / délais') . ' — ' . rd_chip($tbs),
+				$x('Stock list / lead times', 'Stock / délais') . ' — ' . rd_chip($x('On request', 'Sur demande')),
 			)
 		), true);
 	$prod .= rd_section(
-		rd_head('03', $x('Product cards', 'Fiches produit'), $x('What we list today', 'Ce que nous listons aujourd’hui')) .
+		rd_head('03', $x('Product cards', 'Fiches produit'), $x('What we list today', 'Ce que nous listons aujourd’hui'), $x('Named in the company profile and the AWA brochure. Prices stay on request.', 'Nommés dans le profil d’entreprise et la brochure AWA. Les prix restent sur demande.')) .
 		rd_group(
 			rd_group(
-				rd_p('<strong>Aquatabs</strong>') .
-				rd_p($x('Use', 'Usage') . ': ' . $x('Disinfect drinking water', 'Désinfecter l’eau de boisson') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
+				rd_p('<strong>Aquatabs / ' . $x('chlorine', 'chlore') . '</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Disinfect drinking water', 'Désinfecter l’eau de boisson') . ' · ' . $x('Price', 'Prix') . ': ' . $x('On request', 'Sur demande')),
 				'rd-slot'
 			) .
 			rd_group(
-				rd_p('<strong>' . $x('Water filters', 'Filtres à eau') . '</strong>') .
-				rd_p($x('Use', 'Usage') . ': ' . $x('Households and institutions', 'Ménages et institutions') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
+				rd_p('<strong>' . $x('Water purifiers (Mini RO)', 'Purificateurs d’eau (Mini RO)') . '</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Household and institutional reverse-osmosis treatment', 'Traitement par osmose inverse pour ménages et institutions') . ' · ' . $x('Price', 'Prix') . ': ' . $x('On request', 'Sur demande')),
 				'rd-slot'
 			) .
 			rd_group(
-				rd_p('<strong>Mini RO</strong>') .
-				rd_p($x('Use', 'Usage') . ': ' . $x('Reverse osmosis treatment', 'Traitement par osmose inverse') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
+				rd_p('<strong>' . $x('Replacement cartridges', 'Cartouches de rechange') . '</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Maintain filtration and treatment units', 'Entretenir les unités de filtration et de traitement') . ' · ' . $x('Price', 'Prix') . ': ' . $x('On request', 'Sur demande')),
+				'rd-slot'
+			) .
+			rd_group(
+				rd_p('<strong>' . $x('Solar panels', 'Panneaux solaires') . '</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Power water and energy systems in the field', 'Alimenter les systèmes d’eau et d’énergie sur le terrain') . ' · ' . $x('Price', 'Prix') . ': ' . $x('On request', 'Sur demande')),
 				'rd-slot'
 			) .
 			rd_group(
 				rd_p('<strong>' . $x('Distilled water', 'Eau distillée') . '</strong>') .
-				rd_p($x('Use', 'Usage') . ': ' . $x('Technical and laboratory use', 'Usage technique et de laboratoire') . ' · ' . $x('Price', 'Prix') . ': ' . $tbc),
+				rd_p($x('Use', 'Usage') . ': ' . $x('Technical and laboratory use', 'Usage technique et de laboratoire') . ' · ' . $x('Price', 'Prix') . ': ' . $x('On request', 'Sur demande')),
+				'rd-slot'
+			) .
+			rd_group(
+				rd_p('<strong>' . $x('Laboratory equipment and reagents', 'Équipements et réactifs de laboratoire') . '</strong>') .
+				rd_p($x('Use', 'Usage') . ': ' . $x('Support water analysis and field testing', 'Appuyer l’analyse de l’eau et les tests terrain') . ' · ' . $x('Price', 'Prix') . ': ' . $x('On request', 'Sur demande')),
 				'rd-slot'
 			),
 			'rd-slots'
 		) .
 		rd_site_shots(array(
 			array('terrain-filtres-charbon.jpg', $x('Activated-carbon filtration cartridges', 'Cartouches de filtration au charbon actif')),
-			array('terrain-montage.jpg', $x('Stainless treatment assembly', 'Assemblage de traitement inox')),
+			array('field-solar-roof-install.jpg', $x('Solar panels installed on a corrugated roof', 'Panneaux solaires installés sur toiture')),
+			array('field-solar-panel-lift.jpg', $x('Crew placing a solar panel', 'Équipe posant un panneau solaire')),
 			array('reglage-filtration-membranaire.jpg', $x('Membrane filtration unit', 'Unité de filtration membranaire')),
-			array('tableau-commande-rd.jpg', $x('Control panel setup', 'Paramétrage du tableau de commande')),
 			array('travaux-reservoir.jpg', $x('Stainless reservoir components', 'Composants de réservoir inox')),
 			array('hero-ingenieur-inspection.jpg', $x('Installed treatment equipment', 'Équipement de traitement installé')),
 		), $x('Equipment and supply', 'Équipements et fourniture'), 'rd-shots--page'));
@@ -698,9 +745,9 @@ function rd_pages_content($lang, array $img) {
 			rd_details($x('How do I submit a sample?', 'Comment soumettre un échantillon ?'), $x('Visit the laboratory in Makepe or ask for sampling guidelines; on-site sampling is available.', 'Venez au laboratoire à Makepe ou demandez les consignes ; le prélèvement sur site est possible.')), true) .
 		rd_section(
 			rd_head('03', $x('Training and products', 'Formation et produits'), $x('Courses and supply', 'Cours et fourniture')) .
-			rd_details($x('What training do you provide?', 'Quelle formation proposez-vous ?'), $x('Short, practical, certificating courses with AWA and RDWB — in Makepe, online or on-site.', 'Formations courtes, pratiques et certifiantes avec AWA et RDWB — à Makepe, en ligne ou sur site.')) .
-			rd_details($x('Certificates?', 'Certificats ?'), $x('Yes, on successful completion of each programme.', 'Oui, à l’issue réussie de chaque programme.')) .
-			rd_details($x('What products do you supply?', 'Quels produits fournissez-vous ?'), $x('Aquatabs, filters, Mini RO, distilled water, reagents and laboratory equipment.', 'Aquatabs, filtres, Mini RO, eau distillée, réactifs et équipements de laboratoire.')) .
+			rd_details($x('What training do you provide?', 'Quelle formation proposez-vous ?'), $x('Six named AWA programmes (WASH, water supply, drilling/hydrogeology, water-lab analysis, biomedical waste, hydraulic modeling), plus corporate training on request.', 'Six programmes AWA nommés (WASH, adduction, forage/hydrogéologie, analyse labo, déchets biomédicaux, modélisation hydraulique), plus formation entreprise sur demande.')) .
+			rd_details($x('Certificates?', 'Certificats ?'), $x('Yes. Listed programmes lead to a Professional Qualification Certificate (CQP).', 'Oui. Les programmes listés conduisent à un certificat de qualification professionnelle (CQP).')) .
+			rd_details($x('What products do you supply?', 'Quels produits fournissez-vous ?'), $x('Aquatabs/chlorine, Mini RO purifiers, replacement cartridges, solar panels, distilled water, reagents and laboratory equipment.', 'Aquatabs/chlore, purificateurs Mini RO, cartouches de rechange, panneaux solaires, eau distillée, réactifs et équipements de laboratoire.')) .
 			rd_details($x('After-sales?', 'SAV ?'), $x('Yes. Technical support, maintenance and replacement.', 'Oui. Assistance technique, maintenance et remplacement.'))) .
 		rd_section(
 			rd_head('04', $x('Contact', 'Contact'), $x('Reach the right desk', 'Joindre le bon bureau')) .
