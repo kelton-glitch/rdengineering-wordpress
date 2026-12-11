@@ -67,7 +67,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='kadence-header-css' href='wp-content/themes/kadence/assets/css/header.min.css?ver=1795721133' media='all' />
 <link rel='stylesheet' id='kadence-content-css' href='wp-content/themes/kadence/assets/css/content.min.css?ver=1795721133' media='all' />
 <link rel='stylesheet' id='kadence-footer-css' href='wp-content/themes/kadence/assets/css/footer.min.css?ver=1795721133' media='all' />
-<link rel='stylesheet' id='rd-child-css' href='wp-content/themes/rd-child/style.css?ver=1796946000' media='all' />
+<link rel='stylesheet' id='rd-child-css' href='wp-content/themes/rd-child/style.css?ver=1796948100' media='all' />
 <link rel='stylesheet' id='kadence-polylang-css' href='wp-content/themes/kadence/assets/css/polylang.min.css?ver=1.6.0' media='all' />
 <link rel="https://api.w.org/" href="wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="wp-json/wp/v2/pages/17" /><link rel="canonical" href="./" />
 <link rel="icon" href="wp-content/uploads/2026/11/site-icon-150x150.png" sizes="32x32" />
@@ -474,17 +474,38 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 					</li>
 				</ul>
 			</div>
-			<ul class="rd-shots" aria-label="Teams in the field">
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1280" height="1280" alt="Activated-carbon filtration cartridges" loading="lazy" decoding="async"><span>Activated-carbon filtration cartridges</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-montage.jpg" width="1280" height="1280" alt="Technician assembling stainless treatment parts" loading="lazy" decoding="async"><span>Technician assembling stainless treatment parts</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/pollution-prelevement-effluent.jpg" width="1280" height="1280" alt="Effluent sampling in PPE" loading="lazy" decoding="async"><span>Effluent sampling in PPE</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/pollution-echantillon-effluent.jpg" width="1280" height="1280" alt="Effluent sample ready for analysis" loading="lazy" decoding="async"><span>Effluent sample ready for analysis</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="1280" height="1280" alt="Field team member in PPE" loading="lazy" decoding="async"><span>Field team member in PPE</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="1280" height="1280" alt="Laboratory team reviewing results" loading="lazy" decoding="async"><span>Laboratory team reviewing results</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/reglage-filtration-membranaire.jpg" width="1280" height="1280" alt="Membrane filtration setup" loading="lazy" decoding="async"><span>Membrane filtration setup</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/tableau-commande-rd.jpg" width="1280" height="1280" alt="Control panel setup" loading="lazy" decoding="async"><span>Control panel setup</span></li>
-					<li><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Stainless reservoir assembly" loading="lazy" decoding="async"><span>Stainless reservoir assembly</span></li>
-				</ul>
+				<div class="rd-shots-marquee">
+					<input type="checkbox" id="rd-shots-marquee-pause" class="rd-marquee__toggle" aria-controls="rd-field-marquee">
+					<div class="rd-shots-marquee__head">
+						<p class="rd-shots-marquee__label">Teams in the field</p>
+						<label for="rd-shots-marquee-pause" class="rd-marquee__btn">
+							<span class="rd-marquee__off">Pause scrolling</span>
+							<span class="rd-marquee__on">Resume scrolling</span>
+						</label>
+					</div>
+					<div class="rd-marquee rd-marquee--shots" id="rd-field-marquee">
+						<ul class="rd-marquee__track" aria-label="Teams in the field">
+							<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1280" height="1280" alt="Activated-carbon filtration cartridges" loading="lazy" decoding="async"><figcaption>Activated-carbon filtration cartridges</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-montage.jpg" width="1280" height="1280" alt="Technician assembling stainless treatment parts" loading="lazy" decoding="async"><figcaption>Technician assembling stainless treatment parts</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/pollution-prelevement-effluent.jpg" width="1280" height="1280" alt="Effluent sampling in PPE" loading="lazy" decoding="async"><figcaption>Effluent sampling in PPE</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/pollution-echantillon-effluent.jpg" width="1280" height="1280" alt="Effluent sample ready for analysis" loading="lazy" decoding="async"><figcaption>Effluent sample ready for analysis</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="1280" height="1280" alt="Field team member in PPE" loading="lazy" decoding="async"><figcaption>Field team member in PPE</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="1280" height="1280" alt="Laboratory team reviewing results" loading="lazy" decoding="async"><figcaption>Laboratory team reviewing results</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/reglage-filtration-membranaire.jpg" width="1280" height="1280" alt="Membrane filtration setup" loading="lazy" decoding="async"><figcaption>Membrane filtration setup</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/tableau-commande-rd.jpg" width="1280" height="1280" alt="Control panel setup" loading="lazy" decoding="async"><figcaption>Control panel setup</figcaption></figure></li>
+					<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Stainless reservoir assembly" loading="lazy" decoding="async"><figcaption>Stainless reservoir assembly</figcaption></figure></li>
+							<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-filtres-charbon.jpg" width="1280" height="1280" alt="Activated-carbon filtration cartridges" loading="lazy" decoding="async"><figcaption>Activated-carbon filtration cartridges</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-montage.jpg" width="1280" height="1280" alt="Technician assembling stainless treatment parts" loading="lazy" decoding="async"><figcaption>Technician assembling stainless treatment parts</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/pollution-prelevement-effluent.jpg" width="1280" height="1280" alt="Effluent sampling in PPE" loading="lazy" decoding="async"><figcaption>Effluent sampling in PPE</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/pollution-echantillon-effluent.jpg" width="1280" height="1280" alt="Effluent sample ready for analysis" loading="lazy" decoding="async"><figcaption>Effluent sample ready for analysis</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/terrain-equipe-rd.jpg" width="1280" height="1280" alt="Field team member in PPE" loading="lazy" decoding="async"><figcaption>Field team member in PPE</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/labo-equipe-analyse.jpg" width="1280" height="1280" alt="Laboratory team reviewing results" loading="lazy" decoding="async"><figcaption>Laboratory team reviewing results</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/reglage-filtration-membranaire.jpg" width="1280" height="1280" alt="Membrane filtration setup" loading="lazy" decoding="async"><figcaption>Membrane filtration setup</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/tableau-commande-rd.jpg" width="1280" height="1280" alt="Control panel setup" loading="lazy" decoding="async"><figcaption>Control panel setup</figcaption></figure></li>
+					<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="wp-content/themes/rd-child/img/site/travaux-reservoir.jpg" width="1280" height="1280" alt="Stainless reservoir assembly" loading="lazy" decoding="async"><figcaption>Stainless reservoir assembly</figcaption></figure></li>
+						</ul>
+					</div>
+				</div>
 </div>
 	</section>
 
@@ -524,11 +545,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 						</div>
 					</li>
 									<li class="rd-reveal" style="--rd-stagger: 4">
-						<figure class="rd-team__pic"><span class="rd-team__initials" aria-hidden="true">AD</span></figure>
+						<figure class="rd-team__pic"><img class="rd-team__img" src="wp-content/themes/rd-child/img/site/ange-danielle-maguia-tonou.jpg" width="864" height="1080" alt="Portrait of Ange Danielle Maguia Tonou" loading="lazy" decoding="async"></figure>
 						<div class="rd-team__body">
 							<strong>Ange Danielle Maguia Tonou</strong>
-							<span class="rd-team__role">Laboratory technician · Water analysis</span>
-							<span class="rd-team__line">Master II in biochemistry (University of Yaoundé I). Microbiology and physico-chemistry practice at Centre Pasteur du Cameroun.</span>
+							<span class="rd-team__role">Biochemist · Water quality analysis · Physico-chemistry and microbiology</span>
+							<span class="rd-team__line">Hands-on experience sampling and analysing clean water and wastewater. Skills in physico-chemical and microbiological analyses for water quality control.</span>
 						</div>
 					</li>
 					<li class="rd-reveal" style="--rd-stagger: 5">
