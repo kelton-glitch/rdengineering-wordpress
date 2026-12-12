@@ -520,24 +520,84 @@ get_header();
 	<section class="rd-section rd-section--mist rd-reveal" id="experts">
 		<div class="rd-container">
 			<?php $head('05', $t('Experts', 'Experts'), $t('The engineers behind every work.', 'Les ingénieurs derrière chaque ouvrage.')); ?>
-			<ul class="rd-team">
-				<?php foreach ($experts as $i => $ex) : ?>
-					<li class="rd-reveal" style="--rd-stagger: <?php echo (int) $i; ?>">
-						<figure class="rd-team__pic">
-							<?php if (!empty($ex['file'])) : ?>
-								<?php echo $site_img($ex['file'], $t('Portrait of ', 'Portrait de ') . $ex['name'], 'rd-team__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<?php else : ?>
-								<span class="rd-team__initials" aria-hidden="true"><?php echo esc_html(isset($ex['initials']) ? $ex['initials'] : ''); ?></span>
-							<?php endif; ?>
-						</figure>
-						<div class="rd-team__body">
-							<strong><?php echo esc_html($ex['name']); ?></strong>
-							<span class="rd-team__role"><?php echo esc_html($ex['role']); ?></span>
-							<span class="rd-team__line"><?php echo esc_html($ex['line']); ?></span>
-						</div>
-					</li>
-				<?php endforeach; ?>
-			</ul>
+			<div class="rd-experts" data-rd-experts aria-roledescription="<?php echo esc_attr($t('carousel', 'carrousel')); ?>" aria-label="<?php echo esc_attr($t('Team experts', 'Experts de l’équipe')); ?>">
+				<div class="rd-experts__stage">
+					<?php foreach ($experts as $i => $ex) : ?>
+						<article
+							class="rd-experts__slide<?php echo 0 === (int) $i ? ' is-active' : ''; ?>"
+							data-rd-experts-slide
+							aria-hidden="<?php echo 0 === (int) $i ? 'false' : 'true'; ?>"
+							aria-label="<?php echo esc_attr(sprintf($t('Expert %1$d of %2$d', 'Expert %1$d sur %2$d'), $i + 1, count($experts))); ?>"
+						>
+							<figure class="rd-experts__pic">
+								<?php if (!empty($ex['file'])) : ?>
+									<?php
+									$img = $site_img($ex['file'], $t('Portrait of ', 'Portrait de ') . $ex['name'], 'rd-experts__img');
+									if (0 === (int) $i) {
+										$img = str_replace(' loading="lazy"', ' loading="eager"', $img);
+									}
+									echo $img; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+									?>
+								<?php else : ?>
+									<span class="rd-experts__initials" aria-hidden="true"><?php echo esc_html(isset($ex['initials']) ? $ex['initials'] : ''); ?></span>
+								<?php endif; ?>
+							</figure>
+							<div class="rd-experts__copy">
+								<p class="rd-experts__kicker"><?php echo esc_html($t('Team', 'Équipe')); ?></p>
+								<h3 class="rd-experts__name"><?php echo esc_html($ex['name']); ?></h3>
+								<p class="rd-experts__role"><?php echo esc_html($ex['role']); ?></p>
+								<p class="rd-experts__line"><?php echo esc_html($ex['line']); ?></p>
+							</div>
+						</article>
+					<?php endforeach; ?>
+				</div>
+				<div class="rd-experts__controls">
+					<button type="button" class="rd-experts__arrow" data-rd-experts-prev aria-label="<?php echo esc_attr($t('Previous expert', 'Expert précédent')); ?>">
+						<?php echo rd_icon('arrow', array('size' => 18, 'class' => 'rd-ico rd-experts__arrow-ico rd-experts__arrow-ico--prev')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</button>
+					<div class="rd-experts__dots" role="tablist" aria-label="<?php echo esc_attr($t('Choose an expert', 'Choisir un expert')); ?>">
+						<?php foreach ($experts as $i => $ex) : ?>
+							<button
+								type="button"
+								class="rd-experts__dot<?php echo 0 === (int) $i ? ' is-active' : ''; ?>"
+								data-rd-experts-dot
+								role="tab"
+								aria-selected="<?php echo 0 === (int) $i ? 'true' : 'false'; ?>"
+								aria-label="<?php echo esc_attr($ex['name']); ?>"
+								tabindex="<?php echo 0 === (int) $i ? '0' : '-1'; ?>"
+							></button>
+						<?php endforeach; ?>
+					</div>
+					<button type="button" class="rd-experts__arrow" data-rd-experts-next aria-label="<?php echo esc_attr($t('Next expert', 'Expert suivant')); ?>">
+						<?php echo rd_icon('arrow', array('size' => 18, 'class' => 'rd-ico rd-experts__arrow-ico')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</button>
+				</div>
+				<ul class="rd-experts__strip" role="list">
+					<?php foreach ($experts as $i => $ex) : ?>
+						<li>
+							<button
+								type="button"
+								class="rd-experts__thumb<?php echo 0 === (int) $i ? ' is-active' : ''; ?>"
+								data-rd-experts-thumb
+								aria-current="<?php echo 0 === (int) $i ? 'true' : 'false'; ?>"
+								aria-label="<?php echo esc_attr($ex['name'] . ' — ' . $ex['role']); ?>"
+							>
+								<span class="rd-experts__thumb-pic" aria-hidden="true">
+									<?php if (!empty($ex['file'])) : ?>
+										<?php echo $site_img($ex['file'], '', 'rd-experts__thumb-img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php else : ?>
+										<span class="rd-experts__thumb-initials"><?php echo esc_html(isset($ex['initials']) ? $ex['initials'] : ''); ?></span>
+									<?php endif; ?>
+								</span>
+								<span class="rd-experts__thumb-text">
+									<span class="rd-experts__thumb-name"><?php echo esc_html($ex['name']); ?></span>
+									<span class="rd-experts__thumb-role"><?php echo esc_html($ex['role']); ?></span>
+								</span>
+							</button>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
 			<ul class="rd-expertise rd-expertise--light">
 				<?php foreach ($expertise as $x) : ?>
 					<li>

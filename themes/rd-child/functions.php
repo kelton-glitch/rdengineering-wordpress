@@ -21,13 +21,23 @@ add_action('wp_enqueue_scripts', function () {
 	);
 
 	if (is_front_page()) {
-		$js = get_stylesheet_directory() . '/js/hero-process.js';
-		if (file_exists($js)) {
+		$hero = get_stylesheet_directory() . '/js/hero-process.js';
+		if (file_exists($hero)) {
 			wp_enqueue_script(
 				'rd-hero-process',
 				get_stylesheet_directory_uri() . '/js/hero-process.js',
 				array(),
-				filemtime($js),
+				filemtime($hero),
+				true
+			);
+		}
+		$experts = get_stylesheet_directory() . '/js/experts-carousel.js';
+		if (file_exists($experts)) {
+			wp_enqueue_script(
+				'rd-experts-carousel',
+				get_stylesheet_directory_uri() . '/js/experts-carousel.js',
+				array(),
+				filemtime($experts),
 				true
 			);
 		}
