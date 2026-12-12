@@ -153,34 +153,46 @@ $site_img = function ($file, $alt, $class = '') use ($site_dir, $site_uri) {
 	return '<img' . ($class ? ' class="' . esc_attr($class) . '"' : '') . ' src="' . esc_url($site_uri . $file) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr($alt) . '" loading="lazy" decoding="async">';
 };
 
+// Stage portraits: prefer loaded site photos that read clearly at hero size.
+// Guylain uses the branded field shot (terrain-equipe-rd) — same person, works-supervision story.
 $experts = array(
 	array(
-		'file'  => 'christian-ngang.jpg',
+		'file'  => 'christian-ngang-stage.jpg',
+		'focus' => '50% 18%',
 		'name'  => 'Ngang Christian Fru',
+		'chip'  => $t('Founder · WASH', 'Fondateur · EAH'),
 		'role'  => $t('Founder · Water, sanitation and health engineer', 'Fondateur · Ingénieur eau, assainissement et santé'),
 		'line'  => $t('10+ years of infrastructure engineering across Central, West and East Africa; Chevening scholar (University of Leeds).', 'Plus de 10 ans d’ingénierie et de projets d’infrastructures en Afrique centrale, de l’Ouest et de l’Est ; boursier Chevening (Université de Leeds).'),
 	),
 	array(
-		'file'  => 'patrick-lazo-bahati.jpg',
+		'file'  => 'patrick-lazo-bahati-stage.jpg',
+		'focus' => '50% 22%',
 		'name'  => 'Patrick Lazo Bahati',
+		'chip'  => $t('Architecture · WASH', 'Architecture · EAH'),
 		'role'  => $t('Architect · Humanitarian and WASH infrastructure', 'Architecte · Infrastructures humanitaires et EAH'),
 		'line'  => $t('Project leadership for WASH and humanitarian works: quality, international standards and local realities.', 'Pilotage de projets EAH et d’infrastructures humanitaires : qualité des ouvrages, normes internationales et adaptation aux réalités locales.'),
 	),
 	array(
-		'file'  => 'guylain-ntumba.jpg',
+		'file'  => 'guylain-ntumba-field.jpg',
+		'focus' => '48% 20%',
 		'name'  => 'Guylain Ntumba Paswanzambi',
+		'chip'  => $t('Hydraulics · Works', 'Hydraulique · Travaux'),
 		'role'  => $t('Civil engineer · Hydraulics and works supervision', 'Ingénieur BTP · Hydraulique et supervision des travaux'),
 		'line'  => $t('Design, sizing and bills of quantities for WASH works, then on-site construction supervision.', 'Conception, dimensionnement et devis des ouvrages EAH, puis supervision de leur construction sur le terrain.'),
 	),
 	array(
-		'file'  => 'pamelo-malengera.jpg',
+		'file'  => 'pamelo-malengera-stage.jpg',
+		'focus' => '50% 18%',
 		'name'  => 'Pamelo Mulindwa Malengera',
+		'chip'  => $t('Hydraulics · Design', 'Hydraulique · Conception'),
 		'role'  => $t('Hydraulic engineer · Design and WASH estimates', 'Ingénieur hydraulicien · Conception et devis EAH'),
 		'line'  => $t('Gravity schemes of 11 and 16 km: intake, reservoirs, standpipes. AutoCAD, Civil 3D, Epanet, QGIS.', 'Adductions gravitaires de 11 et 16 km : captage, réservoirs, bornes-fontaines. AutoCAD, Civil 3D, Epanet, QGIS.'),
 	),
 	array(
-		'file'  => 'ange-danielle-maguia-tonou.jpg',
+		'file'  => 'ange-danielle-maguia-tonou-stage.jpg',
+		'focus' => '50% 16%',
 		'name'  => 'Ange Danielle Maguia Tonou',
+		'chip'  => $t('Lab · Water quality', 'Labo · Qualité de l’eau'),
 		'role'  => $t('Biochemist · Water quality analysis · Physico-chemistry and microbiology', 'Biochimiste · Analyses de la qualité de l’eau · Physico-chimie et microbiologie'),
 		'line'  => $t('Hands-on experience sampling and analysing clean water and wastewater. Skills in physico-chemical and microbiological analyses for water quality control.', 'Expérience pratique du prélèvement et de l’analyse d’échantillons d’eaux propres et d’eaux usées. Compétences en analyses physico-chimiques et microbiologiques, au service du contrôle de la qualité de l’eau.'),
 	),
@@ -188,6 +200,7 @@ $experts = array(
 		'file'  => '',
 		'initials' => 'KS',
 		'name'  => 'Kum Solange Mbong',
+		'chip'  => $t('Solar energy', 'Énergie solaire'),
 		'role'  => $t('Environmental engineer · Solar energy', 'Ingénieure environnement · Énergie solaire'),
 		'line'  => $t('Master in environmental engineering (University of Bamenda). Design and installation of solar systems.', 'Master en génie de l’environnement (Université de Bamenda). Conception et installation de systèmes solaires.'),
 	),
@@ -532,7 +545,13 @@ get_header();
 							<figure class="rd-experts__pic">
 								<?php if (!empty($ex['file'])) : ?>
 									<?php
+									$focus = isset($ex['focus']) ? $ex['focus'] : '50% 18%';
 									$img = $site_img($ex['file'], $t('Portrait of ', 'Portrait de ') . $ex['name'], 'rd-experts__img');
+									$img = str_replace(
+										'class="rd-experts__img"',
+										'class="rd-experts__img" style="object-position:' . esc_attr($focus) . '"',
+										$img
+									);
 									if (0 === (int) $i) {
 										$img = str_replace(' loading="lazy"', ' loading="eager"', $img);
 									}
@@ -543,7 +562,6 @@ get_header();
 								<?php endif; ?>
 							</figure>
 							<div class="rd-experts__copy">
-								<p class="rd-experts__kicker"><?php echo esc_html($t('Team', 'Équipe')); ?></p>
 								<h3 class="rd-experts__name"><?php echo esc_html($ex['name']); ?></h3>
 								<p class="rd-experts__role"><?php echo esc_html($ex['role']); ?></p>
 								<p class="rd-experts__line"><?php echo esc_html($ex['line']); ?></p>
@@ -584,14 +602,23 @@ get_header();
 							>
 								<span class="rd-experts__thumb-pic" aria-hidden="true">
 									<?php if (!empty($ex['file'])) : ?>
-										<?php echo $site_img($ex['file'], '', 'rd-experts__thumb-img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+										<?php
+										$focus = isset($ex['focus']) ? $ex['focus'] : '50% 18%';
+										$thumb = $site_img($ex['file'], '', 'rd-experts__thumb-img');
+										$thumb = str_replace(
+											'class="rd-experts__thumb-img"',
+											'class="rd-experts__thumb-img" style="object-position:' . esc_attr($focus) . '"',
+											$thumb
+										);
+										echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+										?>
 									<?php else : ?>
 										<span class="rd-experts__thumb-initials"><?php echo esc_html(isset($ex['initials']) ? $ex['initials'] : ''); ?></span>
 									<?php endif; ?>
 								</span>
 								<span class="rd-experts__thumb-text">
 									<span class="rd-experts__thumb-name"><?php echo esc_html($ex['name']); ?></span>
-									<span class="rd-experts__thumb-role"><?php echo esc_html($ex['role']); ?></span>
+									<span class="rd-experts__thumb-role"><?php echo esc_html(isset($ex['chip']) ? $ex['chip'] : $ex['role']); ?></span>
 								</span>
 							</button>
 						</li>
