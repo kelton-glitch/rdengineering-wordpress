@@ -85,8 +85,10 @@ $works_path = array(
 	$t('Handover', 'Réception'),
 );
 
+// Regional programme themes (leadership track record) + paired field photos from loaded media.
 $projects = array(
 	array(
+		'file'   => 'field-community-works.jpg',
 		'tag'    => $t('Central Africa · Emergency', 'Afrique centrale · Urgence'),
 		'title'  => $t('Emergency WASH, shelter and health infrastructure', 'Infrastructures d’urgence EAH, abris et santé'),
 		'place'  => $t('Central Africa', 'Afrique centrale'),
@@ -94,6 +96,7 @@ $projects = array(
 		'result' => $t('Emergency delivery under constrained conditions', 'Livraison d’urgence en conditions contraintes'),
 	),
 	array(
+		'file'   => 'field-site-overview.jpg',
 		'tag'    => $t('East Africa & Indian Ocean · Resilience', 'Afrique de l’Est et océan Indien · Résilience'),
 		'title'  => $t('Disaster risk reduction and climate adaptation', 'Réduction des risques de catastrophes et adaptation climatique'),
 		'place'  => $t('East Africa & Indian Ocean', 'Afrique de l’Est et océan Indien'),
@@ -101,6 +104,7 @@ $projects = array(
 		'result' => $t('Climate-resilient works', 'Ouvrages résilients au climat'),
 	),
 	array(
+		'file'   => 'field-water-point.jpg',
 		'tag'    => $t('West & Central Africa · Water systems', 'Afrique de l’Ouest et centrale · Systèmes d’eau'),
 		'title'  => $t('Water supply systems and technical assistance', 'Systèmes d’adduction d’eau et assistance technique'),
 		'place'  => $t('West & Central Africa', 'Afrique de l’Ouest et centrale'),
@@ -111,16 +115,19 @@ $projects = array(
 
 $recent = array(
 	array(
+		'file'  => 'terrain-filtres-charbon.jpg',
 		'tag'   => $t('Limbe · Nov 2026', 'Limbé · nov. 2026'),
 		'title' => $t('Water treatment installation', 'Installation de traitement d’eau'),
 		'scope' => $t('Cartridge replacement and water analysis.', 'Remplacement de cartouches et analyse de l’eau.'),
 	),
 	array(
+		'file'  => 'field-site-infrastructure.jpg',
 		'tag'   => $t('Douala 3e · Dec 2026', 'Douala 3e · déc. 2026'),
 		'title' => $t('Assessment of three boreholes', 'Évaluation de trois forages'),
 		'scope' => $t('Technical diagnosis and rehabilitation of a water system in a public facility.', 'Diagnostic technique avant réhabilitation, dans un établissement public.'),
 	),
 	array(
+		'file'  => 'pollution-analyse-echantillon.jpg',
 		'tag'   => $t('Douala-Bonabéri · 2026', 'Douala-Bonabéri · 2026'),
 		'title' => $t('Effluent water analysis', 'Analyse de rejets d’eau'),
 		'scope' => $t('Effluent analysis for a client in the port zone.', 'Analyse de rejets pour un client de la zone portuaire.'),
@@ -206,16 +213,17 @@ $experts = array(
 	),
 );
 
+// Curated field gallery — strongest loaded works photos for international scan.
 $field_shots = array(
-	array('field-solar-roof-install.jpg', $t('Solar panel installation on a corrugated roof', 'Installation de panneaux solaires sur toiture')),
-	array('field-latrines-femme-medair.jpg', $t('Sanitation block with MEDAIR / USAID signage', 'Bloc sanitaire avec signalétique MEDAIR / USAID')),
-	array('field-solar-panel-lift.jpg', $t('Crew placing a solar panel on mounting rails', 'Équipe posant un panneau sur les rails')),
+	array('field-solar-roof-install.jpg', $t('Solar installation on a corrugated roof', 'Installation solaire sur toiture')),
+	array('field-solar-crew.jpg', $t('R&D crew preparing solar panels on site', 'Équipe R&D préparant des panneaux solaires sur site')),
 	array('field-sanitation-block.jpg', $t('Completed community latrine block', 'Bloc de latrines communautaires achevé')),
-	array('field-site-infrastructure.jpg', $t('On-site infrastructure and monitoring works', 'Ouvrages et suivi sur site')),
+	array('field-latrines-femme-medair.jpg', $t('Completed sanitation block with programme signage', 'Bloc sanitaire achevé avec signalétique de programme')),
 	array('field-handwash-station.jpg', $t('Handwashing station at a sanitation site', 'Station de lavage des mains sur un site sanitaire')),
+	array('field-works-detail.jpg', $t('On-site civil works in progress', 'Travaux civils en cours sur site')),
 	array('field-solar-array.jpg', $t('Solar array install in progress', 'Champ solaire en cours d’installation')),
-	array('field-community-works.jpg', $t('Community works intervention', 'Intervention de travaux communautaires')),
-	array('labo-equipe-analyse.jpg', $t('Laboratory team reviewing results', 'Équipe du laboratoire échangeant sur des résultats')),
+	array('field-site-overview.jpg', $t('Site overview of water infrastructure works', 'Vue d’ensemble d’ouvrages hydrauliques')),
+	array('labo-equipe-analyse.jpg', $t('Laboratory team reviewing analysis results', 'Équipe du laboratoire échangeant sur des résultats')),
 );
 
 $head = function ($num, $eyebrow, $title) {
@@ -478,23 +486,40 @@ get_header();
 		<div class="rd-container">
 			<?php $head('04', $t('References · Hydraulics', 'Références · Hydraulique'), $t('Hydraulics specialists, proven in Africa’s most demanding contexts.', 'Spécialistes de l’hydraulique, éprouvés dans les contextes les plus exigeants d’Afrique.')); ?>
 			<p class="rd-land__lead"><?php echo $e('Hydraulics is our core trade. Leadership brings more than ten years of water, sanitation and hydraulic infrastructure programmes for international humanitarian and development organisations — in conflict zones, disaster-exposed regions and fast-growing cities.', 'L’hydraulique est notre cœur de métier. Notre direction cumule plus de dix ans de programmes d’eau, d’assainissement et d’infrastructures hydrauliques pour des organisations humanitaires et de développement internationales — en zones de conflit, en régions exposées aux catastrophes et dans des villes en forte croissance.'); ?></p>
-			<ul class="rd-refs">
+			<ul class="rd-refs rd-refs--cases">
 				<?php foreach ($projects as $i => $p) : ?>
 					<li class="rd-reveal" style="--rd-stagger: <?php echo (int) $i; ?>">
-						<p class="rd-refs__tag"><?php echo esc_html($p['tag']); ?></p>
-						<h3><?php echo esc_html($p['title']); ?></h3>
-						<p><?php echo esc_html($p['scope']); ?></p>
+						<?php if (!empty($p['file'])) : ?>
+							<figure class="rd-refs__pic">
+								<?php echo $site_img($p['file'], $p['title'], 'rd-refs__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							</figure>
+						<?php endif; ?>
+						<div class="rd-refs__body">
+							<p class="rd-refs__tag"><?php echo esc_html($p['tag']); ?></p>
+							<h3><?php echo esc_html($p['title']); ?></h3>
+							<p><?php echo esc_html($p['scope']); ?></p>
+							<?php if (!empty($p['result'])) : ?>
+								<p class="rd-refs__result"><?php echo esc_html($p['result']); ?></p>
+							<?php endif; ?>
+						</div>
 					</li>
 				<?php endforeach; ?>
 			</ul>
 			<div class="rd-recent">
 				<h3><?php echo $e('Recent interventions in Cameroon', 'Interventions récentes au Cameroun'); ?></h3>
-				<ul class="rd-refs rd-refs--recent">
+				<ul class="rd-refs rd-refs--recent rd-refs--cases">
 					<?php foreach ($recent as $i => $p) : ?>
 						<li class="rd-reveal" style="--rd-stagger: <?php echo (int) $i; ?>">
-							<p class="rd-refs__tag"><?php echo esc_html($p['tag']); ?></p>
-							<h4><?php echo esc_html($p['title']); ?></h4>
-							<p><?php echo esc_html($p['scope']); ?></p>
+							<?php if (!empty($p['file'])) : ?>
+								<figure class="rd-refs__pic">
+									<?php echo $site_img($p['file'], $p['title'], 'rd-refs__img'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								</figure>
+							<?php endif; ?>
+							<div class="rd-refs__body">
+								<p class="rd-refs__tag"><?php echo esc_html($p['tag']); ?></p>
+								<h4><?php echo esc_html($p['title']); ?></h4>
+								<p><?php echo esc_html($p['scope']); ?></p>
+							</div>
 						</li>
 					<?php endforeach; ?>
 				</ul>
@@ -651,7 +676,7 @@ get_header();
 				<div>
 					<p class="rd-eyebrow"><?php echo $e('06 · Network', '06 · Réseau'); ?></p>
 					<h2 id="rd-partners-title"><?php echo $e('Clients and partners', 'Clients et partenaires'); ?></h2>
-					<p class="rd-partners__note"><?php echo $e('Named in the company profile. Logos will replace these nameplates when permissions are confirmed.', 'Nommés dans le profil d’entreprise. Les logos remplaceront ces plaques dès que les autorisations seront confirmées.'); ?></p>
+					<p class="rd-partners__note"><?php echo $e('Organisations named in the company profile — clients, collaborators and institutional counterparts.', 'Organisations citées dans le profil d’entreprise — clients, collaborateurs et contreparties institutionnelles.'); ?></p>
 				</div>
 				<label for="rd-marquee-pause" class="rd-marquee__btn">
 					<span class="rd-marquee__off"><?php echo $e('Pause scrolling', 'Mettre en pause'); ?></span>
