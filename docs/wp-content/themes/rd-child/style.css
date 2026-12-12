@@ -824,17 +824,24 @@ html[lang^="fr"] .rd-land__title {
 	border: 1px solid var(--rd-line);
 	background: #fff;
 	cursor: pointer;
-	color: inherit;
+	color: var(--rd-ink);
 	min-height: 3.9rem;
 }
 .rd-experts__thumb.is-active {
 	border-color: var(--rd-primary);
 	box-shadow: inset 0 0 0 1px var(--rd-primary);
+	background: #fff;
 }
 .rd-experts__thumb:hover,
 .rd-experts__thumb:focus-visible {
 	border-color: var(--rd-primary);
-	background: var(--rd-mist);
+	background: #fff;
+	color: var(--rd-ink);
+}
+.rd-experts__thumb:hover .rd-experts__thumb-name,
+.rd-experts__thumb:focus-visible .rd-experts__thumb-name,
+.rd-experts__thumb.is-active .rd-experts__thumb-name {
+	color: var(--rd-ink);
 }
 .rd-experts__thumb:hover .rd-experts__thumb-role,
 .rd-experts__thumb:focus-visible .rd-experts__thumb-role,
@@ -869,6 +876,7 @@ html[lang^="fr"] .rd-land__title {
 	letter-spacing: 0.03em;
 	font-size: 0.78rem;
 	line-height: 1.15;
+	color: var(--rd-ink);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
