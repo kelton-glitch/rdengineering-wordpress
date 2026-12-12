@@ -623,8 +623,8 @@ html[lang^="fr"] .rd-land__title {
 .rd-metier__txt { display: block; margin-top: 0.3rem; font-size: 0.92rem; color: var(--rd-muted); line-height: 1.55; }
 .rd-metier__cta { margin: auto 0 0; padding-top: 1.15rem; }
 .rd-pair { display: grid; gap: 1.25rem; }
-.rd-pair__item { background: #fff; border-left: 3px solid var(--rd-primary); padding: 1.45rem 1.35rem; }
-.rd-pair__item--media { display: grid; gap: 0.85rem; }
+.rd-pair__item { background: #fff; border-left: 3px solid var(--rd-primary); padding: 1.45rem 1.35rem; height: 100%; }
+.rd-pair__item--media { display: grid; gap: 0.85rem; align-content: start; }
 .rd-pair__pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--rd-mist); }
 .rd-pair__img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: 50% 20%; }
 .rd-pair__ico { display: inline-flex; color: var(--rd-primary); margin-bottom: 0.55rem; }
@@ -941,12 +941,42 @@ html[lang^="fr"] .rd-land__title {
 .rd-path p { margin: 0; color: var(--rd-muted); line-height: 1.6; }
 .rd-refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.15rem; }
 .rd-refs li { margin: 0; padding: 1.45rem 1.3rem; background: var(--rd-mist); border-left: 3px solid var(--rd-energy); }
+.rd-refs--cases > li {
+	padding: 0;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--rd-line);
+	border-left: 3px solid var(--rd-energy);
+	display: grid;
+	gap: 0;
+}
+.rd-refs__pic {
+	margin: 0;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background: var(--rd-mist);
+}
+.rd-refs__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 45%;
+	display: block;
+}
+.rd-refs__body { padding: 1.15rem 1.2rem 1.3rem; display: grid; gap: 0.55rem; }
 .rd-refs__tag {
-	margin: 0 0 0.55rem; font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em;
+	margin: 0; font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em;
 	font-size: 0.78rem; color: var(--rd-primary);
 }
-.rd-refs h3 { margin: 0 0 0.7rem; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.25; }
+.rd-refs h3 { margin: 0; font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); line-height: 1.25; }
+.rd-refs h4 { margin: 0; }
 .rd-refs p { margin: 0; color: var(--rd-muted); line-height: 1.6; }
+.rd-refs__result {
+	margin: 0.15rem 0 0;
+	font-weight: 600;
+	color: var(--rd-primary-dark);
+	font-size: 0.92rem;
+}
 .rd-expertise { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.35rem; }
 .rd-expertise li { margin: 0; display: grid; gap: 0.5rem; color: #fff; }
 .rd-expertise__ico { color: var(--rd-energy); }
