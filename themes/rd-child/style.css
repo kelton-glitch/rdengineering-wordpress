@@ -963,7 +963,7 @@ html[lang^="fr"] .rd-land__title {
 	object-position: 50% 45%;
 	display: block;
 }
-.rd-refs__body { padding: 1.15rem 1.2rem 1.3rem; display: grid; gap: 0.55rem; }
+.rd-refs__body { padding: 1.15rem 1.2rem 1.3rem; display: grid; gap: 0.55rem; align-content: start; }
 .rd-refs__tag {
 	margin: 0; font-family: var(--rd-head); text-transform: uppercase; letter-spacing: 0.06em;
 	font-size: 0.78rem; color: var(--rd-primary);
