@@ -395,13 +395,13 @@ function rd_pages_content($lang, array $img) {
 				$x('Supply of equipment and reagents', 'Fourniture d’équipements et de réactifs'),
 				$x('On-site sampling on request', 'Prélèvement sur site sur demande'),
 			),
-			$x('Methods and status', 'Méthodes et statut'),
+			$x('Methods and skills', 'Méthodes et compétences'),
 			array(
-				$x('Sampling handling guidance (on request)', 'Consignes de prélèvement (sur demande)'),
-				$x('Accreditation (MINMIDT)', 'Accréditation (MINMIDT)') . ' — ' . $labOrder,
-				$x('Standards and methods used', 'Normes et méthodes utilisées') . ' — ' . rd_chip($tbs),
-				$x('Reporting limits per parameter', 'Limites de rapport par paramètre') . ' — ' . rd_chip($tbs),
-				$x('Turnaround times', 'Délais de rendu') . ' — ' . rd_chip($tbc),
+				$x('MINMIDT laboratory accreditation (order of 1 December 2026)', 'Agrément laboratoire MINMIDT (arrêté du 1er décembre 2026)'),
+				$x('Cameroonian drinking-water standard NC 207:2018-03', 'Norme camerounaise de l’eau potable NC 207:2018-03'),
+				$x('WHO Guidelines for drinking-water quality (4th ed., 2026 update)', 'Directives OMS pour la qualité de l’eau de boisson (4e éd., mise à jour 2026)'),
+				$x('Sampling: ISO 5667 · ISO 19458', 'Prélèvement : ISO 5667 · ISO 19458'),
+				$x('Physico-chemical and microbiological ISO methods (see register)', 'Méthodes ISO physico-chimiques et microbiologiques (voir registre)'),
 			)
 		));
 	$labPhotoStrip = '';
@@ -424,19 +424,44 @@ function rd_pages_content($lang, array $img) {
 			array($x('Heavy metals', 'Métaux lourds'), $x('Chemical', 'Chimique')),
 			array('E. coli', $x('Microbiological', 'Microbiologique')),
 		)) . $labPhotoStrip .
-		rd_p($x('Detailed methods and reporting limits for each parameter:', 'Méthodes détaillées et limites de rapport pour chaque paramètre :') . ' ' . rd_chip($tbs), 'rd-note'), true);
+		rd_p($x('Applicable standards and method sheets are listed below — ask for copies by email.', 'Les normes applicables et fiches méthodes sont listées ci-dessous — demandez les copies par e-mail.'), 'rd-note'), true);
 	$ask = function ($subj, $label) {
 		return '<a href="mailto:rd_waterlab@rdengineeringsol.com?subject=' . $subj . '">' . $label . '</a>';
 	};
 	$lab .= rd_section(
-		rd_head('03', $x('Status register', 'Registre des pièces'), $x('Accreditation, standards and methods', 'Agrément, normes et méthodes'), $x('Ask for any scan or method sheet by email.', 'Demandez tout scan ou fiche méthode par e-mail.')) .
+		rd_head('03', $x('Standards register', 'Registre des normes'), $x('Accreditation, standards and methods', 'Agrément, normes et méthodes'), $x('Ask for any scan, limit values or method sheet by email.', 'Demandez tout scan, valeurs limites ou fiche méthode par e-mail.')) .
 		rd_file(array(
-			array($x('Laboratory accreditation (MINMIDT)', 'Accréditation du laboratoire (MINMIDT)'), $labOrder, $ask('Request%3A%20accreditation', $askDocs)),
-			array($x('Standards and methods used', 'Normes et méthodes utilisées'), $tbs, $ask('Request%3A%20methods', $askDocs)),
-			array($x('Sample bottles and handling guidelines', 'Flacons et consignes de prélèvement'), $x('On request', 'Sur demande'), $ask('Request%3A%20sampling%20guidelines', $x('Ask before collecting', 'À demander avant de prélever'))),
-			array($x('Turnaround times', 'Délais de rendu'), $x('Not yet confirmed', 'Pas encore confirmés'), $ask('Request%3A%20turnaround', $x('Ask by email', 'Demander par e-mail'))),
-			array($x('Prices', 'Prix'), $tbc, $ask('Request%3A%20price', $x('Ask by email', 'Demander par e-mail'))),
-		)));
+			array(
+				$x('Laboratory accreditation (MINMIDT)', 'Agrément du laboratoire (MINMIDT)'),
+				$labOrder,
+				$ask('Request%3A%20accreditation', $x('Request a copy', 'Demander une copie')),
+			),
+			array(
+				$x('Cameroonian drinking-water standard', 'Norme camerounaise de l’eau potable'),
+				'NC 207:2018-03',
+				$ask('Request%3A%20NC207%20limit%20values', $x('Request limit values', 'Demander les valeurs limites')),
+			),
+			array(
+				$x('WHO Guidelines for drinking-water quality', 'Directives de l’OMS pour la qualité de l’eau de boisson'),
+				$x('4th edition, 2026 update', '4e édition, mise à jour 2026'),
+				$ask('Request%3A%20WHO%20guideline%20values', $x('Request guideline values', 'Demander les valeurs guides')),
+			),
+			array(
+				$x('Sampling and sample preservation', 'Prélèvement et conservation des échantillons'),
+				'ISO 5667 · ISO 19458',
+				$ask('Request%3A%20sampling%20bottles%20guidance', $x('Request bottles and handling guidance', 'Demander les flacons et consignes')),
+			),
+			array(
+				$x('Physico-chemical analyses', 'Analyses physico-chimiques'),
+				'ISO 10523 · 7027-1 · 7888 · 6059 · 6332 · 7890-3',
+				$ask('Request%3A%20physicochemical%20methods%20list', $x('Request the list', 'Demander la liste')),
+			),
+			array(
+				$x('Microbiological analyses', 'Analyses microbiologiques'),
+				'ISO 9308-1 · ISO 7899-2',
+				$ask('Request%3A%20microbiological%20methods%20list', $x('Request the list', 'Demander la liste')),
+			),
+		), true));
 	$lab .= rd_quote_band($x('We certify only what we have verified — and every report states the applicable standard.', 'Nous ne certifions que ce que nous avons vérifié — et chaque rapport cite la norme applicable.'));
 	$lab .= rd_section(
 		rd_head('04', $x('How it works', 'Comment ça se passe'), $x('Four steps, from first message to results', 'Quatre étapes, du premier message aux résultats')) .

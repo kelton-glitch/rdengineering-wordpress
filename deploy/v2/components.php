@@ -83,10 +83,17 @@ function rd_stages(array $items) {
 }
 
 /** Compact status list: one single-chip row per item. rows = [[label, chipText, extraHtml]]. */
-function rd_file(array $rows) {
+/**
+ * Document / standard register rows: name, tag, optional ask-link HTML.
+ * Pass $plainTags true for long standard references (not status chips).
+ */
+function rd_file(array $rows, $plainTags = false) {
 	$l = array();
 	foreach ($rows as $r) {
-		$l[] = '<span class="rd-file__name">' . $r[0] . '</span> ' . rd_chip($r[1]) . (!empty($r[2]) ? ' <span class="rd-file__ask">' . $r[2] . '</span>' : '');
+		$tag = $plainTags
+			? '<span class="rd-file__tag">' . $r[1] . '</span>'
+			: rd_chip($r[1]);
+		$l[] = '<span class="rd-file__name">' . $r[0] . '</span> ' . $tag . (!empty($r[2]) ? ' <span class="rd-file__ask">' . $r[2] . '</span>' : '');
 	}
 	return rd_ulc($l, 'rd-file');
 }

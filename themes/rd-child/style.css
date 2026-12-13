@@ -265,7 +265,19 @@ ol.rd-stages, ol.rd-steps { list-style: none; margin: 0; padding: 0; display: gr
 ul.rd-file { list-style: none; margin: 0 0 var(--rd-s2); padding: 0; display: grid; gap: 0.5rem; }
 .rd-file li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.65rem; margin: 0; background: var(--rd-white); border: 1px solid var(--rd-line); border-radius: var(--rd-radius); padding: 0.55rem 1rem; min-height: 52px; }
 .rd-file__name { font-weight: 600; flex: 1 1 14rem; }
+.rd-file__tag {
+	flex: 1 1 12rem;
+	font-size: 0.92rem;
+	line-height: 1.45;
+	color: var(--rd-muted);
+}
 .rd-file__ask a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (min-width: 900px) {
+	.rd-file li { display: grid; grid-template-columns: minmax(14rem, 1.35fr) minmax(12rem, 1.2fr) auto; align-items: center; gap: 0.85rem 1.25rem; }
+	.rd-file__name,
+	.rd-file__tag { flex: none; }
+	.rd-file__ask { justify-self: end; }
+}
 
 /* ==========================================================================
    8. Water laboratory page
