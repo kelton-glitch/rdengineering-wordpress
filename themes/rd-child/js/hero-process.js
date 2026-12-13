@@ -53,6 +53,18 @@
 	var marks = document.querySelectorAll('.rd-land__tagline .rd-mark--tip');
 	if (!marks.length) return;
 
+	function clampTip(mark) {
+		var tip = mark.querySelector('.rd-mark__tip');
+		if (!tip) return;
+		tip.style.setProperty('--tip-x', '0px');
+		var pad = 12;
+		var rect = tip.getBoundingClientRect();
+		var shift = 0;
+		if (rect.left < pad) shift = pad - rect.left;
+		else if (rect.right > window.innerWidth - pad) shift = window.innerWidth - pad - rect.right;
+		tip.style.setProperty('--tip-x', shift + 'px');
+	}
+
 	function closeAll(except) {
 		for (var m = 0; m < marks.length; m++) {
 			if (marks[m] !== except) {
@@ -63,13 +75,18 @@
 	}
 
 	for (var n = 0; n < marks.length; n++) {
-		marks[n].addEventListener('click', function (e) {
-			e.preventDefault();
-			var open = this.classList.contains('is-open');
-			closeAll(this);
-			this.classList.toggle('is-open', !open);
-			this.setAttribute('aria-expanded', !open ? 'true' : 'false');
-		});
+		(function (mark) {
+			mark.addEventListener('mouseenter', function () { clampTip(mark); });
+			mark.addEventListener('focus', function () { clampTip(mark); });
+			mark.addEventListener('click', function (e) {
+				e.preventDefault();
+				var open = mark.classList.contains('is-open');
+				closeAll(mark);
+				mark.classList.toggle('is-open', !open);
+				mark.setAttribute('aria-expanded', !open ? 'true' : 'false');
+				if (!open) clampTip(mark);
+			});
+		})(marks[n]);
 	}
 
 	document.addEventListener('click', function (e) {
@@ -80,5 +97,13 @@
 
 	document.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape') closeAll(null);
+	});
+
+	window.addEventListener('resize', function () {
+		for (var i = 0; i < marks.length; i++) {
+			if (marks[i].classList.contains('is-open') || marks[i].matches(':hover')) {
+				clampTip(marks[i]);
+			}
+		}
 	});
 })();

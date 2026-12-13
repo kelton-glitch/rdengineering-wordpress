@@ -606,11 +606,13 @@ html[lang^="fr"] .rd-land__title {
 	color: inherit;
 }
 .rd-land__tagline .rd-mark__tip {
+	--tip-x: 0px;
 	position: absolute;
 	left: 50%;
 	bottom: calc(100% + 0.65rem);
-	transform: translateX(-50%) translateY(0.25rem);
-	width: min(16.5rem, 70vw);
+	transform: translateX(calc(-50% + var(--tip-x))) translateY(0.25rem);
+	width: min(16.5rem, calc(100vw - 1.5rem));
+	max-width: 16.5rem;
 	padding: 0.7rem 0.85rem;
 	background: #fff;
 	color: var(--rd-ink);
@@ -634,7 +636,7 @@ html[lang^="fr"] .rd-land__title {
 .rd-land__tagline .rd-mark__tip::after {
 	content: "";
 	position: absolute;
-	left: 50%;
+	left: calc(50% - var(--tip-x));
 	top: 100%;
 	transform: translateX(-50%);
 	border: 7px solid transparent;
@@ -645,7 +647,7 @@ html[lang^="fr"] .rd-land__title {
 .rd-land__tagline .rd-mark--tip.is-open .rd-mark__tip {
 	opacity: 1;
 	visibility: visible;
-	transform: translateX(-50%) translateY(0);
+	transform: translateX(calc(-50% + var(--tip-x))) translateY(0);
 }
 .rd-land__tagline .rd-mark--tip:focus-visible {
 	outline: 2px solid var(--rd-energy);
