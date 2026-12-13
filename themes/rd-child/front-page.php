@@ -268,10 +268,19 @@ get_header();
 						<?php endforeach; ?>
 					</ul>
 				</div>
+				<?php
+				// Yellow-underline marks with popovers — hero tagline only (company slogan).
+				$hero_mark = function ($word, $tip) {
+					return '<button type="button" class="rd-mark rd-mark--tip" aria-expanded="false">'
+						. '<span class="rd-mark__word">' . esc_html($word) . '</span>'
+						. '<span class="rd-mark__tip" role="tooltip">' . esc_html($tip) . '</span>'
+						. '</button>';
+				};
+				?>
 				<?php if ($fr) : ?>
-					<p class="rd-land__tagline">La <span class="rd-mark">rigueur</span> de l’étude, la <span class="rd-mark">solidité</span> de l’ouvrage.</p>
+					<p class="rd-land__tagline">La <?php echo $hero_mark('rigueur', 'De l’étude au contrôle — nous vérifions les méthodes avant de certifier les résultats.'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> de l’étude, la <?php echo $hero_mark('solidité', 'Des ouvrages livrés pour durer : construits, essayés et assumés sur le terrain.'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> de l’ouvrage.</p>
 				<?php else : ?>
-					<p class="rd-land__tagline">The <span class="rd-mark">rigour</span> of study, the <span class="rd-mark">solidity</span> of the works.</p>
+					<p class="rd-land__tagline">The <?php echo $hero_mark('rigour', 'From study to supervision — we verify methods before we certify results.'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> of study, the <?php echo $hero_mark('solidity', 'Works handed over to last: built, tested and accountable in the field.'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> of the works.</p>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -425,18 +434,11 @@ get_header();
 
 	<section class="rd-band rd-band--promise rd-reveal" id="promise">
 		<div class="rd-container">
-			<?php if ($fr) : ?>
-				<p class="rd-band__line">La <span class="rd-mark">rigueur</span> de l’étude, la <span class="rd-mark">solidité</span> de l’ouvrage.</p>
-			<?php else : ?>
-				<p class="rd-band__line">The <span class="rd-mark">rigour</span> of study, the <span class="rd-mark">solidity</span> of the works.</p>
-			<?php endif; ?>
-			<p class="rd-band__body"><?php echo $e('Every work we deliver is studied, supervised and verified — because water or energy infrastructure must perform for years.', 'Chaque ouvrage que nous livrons est étudié, contrôlé et vérifié — parce qu’une infrastructure d’eau ou d’énergie doit fonctionner pendant des années.'); ?></p>
-			<p class="rd-band__mission"><?php echo $e('Vision: to be the reference engineering partner in Africa for water, sanitation and energy — works designed with rigour and built to last.', 'Vision : être le partenaire d’ingénierie de référence en Afrique pour l’eau, l’assainissement et l’énergie — des ouvrages conçus avec rigueur et bâtis pour durer.'); ?></p>
-			<ul class="rd-values" aria-label="<?php echo esc_attr($t('Our values', 'Nos valeurs')); ?>">
-				<?php foreach ($values as $val) : ?>
-					<li><strong><?php echo esc_html($val[0]); ?></strong><span><?php echo esc_html($val[1]); ?></span></li>
-				<?php endforeach; ?>
-			</ul>
+			<?php /* Vision + Mission only — company profile (Dec 2026). Slogan stays in the hero. */ ?>
+			<div class="rd-band__statements">
+				<p class="rd-band__mission"><strong><?php echo $e('Our vision', 'Notre vision'); ?></strong> <?php echo $e('To be the reference engineering partner in Africa for water, sanitation and energy, with works designed with rigour and built to last.', 'Être le partenaire d’ingénierie de référence en Afrique pour l’eau, l’assainissement et l’énergie, avec des ouvrages conçus avec rigueur et bâtis pour durer.'); ?></p>
+				<p class="rd-band__mission"><strong><?php echo $e('Our mission', 'Notre mission'); ?></strong> <?php echo $e('Support governments, NGOs, companies and communities from study through delivery, with integrity, technical excellence and respect for people and the environment.', 'Accompagner les gouvernements, les ONG, les entreprises et les communautés, de l’étude à la réalisation, avec intégrité, excellence technique et respect des personnes et de l’environnement.'); ?></p>
+			</div>
 			<p><a class="rd-btn rd-land__primary rd-btn--ico" href="<?php echo esc_attr($experts_url); ?>"><?php echo rd_icon('users', array('size' => 18)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo $e('Meet our experts', 'Rencontrer nos experts'); ?></span></a></p>
 		</div>
 	</section>
