@@ -202,6 +202,44 @@ function rd_site_shots(array $shots, $aria = '', $extraClass = '') {
 	return $n ? rd_html($html) : '';
 }
 
+/**
+ * Scrollable / marquee photo strip (same pattern as the home field gallery).
+ * $shots = array of array($file, $caption).
+ */
+function rd_site_shots_marquee(array $shots, $label, $pauseOff, $pauseOn, $id = 'rd-shots-marquee') {
+	$themeUri = trailingslashit(get_stylesheet_directory_uri()) . 'img/site/';
+	$themeDir = trailingslashit(get_stylesheet_directory()) . 'img/site/';
+	$tiles = '';
+	foreach ($shots as $shot) {
+		$file = $shot[0];
+		$cap = $shot[1];
+		$path = $themeDir . $file;
+		if (!file_exists($path)) {
+			continue;
+		}
+		list($w, $h) = @getimagesize($path) ?: array(1200, 1200);
+		$tiles .= '<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="' . esc_url($themeUri . $file) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr($cap) . '" loading="lazy" decoding="async"><figcaption>' . esc_html($cap) . '</figcaption></figure></li>';
+	}
+	if ($tiles === '') {
+		return '';
+	}
+	$dup = str_replace('<li>', '<li aria-hidden="true">', $tiles);
+	$toggleId = esc_attr($id . '-pause');
+	$trackId = esc_attr($id);
+	$html = '<div class="rd-shots-marquee">'
+		. '<input type="checkbox" id="' . $toggleId . '" class="rd-marquee__toggle" aria-controls="' . $trackId . '">'
+		. '<div class="rd-shots-marquee__head">'
+		. '<p class="rd-shots-marquee__label">' . esc_html($label) . '</p>'
+		. '<label for="' . $toggleId . '" class="rd-marquee__btn">'
+		. '<span class="rd-marquee__off">' . esc_html($pauseOff) . '</span>'
+		. '<span class="rd-marquee__on">' . esc_html($pauseOn) . '</span>'
+		. '</label></div>'
+		. '<div class="rd-marquee rd-marquee--shots" id="' . $trackId . '">'
+		. '<ul class="rd-marquee__track" aria-label="' . esc_attr($label) . '">' . $tiles . $dup . '</ul>'
+		. '</div></div>';
+	return rd_html($html);
+}
+
 /** Ingerop-style two lists: services provided + technical skills / methods. */
 function rd_scope_grid($servicesTitle, array $services, $skillsTitle, array $skills) {
 	$left = rd_h($servicesTitle, 2) . rd_ulc($services, 'rd-scope__list');

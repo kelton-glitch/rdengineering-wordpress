@@ -84,7 +84,7 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 <link rel='stylesheet' id='kadence-header-css' href='../../wp-content/themes/kadence/assets/css/header.min.css' media='all' />
 <link rel='stylesheet' id='kadence-content-css' href='../../wp-content/themes/kadence/assets/css/content.min.css' media='all' />
 <link rel='stylesheet' id='kadence-footer-css' href='../../wp-content/themes/kadence/assets/css/footer.min.css' media='all' />
-<link rel='stylesheet' id='rd-child-css' href='../../wp-content/themes/rd-child/style.css?ver=1797198147' media='all' />
+<link rel='stylesheet' id='rd-child-css' href='../../wp-content/themes/rd-child/style.css?ver=1797198617' media='all' />
 <link rel='stylesheet' id='kadence-polylang-css' href='../../wp-content/themes/kadence/assets/css/polylang.min.css' media='all' />
 <link rel="https://api.w.org/" href="#" /><link rel="alternate" title="JSON" type="application/json" href="#" /><link rel="canonical" href="./" />
 <link rel="icon" href="../../wp-content/uploads/2026/11/site-icon-150x150.png" sizes="32x32" />
@@ -228,20 +228,36 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 <ul class="wp-block-list rd-scope__list"><li>Delivered with AWA and RDWB in Makepe, Douala</li><li>Teaching approach: about 30% theory and 70% practice</li><li>Duration: 3 months per programme</li><li>Professional Qualification Certificate (CQP) on successful completion</li><li>Corporate / on-site training on request</li><li>Course calendar and fees — <span class="rd-chip">On request</span></li></ul>
 </div>
 </div>
-<ul class="rd-shots rd-shots--training" aria-label="Training sessions">
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-instruction.jpg" width="1200" height="1600" alt="Classroom instruction" loading="lazy" decoding="async"><span>Classroom instruction</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-group-demo.jpg" width="900" height="1600" alt="Group demonstration" loading="lazy" decoding="async"><span>Group demonstration</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-field-kit.jpg" width="1200" height="1600" alt="Field testing kit" loading="lazy" decoding="async"><span>Field testing kit</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-equipment.jpg" width="1600" height="1200" alt="Equipment practice" loading="lazy" decoding="async"><span>Equipment practice</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-mentor.jpg" width="900" height="1600" alt="Mentoring on site" loading="lazy" decoding="async"><span>Mentoring on site</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-pair-work.jpg" width="900" height="1600" alt="Pair practice" loading="lazy" decoding="async"><span>Pair practice</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-station.jpg" width="900" height="1600" alt="Practice station" loading="lazy" decoding="async"><span>Practice station</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-collaboration.jpg" width="1200" height="1600" alt="Team collaboration" loading="lazy" decoding="async"><span>Team collaboration</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-review.jpg" width="1600" height="1200" alt="Laptop review in PPE" loading="lazy" decoding="async"><span>Laptop review in PPE</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-session.jpg" width="1200" height="1600" alt="Training session" loading="lazy" decoding="async"><span>Training session</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-stand-demo.jpg" width="900" height="1600" alt="Stand demonstration" loading="lazy" decoding="async"><span>Stand demonstration</span></li>
-<li><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-team-circle.jpg" width="900" height="1600" alt="Team circle" loading="lazy" decoding="async"><span>Team circle</span></li>
+<div class="rd-shots-marquee">
+<input type="checkbox" id="rd-training-marquee-pause" class="rd-marquee__toggle" aria-controls="rd-training-marquee">
+<div class="rd-shots-marquee__head">
+<p class="rd-shots-marquee__label">Training sessions</p>
+<label for="rd-training-marquee-pause" class="rd-marquee__btn">
+<span class="rd-marquee__off">Pause scrolling</span>
+<span class="rd-marquee__on">Resume scrolling</span>
+</label>
+</div>
+<div class="rd-marquee rd-marquee--shots" id="rd-training-marquee">
+<ul class="rd-marquee__track" aria-label="Training sessions">
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-instruction.jpg" width="1200" height="1600" alt="Classroom instruction" loading="lazy" decoding="async"><figcaption>Classroom instruction</figcaption></figure></li>
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-field-kit.jpg" width="1200" height="1600" alt="Field testing kit" loading="lazy" decoding="async"><figcaption>Field testing kit</figcaption></figure></li>
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-equipment.jpg" width="1600" height="1200" alt="Equipment practice" loading="lazy" decoding="async"><figcaption>Equipment practice</figcaption></figure></li>
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-mentor.jpg" width="900" height="1600" alt="Mentoring on site" loading="lazy" decoding="async"><figcaption>Mentoring on site</figcaption></figure></li>
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-review.jpg" width="1600" height="1200" alt="Laptop review in PPE" loading="lazy" decoding="async"><figcaption>Laptop review in PPE</figcaption></figure></li>
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-session.jpg" width="1200" height="1600" alt="Training session" loading="lazy" decoding="async"><figcaption>Training session</figcaption></figure></li>
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-group-demo.jpg" width="900" height="1600" alt="Group demonstration" loading="lazy" decoding="async"><figcaption>Group demonstration</figcaption></figure></li>
+<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-team-circle.jpg" width="900" height="1600" alt="Team circle" loading="lazy" decoding="async"><figcaption>Team circle</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-instruction.jpg" width="1200" height="1600" alt="Classroom instruction" loading="lazy" decoding="async"><figcaption>Classroom instruction</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-field-kit.jpg" width="1200" height="1600" alt="Field testing kit" loading="lazy" decoding="async"><figcaption>Field testing kit</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-equipment.jpg" width="1600" height="1200" alt="Equipment practice" loading="lazy" decoding="async"><figcaption>Equipment practice</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-mentor.jpg" width="900" height="1600" alt="Mentoring on site" loading="lazy" decoding="async"><figcaption>Mentoring on site</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-review.jpg" width="1600" height="1200" alt="Laptop review in PPE" loading="lazy" decoding="async"><figcaption>Laptop review in PPE</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-session.jpg" width="1200" height="1600" alt="Training session" loading="lazy" decoding="async"><figcaption>Training session</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-group-demo.jpg" width="900" height="1600" alt="Group demonstration" loading="lazy" decoding="async"><figcaption>Group demonstration</figcaption></figure></li>
+<li aria-hidden="true"><figure class="rd-marquee__shot"><img class="rd-shots__img" src="../../../wp-content/themes/rd-child/img/site/training-awa-team-circle.jpg" width="900" height="1600" alt="Team circle" loading="lazy" decoding="async"><figcaption>Team circle</figcaption></figure></li>
 </ul>
+</div>
+</div>
 </div>
 </div>
 <div class="wp-block-group alignfull rd-section is-layout-flow wp-block-group-is-layout-flow">
@@ -300,20 +316,6 @@ ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary>Who can enrol?</summary><p class="wp-block-paragraph">Technicians, drillers, recent graduates, project teams, NGO and municipal staff, and private companies upgrading field skills. Entry levels are stated per programme in the AWA brochure.</p></details>
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary>Do you provide certificates?</summary><p class="wp-block-paragraph">Yes. Each listed programme leads to a Professional Qualification Certificate (CQP) on successful completion.</p></details>
 <details class="wp-block-details is-layout-flow wp-block-details-is-layout-flow"><summary>Where do courses run?</summary><p class="wp-block-paragraph">At Makepe, Douala (entrance Marie-Lumière, opposite the Indonesian consulate), online, or on-site for corporate programmes.</p></details>
-</div>
-</div>
-<div class="wp-block-group alignfull rd-section is-layout-flow wp-block-group-is-layout-flow">
-<div class="wp-block-group rd-container is-layout-flow wp-block-group-is-layout-flow">
-<div class="wp-block-group rd-head is-layout-flow wp-block-group-is-layout-flow">
-<p class="rd-index wp-block-paragraph">05</p>
-<p class="rd-eyebrow wp-block-paragraph">Videos</p>
-<h2 class="wp-block-heading">Meet AWA and the WASH technician path</h2>
-<p class="rd-intro wp-block-paragraph">Watch the centre presentation and the WASH technician training overview. Playback loads YouTube only after you press play.</p>
-</div>
-<div class="rd-videos">
-<article class="rd-yt"><button type="button" class="rd-yt__facade" data-yt-id="YfljuKR-FHU" data-yt-title="AWA presentation" aria-label="AWA presentation"><img class="rd-yt__thumb" src="https://i.ytimg.com/vi/YfljuKR-FHU/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="rd-yt__play" aria-hidden="true"></span><span class="rd-yt__caption">Who AWA is — vision, values and training approach</span></button></article>
-<article class="rd-yt"><button type="button" class="rd-yt__facade" data-yt-id="8bxf-gV7Hhc" data-yt-title="WASH technician training" aria-label="WASH technician training"><img class="rd-yt__thumb" src="https://i.ytimg.com/vi/8bxf-gV7Hhc/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="rd-yt__play" aria-hidden="true"></span><span class="rd-yt__caption">WASH technician programme — modules, practice and certificate</span></button></article>
-</div>
 </div>
 </div>
 <div id="contact" class="wp-block-group alignfull rd-section rd-section--mist rd-section--close is-layout-flow wp-block-group-is-layout-flow">
@@ -439,6 +441,5 @@ var kadenceConfig = {"screenReader":{"expand":"Child menu","expandOf":"Child men
 //# sourceURL=kadence-navigation-js-extra
 </script>
 <script id="kadence-navigation-js" src="../../wp-content/themes/kadence/assets/js/navigation.min.js" async></script>
-<script id="rd-yt-facade-js" src="../../wp-content/themes/rd-child/js/yt-facade.js?ver=1797198147"></script>
 </body>
 </html>
