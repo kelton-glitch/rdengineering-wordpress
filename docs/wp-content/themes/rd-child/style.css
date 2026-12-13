@@ -587,20 +587,22 @@ html[lang^="fr"] .rd-land__title {
 }
 .rd-land__sub--lead .rd-word {
 	color: var(--rd-accent);
+	opacity: 1;
 	padding: 0.08em 0.22em;
 	margin: 0 -0.08em;
 	border-radius: 0.18em;
 	cursor: default;
+	/* translate/scale (not transform) so the entrance animation is never restarted on unhover */
 	transition:
-		transform 0.22s cubic-bezier(0.22, 0.7, 0.2, 1),
+		translate 0.22s cubic-bezier(0.22, 0.7, 0.2, 1),
+		scale 0.22s cubic-bezier(0.22, 0.7, 0.2, 1),
 		box-shadow 0.22s ease,
 		background-color 0.22s ease,
 		color 0.22s ease;
 }
 .rd-land__sub--lead .rd-word:hover,
 .rd-land__sub--lead .rd-word:focus-visible {
-	/* Drop fill-mode lock so hover transform can pop. */
-	animation: none;
+	/* Do not set animation:none — that restarts rd-word-in and flashes opacity:0. */
 	color: #fff;
 	background-color: rgba(255, 184, 28, 0.28);
 	background-size: 100% 0.12em;
@@ -608,13 +610,15 @@ html[lang^="fr"] .rd-land__title {
 		0 8px 22px rgba(0, 12, 32, 0.45),
 		0 2px 0 rgba(255, 184, 28, 0.85),
 		inset 0 1px 0 rgba(255, 255, 255, 0.18);
-	transform: translateY(-0.14em) scale(1.045);
+	translate: 0 -0.14em;
+	scale: 1.045;
 	z-index: 1;
 }
 @media (prefers-reduced-motion: reduce) {
 	.rd-land__sub--lead .rd-word:hover,
 	.rd-land__sub--lead .rd-word:focus-visible {
-		transform: none;
+		translate: none;
+		scale: none;
 		box-shadow: 0 0 0 2px rgba(255, 184, 28, 0.55);
 	}
 }
