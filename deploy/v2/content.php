@@ -395,13 +395,13 @@ function rd_pages_content($lang, array $img) {
 				$x('Supply of equipment and reagents', 'Fourniture d’équipements et de réactifs'),
 				$x('On-site sampling on request', 'Prélèvement sur site sur demande'),
 			),
-			$x('Methods and status', 'Méthodes et statut'),
+			$x('Methods and skills', 'Méthodes et compétences'),
 			array(
-				$x('Sampling handling guidance (on request)', 'Consignes de prélèvement (sur demande)'),
-				$x('Accreditation (MINMIDT)', 'Accréditation (MINMIDT)') . ' — ' . $labOrder,
-				$x('Standards and methods used', 'Normes et méthodes utilisées') . ' — ' . rd_chip($tbs),
-				$x('Reporting limits per parameter', 'Limites de rapport par paramètre') . ' — ' . rd_chip($tbs),
-				$x('Turnaround times', 'Délais de rendu') . ' — ' . rd_chip($tbc),
+				$x('MINMIDT laboratory accreditation (order of 1 December 2026)', 'Agrément laboratoire MINMIDT (arrêté du 1er décembre 2026)'),
+				$x('Cameroonian drinking-water standard NC 207:2018-03', 'Norme camerounaise de l’eau potable NC 207:2018-03'),
+				$x('WHO Guidelines for drinking-water quality (4th ed., 2026 update)', 'Directives OMS pour la qualité de l’eau de boisson (4e éd., mise à jour 2026)'),
+				$x('Sampling: ISO 5667 · ISO 19458', 'Prélèvement : ISO 5667 · ISO 19458'),
+				$x('Physico-chemical and microbiological ISO methods (see register)', 'Méthodes ISO physico-chimiques et microbiologiques (voir registre)'),
 			)
 		));
 	$labPhotoStrip = '';
@@ -424,19 +424,35 @@ function rd_pages_content($lang, array $img) {
 			array($x('Heavy metals', 'Métaux lourds'), $x('Chemical', 'Chimique')),
 			array('E. coli', $x('Microbiological', 'Microbiologique')),
 		)) . $labPhotoStrip .
-		rd_p($x('Detailed methods and reporting limits for each parameter:', 'Méthodes détaillées et limites de rapport pour chaque paramètre :') . ' ' . rd_chip($tbs), 'rd-note'), true);
-	$ask = function ($subj, $label) {
-		return '<a href="mailto:rd_waterlab@rdengineeringsol.com?subject=' . $subj . '">' . $label . '</a>';
-	};
+		rd_p($x('Applicable standards and method sheets are listed below — ask for copies by email.', 'Les normes applicables et fiches méthodes sont listées ci-dessous — demandez les copies par e-mail.'), 'rd-note'), true);
 	$lab .= rd_section(
-		rd_head('03', $x('Status register', 'Registre des pièces'), $x('Accreditation, standards and methods', 'Agrément, normes et méthodes'), $x('Ask for any scan or method sheet by email.', 'Demandez tout scan ou fiche méthode par e-mail.')) .
+		rd_head('03', $x('Standards register', 'Registre des normes'), $x('Accreditation, standards and methods', 'Agrément, normes et méthodes'), $x('Ask for any scan, limit values or method sheet by email.', 'Demandez tout scan, valeurs limites ou fiche méthode par e-mail.')) .
 		rd_file(array(
-			array($x('Laboratory accreditation (MINMIDT)', 'Accréditation du laboratoire (MINMIDT)'), $labOrder, $ask('Request%3A%20accreditation', $askDocs)),
-			array($x('Standards and methods used', 'Normes et méthodes utilisées'), $tbs, $ask('Request%3A%20methods', $askDocs)),
-			array($x('Sample bottles and handling guidelines', 'Flacons et consignes de prélèvement'), $x('On request', 'Sur demande'), $ask('Request%3A%20sampling%20guidelines', $x('Ask before collecting', 'À demander avant de prélever'))),
-			array($x('Turnaround times', 'Délais de rendu'), $x('Not yet confirmed', 'Pas encore confirmés'), $ask('Request%3A%20turnaround', $x('Ask by email', 'Demander par e-mail'))),
-			array($x('Prices', 'Prix'), $tbc, $ask('Request%3A%20price', $x('Ask by email', 'Demander par e-mail'))),
-		)));
+			array(
+				$x('Laboratory accreditation (MINMIDT)', 'Agrément du laboratoire (MINMIDT)'),
+				$labOrder,
+			),
+			array(
+				$x('Cameroonian drinking-water standard', 'Norme camerounaise de l’eau potable'),
+				'NC 207:2018-03',
+			),
+			array(
+				$x('WHO Guidelines for drinking-water quality', 'Directives de l’OMS pour la qualité de l’eau de boisson'),
+				$x('4th edition, 2026 update', '4e édition, mise à jour 2026'),
+			),
+			array(
+				$x('Sampling and sample preservation', 'Prélèvement et conservation des échantillons'),
+				'ISO 5667 · ISO 19458',
+			),
+			array(
+				$x('Physico-chemical analyses', 'Analyses physico-chimiques'),
+				'ISO 10523 · 7027-1 · 7888 · 6059 · 6332 · 7890-3',
+			),
+			array(
+				$x('Microbiological analyses', 'Analyses microbiologiques'),
+				'ISO 9308-1 · ISO 7899-2',
+			),
+		), true));
 	$lab .= rd_quote_band($x('We certify only what we have verified — and every report states the applicable standard.', 'Nous ne certifions que ce que nous avons vérifié — et chaque rapport cite la norme applicable.'));
 	$lab .= rd_section(
 		rd_head('04', $x('How it works', 'Comment ça se passe'), $x('Four steps, from first message to results', 'Quatre étapes, du premier message aux résultats')) .
@@ -446,26 +462,21 @@ function rd_pages_content($lang, array $img) {
 			'<strong>' . $x('Testing begins', 'Les analyses commencent') . '</strong><span>' . $x('Visit the laboratory in Makepe, or ask for on-site sampling.', 'Venez au laboratoire à Makepe, ou demandez un prélèvement sur site.') . '</span>',
 			'<strong>' . $x('Reports are delivered', 'Remise des rapports') . '</strong><span>' . $x('You receive results compared to applicable standards, with treatment advice when needed.', 'Vous recevez des résultats comparés aux normes applicables, avec conseil de traitement si besoin.') . '</span>',
 		), 'rd-steps'), true);
-	$ytUrl = 'https://www.youtube.com/@rdengineeringsolutions';
 	$lab .= rd_section(
-		rd_head('05', $x('Submit a sample', 'Soumettre un échantillon'), $x('Before you write, have these ready', 'Avant de nous écrire, préparez ceci')) .
-		rd_ulc(array(
-			$x('Your name, organisation and a phone number.', 'Votre nom, votre organisation et un numéro de téléphone.'),
-			$x('Where the water comes from (borehole, well, tap, surface water, other).', 'D’où vient l’eau (forage, puits, robinet, eau de surface, autre).'),
-			$x('The reason for testing, and any parameters you already know you need.', 'Le motif de l’analyse et les paramètres dont vous savez déjà avoir besoin.'),
-			$x('Whether you will bring the sample or want on-site sampling.', 'Si vous apporterez l’échantillon ou souhaitez un prélèvement sur site.'),
-			$x('Any earlier reports you hold.', 'Les rapports antérieurs que vous détenez, le cas échéant.'),
-		), 'rd-check') .
-		rd_h($x('Watch how water testing works', 'Voir comment se passent les analyses'), 3) .
-		rd_html(
-			'<div class="rd-video">'
-			. '<a class="rd-video__link" href="' . esc_url($ytUrl) . '" rel="noopener noreferrer" target="_blank">'
-			. '<span class="rd-video__play" aria-hidden="true"></span>'
-			. '<span class="rd-video__label">' . esc_html($x('Open our YouTube channel', 'Ouvrir notre chaîne YouTube')) . '</span>'
-			. '<span class="rd-video__meta">youtube.com/@rdengineeringsolutions</span>'
-			. '</a></div>'
-		) .
-		rd_p($x('Prefer to write? ', 'Vous préférez écrire ? ') . $mail('rd_waterlab') . ' &middot; ' . $x('Call', 'Appeler') . ' <a href="' . $tel . '">' . $phone . '</a>. ' . $hoursShort . '.', 'rd-note'), false, '', 'water-test');
+		rd_head('05', $x('Videos', 'Vidéos'), $x('Meet AWA and the WASH technician path', 'Découvrir AWA et le parcours technicien WASH'), $x('Watch the centre presentation and the WASH technician training overview. Playback loads YouTube only after you press play.', 'Regardez la présentation du centre et l’aperçu de la formation technicien WASH. YouTube ne se charge qu’après un clic sur lecture.')) .
+		rd_yt_videos(array(
+			array(
+				'id'      => 'YfljuKR-FHU',
+				'title'   => $x('AWA presentation', 'Présentation d’AWA'),
+				'caption' => $x('Who AWA is — vision, values and training approach', 'Qui est AWA — vision, valeurs et approche pédagogique'),
+			),
+			array(
+				'id'      => '8bxf-gV7Hhc',
+				'title'   => $x('WASH technician training', 'Formation technicien WASH'),
+				'caption' => $x('WASH technician programme — modules, practice and certificate', 'Programme technicien WASH — modules, pratique et certificat'),
+			),
+		)) .
+		rd_p($x('Prefer to write about a water test? ', 'Vous préférez écrire pour une analyse d’eau ? ') . $mail('rd_waterlab') . ' &middot; ' . $x('Call', 'Appeler') . ' <a href="' . $tel . '">' . $phone . '</a>. ' . $hoursShort . '.', 'rd-note'), false, '', 'water-test');
 	$out['water-laboratory'] = $lab;
 
 	/* ---------------------------------------------------------------- TENDERS */
@@ -543,10 +554,18 @@ function rd_pages_content($lang, array $img) {
 		$trainBtns,
 		$heroMedia(isset($img['training']) ? $img['training'] : 0, $x('Training session photo to be supplied', 'Photo de session de formation à fournir'))
 	);
+	$trainGallery = rd_site_shots_marquee(array(
+		array('training-awa-instruction.jpg', $x('Classroom instruction', 'Instruction en salle')),
+		array('training-awa-field-kit.jpg', $x('Field testing kit', 'Kit de test terrain')),
+		array('training-awa-equipment.jpg', $x('Equipment practice', 'Pratique matériel')),
+		array('training-awa-mentor.jpg', $x('Mentoring on site', 'Mentorat sur site')),
+		array('training-awa-review.jpg', $x('Laptop review in PPE', 'Revue sur ordinateur en EPI')),
+		array('training-awa-session.jpg', $x('Training session', 'Session de formation')),
+		array('training-awa-group-demo.jpg', $x('Group demonstration', 'Démonstration en groupe')),
+		array('training-awa-team-circle.jpg', $x('Team circle', 'Cercle d’équipe')),
+	), $x('Training sessions', 'Sessions de formation'), $x('Pause scrolling', 'Mettre en pause'), $x('Resume scrolling', 'Reprendre le défilement'), 'rd-training-marquee');
 	$train .= rd_section(
-		rd_head('01', $x('Who this is for', 'Pour qui'), $x('People and teams who need practical skills', 'Personnes et équipes qui ont besoin de compétences pratiques'), $x('Technicians, drillers, recent graduates and project teams — plus NGO and municipal staff upgrading field skills.', 'Techniciens, foreurs, jeunes diplômés et équipes de projet — ainsi que le personnel d’ONG et de municipalités renforçant les compétences terrain.')));
-	$train .= rd_section(
-		rd_head('02', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Named courses from the Advanced WASH Africa brochure. Calendars and fees stay on request.', 'Cours nommés dans la brochure Advanced WASH Africa. Calendriers et tarifs restent sur demande.')) .
+		rd_head('01', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Named courses from the Advanced WASH Africa brochure. For technicians, graduates and project teams — calendars and fees stay on request.', 'Cours nommés dans la brochure Advanced WASH Africa. Pour techniciens, diplômés et équipes de projet — calendriers et tarifs restent sur demande.')) .
 		rd_scope_grid(
 			$x('Programmes offered', 'Programmes proposés'),
 			array(
@@ -566,9 +585,10 @@ function rd_pages_content($lang, array $img) {
 				$x('Corporate / on-site training on request', 'Formation en entreprise / sur site sur demande'),
 				$x('Course calendar and fees', 'Calendrier et tarifs') . ' — ' . rd_chip($x('On request', 'Sur demande')),
 			)
-		), true);
+		) .
+		$trainGallery, true);
 	$train .= rd_section(
-		rd_head('03', $x('Course sheets', 'Fiches de cours'), $x('Named programmes from the AWA brochure', 'Programmes nommés dans la brochure AWA'), $x('Entry levels and modules follow the brochure. Ask for the full outline of any course.', 'Niveaux d’entrée et modules suivent la brochure. Demandez le plan détaillé de tout cours.')) .
+		rd_head('02', $x('Course sheets', 'Fiches de cours'), $x('Entry levels from the AWA brochure', 'Niveaux d’entrée d’après la brochure AWA'), $x('Ask for the full outline of any course.', 'Demandez le plan détaillé de tout cours.')) .
 		rd_group(
 			rd_group(
 				rd_p('<strong>01 · ' . $x('Water Technician, Hygiene and Sanitation (WASH)', 'Technicien eau, hygiène et assainissement (WASH)') . '</strong>') .
@@ -601,27 +621,16 @@ function rd_pages_content($lang, array $img) {
 				'rd-slot'
 			),
 			'rd-slots'
-		) .
-		rd_site_shots(array(
-			array('training-awa-review.jpg', $x('Laptop review in PPE', 'Revue sur ordinateur en EPI')),
-			array('training-awa-instruction.jpg', $x('Classroom instruction', 'Instruction en salle')),
-			array('training-awa-field-kit.jpg', $x('Field testing kit', 'Kit de test terrain')),
-			array('training-awa-equipment.jpg', $x('Equipment practice', 'Pratique matériel')),
-			array('training-awa-mentor.jpg', $x('Mentoring at the desk', 'Mentorat au bureau')),
-			array('training-awa-session.jpg', $x('Training session', 'Session de formation')),
-			array('training-awa-banner.jpg', $x('AWA training room', 'Salle de formation AWA')),
-			array('training-awa-laptop-work.jpg', $x('Training workstation', 'Poste de formation')),
-			array('training-awa-desk.jpg', $x('Desk coaching', 'Accompagnement au bureau')),
-		), $x('Training sessions', 'Sessions de formation'), 'rd-shots--training'));
+		));
 	$train .= rd_section(
-		rd_head('04', $x('How to enrol', 'Comment s’inscrire'), $x('Tell us the audience and topic', 'Indiquez le public et le thème')) .
+		rd_head('03', $x('How to enrol', 'Comment s’inscrire'), $x('Tell us the audience and topic', 'Indiquez le public et le thème')) .
 		rd_ulc(array(
 			$x('Who will attend (role and number of people).', 'Qui participera (rôle et nombre de personnes).'),
 			$x('Preferred programme and whether Makepe, online or on-site.', 'Programme souhaité et modalité : Makepe, en ligne ou sur site.'),
 			$x('Preferred dates or urgency.', 'Dates souhaitées ou urgence.'),
 		), 'rd-check'), true);
 	$train .= rd_section(
-		rd_head('05', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
+		rd_head('04', $x('Common questions', 'Questions fréquentes'), $x('Quick answers', 'Réponses rapides')) .
 		rd_details($x('Who can enrol?', 'Qui peut s’inscrire ?'), $x('Technicians, drillers, recent graduates, project teams, NGO and municipal staff, and private companies upgrading field skills. Entry levels are stated per programme in the AWA brochure.', 'Techniciens, foreurs, jeunes diplômés, équipes de projet, agents d’ONG et de municipalités, et entreprises renforçant les compétences terrain. Les niveaux d’entrée sont indiqués par programme dans la brochure AWA.')) .
 		rd_details($x('Do you provide certificates?', 'Délivrez-vous des certificats ?'), $x('Yes. Each listed programme leads to a Professional Qualification Certificate (CQP) on successful completion.', 'Oui. Chaque programme listé conduit à un certificat de qualification professionnelle (CQP) après réussite.')) .
 		rd_details($x('Where do courses run?', 'Où se déroulent les formations ?'), $x('At Makepe, Douala (entrance Marie-Lumière, opposite the Indonesian consulate), online, or on-site for corporate programmes.', 'À Makepe, Douala (entrée Marie-Lumière, en face du consulat d’Indonésie), en ligne, ou sur site pour les programmes entreprise.')));

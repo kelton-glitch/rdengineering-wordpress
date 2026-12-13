@@ -83,10 +83,17 @@ function rd_stages(array $items) {
 }
 
 /** Compact status list: one single-chip row per item. rows = [[label, chipText, extraHtml]]. */
-function rd_file(array $rows) {
+/**
+ * Document / standard register rows: name, tag, optional ask-link HTML.
+ * Pass $plainTags true for long standard references (not status chips).
+ */
+function rd_file(array $rows, $plainTags = false) {
 	$l = array();
 	foreach ($rows as $r) {
-		$l[] = '<span class="rd-file__name">' . $r[0] . '</span> ' . rd_chip($r[1]) . (!empty($r[2]) ? ' <span class="rd-file__ask">' . $r[2] . '</span>' : '');
+		$tag = $plainTags
+			? '<span class="rd-file__tag">' . $r[1] . '</span>'
+			: rd_chip($r[1]);
+		$l[] = '<span class="rd-file__name">' . $r[0] . '</span> ' . $tag . (!empty($r[2]) ? ' <span class="rd-file__ask">' . $r[2] . '</span>' : '');
 	}
 	return rd_ulc($l, 'rd-file');
 }
@@ -144,6 +151,33 @@ function rd_media_slot($caption) {
 }
 
 /**
+ * Privacy-friendly YouTube facades (click-to-load). Each item: id, title, caption.
+ */
+function rd_yt_videos(array $videos) {
+	if (!$videos) {
+		return '';
+	}
+	$html = '<div class="rd-videos">';
+	foreach ($videos as $v) {
+		$id = isset($v['id']) ? $v['id'] : '';
+		$title = isset($v['title']) ? $v['title'] : '';
+		$cap = isset($v['caption']) ? $v['caption'] : $title;
+		if ($id === '') {
+			continue;
+		}
+		$thumb = 'https://i.ytimg.com/vi/' . rawurlencode($id) . '/hqdefault.jpg';
+		$html .= '<article class="rd-yt">'
+			. '<button type="button" class="rd-yt__facade" data-yt-id="' . esc_attr($id) . '" data-yt-title="' . esc_attr($title) . '" aria-label="' . esc_attr($title) . '">'
+			. '<img class="rd-yt__thumb" src="' . esc_url($thumb) . '" width="480" height="360" alt="" loading="lazy" decoding="async">'
+			. '<span class="rd-yt__play" aria-hidden="true"></span>'
+			. '<span class="rd-yt__caption">' . esc_html($cap) . '</span>'
+			. '</button></article>';
+	}
+	$html .= '</div>';
+	return rd_html($html);
+}
+
+/**
  * Theme photo strip from themes/rd-child/img/site/.
  * $shots = array of array($file, $caption).
  */
@@ -166,6 +200,44 @@ function rd_site_shots(array $shots, $aria = '', $extraClass = '') {
 	}
 	$html .= '</ul>';
 	return $n ? rd_html($html) : '';
+}
+
+/**
+ * Scrollable / marquee photo strip (same pattern as the home field gallery).
+ * $shots = array of array($file, $caption).
+ */
+function rd_site_shots_marquee(array $shots, $label, $pauseOff, $pauseOn, $id = 'rd-shots-marquee') {
+	$themeUri = trailingslashit(get_stylesheet_directory_uri()) . 'img/site/';
+	$themeDir = trailingslashit(get_stylesheet_directory()) . 'img/site/';
+	$tiles = '';
+	foreach ($shots as $shot) {
+		$file = $shot[0];
+		$cap = $shot[1];
+		$path = $themeDir . $file;
+		if (!file_exists($path)) {
+			continue;
+		}
+		list($w, $h) = @getimagesize($path) ?: array(1200, 1200);
+		$tiles .= '<li><figure class="rd-marquee__shot"><img class="rd-shots__img" src="' . esc_url($themeUri . $file) . '" width="' . (int) $w . '" height="' . (int) $h . '" alt="' . esc_attr($cap) . '" loading="lazy" decoding="async"><figcaption>' . esc_html($cap) . '</figcaption></figure></li>';
+	}
+	if ($tiles === '') {
+		return '';
+	}
+	$dup = str_replace('<li>', '<li aria-hidden="true">', $tiles);
+	$toggleId = esc_attr($id . '-pause');
+	$trackId = esc_attr($id);
+	$html = '<div class="rd-shots-marquee">'
+		. '<input type="checkbox" id="' . $toggleId . '" class="rd-marquee__toggle" aria-controls="' . $trackId . '">'
+		. '<div class="rd-shots-marquee__head">'
+		. '<p class="rd-shots-marquee__label">' . esc_html($label) . '</p>'
+		. '<label for="' . $toggleId . '" class="rd-marquee__btn">'
+		. '<span class="rd-marquee__off">' . esc_html($pauseOff) . '</span>'
+		. '<span class="rd-marquee__on">' . esc_html($pauseOn) . '</span>'
+		. '</label></div>'
+		. '<div class="rd-marquee rd-marquee--shots" id="' . $trackId . '">'
+		. '<ul class="rd-marquee__track" aria-label="' . esc_attr($label) . '">' . $tiles . $dup . '</ul>'
+		. '</div></div>';
+	return rd_html($html);
 }
 
 /** Ingerop-style two lists: services provided + technical skills / methods. */

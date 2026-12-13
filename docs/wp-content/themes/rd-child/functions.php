@@ -21,16 +21,37 @@ add_action('wp_enqueue_scripts', function () {
 	);
 
 	if (is_front_page()) {
-		$js = get_stylesheet_directory() . '/js/hero-process.js';
-		if (file_exists($js)) {
+		$hero = get_stylesheet_directory() . '/js/hero-process.js';
+		if (file_exists($hero)) {
 			wp_enqueue_script(
 				'rd-hero-process',
 				get_stylesheet_directory_uri() . '/js/hero-process.js',
 				array(),
-				filemtime($js),
+				filemtime($hero),
 				true
 			);
 		}
+		$experts = get_stylesheet_directory() . '/js/experts-carousel.js';
+		if (file_exists($experts)) {
+			wp_enqueue_script(
+				'rd-experts-carousel',
+				get_stylesheet_directory_uri() . '/js/experts-carousel.js',
+				array(),
+				filemtime($experts),
+				true
+			);
+		}
+	}
+
+	$yt = get_stylesheet_directory() . '/js/yt-facade.js';
+	if (file_exists($yt)) {
+		wp_enqueue_script(
+			'rd-yt-facade',
+			get_stylesheet_directory_uri() . '/js/yt-facade.js',
+			array(),
+			filemtime($yt),
+			true
+		);
 	}
 }, 20);
 
@@ -206,26 +227,26 @@ add_filter('kadence_entry_header_show', function ($show) {
 	return $show;
 });
 
-/** Mobile bar: call, WhatsApp, quote — icon + short label. */
+/** Mobile bar (Call / Quote) + floating WhatsApp bubble. */
 add_action('wp_footer', function () {
 	$phone    = apply_filters('rd_phone', '+237655900902');
 	$whatsapp = apply_filters('rd_whatsapp', '237655900902');
 	$quote    = apply_filters('rd_quote_url', home_url(rd_is_fr() ? '/fr/nous-contacter/' : '/contact/'));
 	$fr       = rd_is_fr();
+	$wa_label = $fr ? 'Écrire sur WhatsApp' : 'Chat on WhatsApp';
 	?>
 	<nav class="rd-mobile-bar" aria-label="<?php echo esc_attr($fr ? 'Contact rapide' : 'Quick contact'); ?>">
 		<a href="tel:<?php echo esc_attr($phone); ?>">
 			<?php echo rd_icon('phone', array('size' => 22)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<span><?php echo esc_html($fr ? 'Appeler' : 'Call'); ?></span>
 		</a>
-		<a href="https://wa.me/<?php echo esc_attr($whatsapp); ?>" rel="noopener">
-			<?php echo rd_icon('chat', array('size' => 22)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<span>WhatsApp</span>
-		</a>
 		<a href="<?php echo esc_url($quote); ?>">
 			<?php echo rd_icon('quote', array('size' => 22)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<span><?php echo esc_html($fr ? 'Devis' : 'Quote'); ?></span>
 		</a>
 	</nav>
+	<a class="rd-wa-fab" href="https://wa.me/<?php echo esc_attr($whatsapp); ?>" rel="noopener noreferrer" target="_blank" aria-label="<?php echo esc_attr($wa_label); ?>">
+		<?php echo rd_icon('whatsapp', array('size' => 28, 'class' => 'rd-ico rd-wa-fab__ico')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	</a>
 	<?php
 });
