@@ -745,13 +745,21 @@ html[lang^="fr"] .rd-land__title {
 	font-size: 0.9rem; color: var(--rd-energy);
 }
 .rd-values span { opacity: 0.9; font-size: 0.92rem; line-height: 1.45; }
-.rd-band__statements { display: grid; gap: 0.85rem; margin: 0 0 1.35rem; max-width: 42rem; }
-.rd-band__mission { margin: 0; opacity: 0.92; line-height: 1.65; }
+.rd-band__statements { display: grid; gap: 1.35rem; margin: 0 0 1.75rem; max-width: 44rem; }
+.rd-band__mission {
+	margin: 0;
+	opacity: 0.96;
+	line-height: 1.65;
+	font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+}
 .rd-band__mission strong {
+	display: block;
+	margin-bottom: 0.35rem;
 	font-family: var(--rd-head);
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
 	font-weight: 400;
+	font-size: 0.95rem;
 	color: var(--rd-energy);
 }
 .rd-experts { margin: 0 0 2.25rem; }
