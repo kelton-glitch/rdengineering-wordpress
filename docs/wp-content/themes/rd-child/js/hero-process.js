@@ -1,2 +1,84 @@
 /* Hero process crossfade + caption. Front page only. */
-(function(){var r=document.querySelector("[data-rd-hero-process]");if(!r||r.hasAttribute("data-rd-hero-static")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=r.querySelectorAll(".rd-land__slide"),c=r.querySelector("[data-rd-hero-cap]"),d=r.querySelectorAll("[data-rd-hero-dot]");if(s.length<2)return;var i=0,t;function go(n){s[i].classList.remove("is-active");if(d[i]){d[i].classList.remove("is-active");d[i].setAttribute("aria-current","false")}i=n;s[i].classList.add("is-active");if(d[i]){d[i].classList.add("is-active");d[i].setAttribute("aria-current","true")}if(c){c.classList.add("is-swap");setTimeout(function(){c.textContent=s[i].getAttribute("data-cap")||"";c.classList.remove("is-swap")},220)}}function start(){clearInterval(t);t=setInterval(function(){go((i+1)%s.length)},4800)}for(var k=0;k<d.length;k++)(function(n){d[n].addEventListener("click",function(){go(n);start()})})(k);document.addEventListener("visibilitychange",function(){document.hidden?clearInterval(t):start()});start()})();
+(function () {
+	var r = document.querySelector('[data-rd-hero-process]');
+	if (r && !r.hasAttribute('data-rd-hero-static') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		var s = r.querySelectorAll('.rd-land__slide');
+		var c = r.querySelector('[data-rd-hero-cap]');
+		var d = r.querySelectorAll('[data-rd-hero-dot]');
+		if (s.length >= 2) {
+			var i = 0;
+			var t;
+			function go(n) {
+				s[i].classList.remove('is-active');
+				if (d[i]) {
+					d[i].classList.remove('is-active');
+					d[i].setAttribute('aria-current', 'false');
+				}
+				i = n;
+				s[i].classList.add('is-active');
+				if (d[i]) {
+					d[i].classList.add('is-active');
+					d[i].setAttribute('aria-current', 'true');
+				}
+				if (c) {
+					c.classList.add('is-swap');
+					setTimeout(function () {
+						c.textContent = s[i].getAttribute('data-cap') || '';
+						c.classList.remove('is-swap');
+					}, 220);
+				}
+			}
+			function start() {
+				clearInterval(t);
+				t = setInterval(function () {
+					go((i + 1) % s.length);
+				}, 4800);
+			}
+			for (var k = 0; k < d.length; k++) {
+				(function (n) {
+					d[n].addEventListener('click', function () {
+						go(n);
+						start();
+					});
+				})(k);
+			}
+			document.addEventListener('visibilitychange', function () {
+				document.hidden ? clearInterval(t) : start();
+			});
+			start();
+		}
+	}
+
+	/* Hero yellow-underline marks: tap/click toggle for touch; Esc / outside closes. */
+	var marks = document.querySelectorAll('.rd-land__tagline .rd-mark--tip');
+	if (!marks.length) return;
+
+	function closeAll(except) {
+		for (var m = 0; m < marks.length; m++) {
+			if (marks[m] !== except) {
+				marks[m].classList.remove('is-open');
+				marks[m].setAttribute('aria-expanded', 'false');
+			}
+		}
+	}
+
+	for (var n = 0; n < marks.length; n++) {
+		marks[n].addEventListener('click', function (e) {
+			e.preventDefault();
+			var open = this.classList.contains('is-open');
+			closeAll(this);
+			this.classList.toggle('is-open', !open);
+			this.setAttribute('aria-expanded', !open ? 'true' : 'false');
+		});
+	}
+
+	document.addEventListener('click', function (e) {
+		if (!e.target.closest || !e.target.closest('.rd-land__tagline .rd-mark--tip')) {
+			closeAll(null);
+		}
+	});
+
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') closeAll(null);
+	});
+})();
