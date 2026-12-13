@@ -161,7 +161,6 @@ $site_img = function ($file, $alt, $class = '') use ($site_dir, $site_uri) {
 };
 
 // Stage portraits: prefer loaded site photos that read clearly at hero size.
-// Guylain uses the branded field shot (terrain-equipe-rd) — same person, works-supervision story.
 $experts = array(
 	array(
 		'file'  => 'christian-ngang-stage.jpg',
@@ -180,12 +179,12 @@ $experts = array(
 		'line'  => $t('Project leadership for WASH and humanitarian works: quality, international standards and local realities.', 'Pilotage de projets EAH et d’infrastructures humanitaires : qualité des ouvrages, normes internationales et adaptation aux réalités locales.'),
 	),
 	array(
-		'file'  => 'guylain-ntumba-field.jpg',
-		'focus' => '48% 20%',
-		'name'  => 'Guylain Ntumba Paswanzambi',
-		'chip'  => $t('Hydraulics · Works', 'Hydraulique · Travaux'),
-		'role'  => $t('Civil engineer · Hydraulics and works supervision', 'Ingénieur BTP · Hydraulique et supervision des travaux'),
-		'line'  => $t('Design, sizing and bills of quantities for WASH works, then on-site construction supervision.', 'Conception, dimensionnement et devis des ouvrages EAH, puis supervision de leur construction sur le terrain.'),
+		'file'  => 'ivan-yamdjeu-stage.jpg',
+		'focus' => '50% 18%',
+		'name'  => 'Ivan V. Yamdjeu T.',
+		'chip'  => $t('WASH · Water quality', 'EAH · Qualité de l’eau'),
+		'role'  => $t('WASH Technical Lead · Water quality & treatment specialist · Industrial chemistry engineer', 'Lead technique WASH · Spécialiste qualité et traitement de l’eau · Ingénieur chimie industrielle'),
+		'line'  => $t('Expertise in water-quality analysis, borehole diagnostics, treatment-system design and optimisation, environmental monitoring and WASH project support — reliable, durable solutions for drinking-water access in Africa.', 'Expertise en analyse de la qualité de l’eau, diagnostic des forages, conception et optimisation des systèmes de traitement, contrôle environnemental et accompagnement des projets WASH. Engagement pour des solutions fiables, durables et adaptées aux enjeux d’accès à l’eau potable en Afrique.'),
 	),
 	array(
 		'file'  => 'pamelo-malengera-stage.jpg',
