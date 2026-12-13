@@ -1921,6 +1921,91 @@ ul.rd-scope__list {
 	transform: scale(1.06);
 }
 
+/* Training page: click-to-load YouTube (no cookies until play) */
+.rd-videos {
+	display: grid;
+	gap: 1.25rem;
+	margin: 0.35rem 0 0;
+}
+@media (min-width: 800px) {
+	.rd-videos { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
+.rd-yt {
+	margin: 0;
+	background: var(--rd-primary-dark);
+	aspect-ratio: 16 / 9;
+	position: relative;
+	overflow: hidden;
+}
+.rd-yt__facade {
+	appearance: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	cursor: pointer;
+	position: relative;
+	background: var(--rd-primary-dark);
+	color: #fff;
+	text-align: left;
+}
+.rd-yt__thumb {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	opacity: 0.88;
+}
+.rd-yt__play {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 3.35rem;
+	height: 3.35rem;
+	margin: -1.675rem 0 0 -1.675rem;
+	border-radius: 50%;
+	background: #e11d2e;
+	box-shadow: 0 0 0 0.5rem rgba(225, 29, 46, 0.22);
+	pointer-events: none;
+}
+.rd-yt__play::after {
+	content: "";
+	position: absolute;
+	left: 1.25rem;
+	top: 0.98rem;
+	border-style: solid;
+	border-width: 0.7rem 0 0.7rem 1.15rem;
+	border-color: transparent transparent transparent #fff;
+}
+.rd-yt__caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 1.75rem 1rem 0.85rem;
+	font-size: 0.92rem;
+	line-height: 1.4;
+	background: linear-gradient(transparent, rgba(6, 27, 58, 0.92));
+}
+.rd-yt__facade:hover .rd-yt__play,
+.rd-yt__facade:focus-visible .rd-yt__play {
+	transform: scale(1.06);
+}
+.rd-yt__facade:focus-visible {
+	outline: 3px solid var(--rd-energy);
+	outline-offset: -3px;
+}
+.rd-yt__frame {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+.rd-yt.is-playing .rd-yt__facade { display: none; }
+
 /* Honeypot for FormSubmit — keep off-screen for humans */
 .rd-honey {
 	position: absolute !important;

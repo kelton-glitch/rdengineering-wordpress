@@ -42,6 +42,17 @@ add_action('wp_enqueue_scripts', function () {
 			);
 		}
 	}
+
+	$yt = get_stylesheet_directory() . '/js/yt-facade.js';
+	if (file_exists($yt)) {
+		wp_enqueue_script(
+			'rd-yt-facade',
+			get_stylesheet_directory_uri() . '/js/yt-facade.js',
+			array(),
+			filemtime($yt),
+			true
+		);
+	}
 }, 20);
 
 /** Preload display + body fonts (Brand Display / Bebas Neue and Poppins 400). */

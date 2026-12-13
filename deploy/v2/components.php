@@ -144,6 +144,33 @@ function rd_media_slot($caption) {
 }
 
 /**
+ * Privacy-friendly YouTube facades (click-to-load). Each item: id, title, caption.
+ */
+function rd_yt_videos(array $videos) {
+	if (!$videos) {
+		return '';
+	}
+	$html = '<div class="rd-videos">';
+	foreach ($videos as $v) {
+		$id = isset($v['id']) ? $v['id'] : '';
+		$title = isset($v['title']) ? $v['title'] : '';
+		$cap = isset($v['caption']) ? $v['caption'] : $title;
+		if ($id === '') {
+			continue;
+		}
+		$thumb = 'https://i.ytimg.com/vi/' . rawurlencode($id) . '/hqdefault.jpg';
+		$html .= '<article class="rd-yt">'
+			. '<button type="button" class="rd-yt__facade" data-yt-id="' . esc_attr($id) . '" data-yt-title="' . esc_attr($title) . '" aria-label="' . esc_attr($title) . '">'
+			. '<img class="rd-yt__thumb" src="' . esc_url($thumb) . '" width="480" height="360" alt="" loading="lazy" decoding="async">'
+			. '<span class="rd-yt__play" aria-hidden="true"></span>'
+			. '<span class="rd-yt__caption">' . esc_html($cap) . '</span>'
+			. '</button></article>';
+	}
+	$html .= '</div>';
+	return rd_html($html);
+}
+
+/**
  * Theme photo strip from themes/rd-child/img/site/.
  * $shots = array of array($file, $caption).
  */

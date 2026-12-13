@@ -544,9 +544,7 @@ function rd_pages_content($lang, array $img) {
 		$heroMedia(isset($img['training']) ? $img['training'] : 0, $x('Training session photo to be supplied', 'Photo de session de formation à fournir'))
 	);
 	$train .= rd_section(
-		rd_head('01', $x('Who this is for', 'Pour qui'), $x('People and teams who need practical skills', 'Personnes et équipes qui ont besoin de compétences pratiques'), $x('Technicians, drillers, recent graduates and project teams — plus NGO and municipal staff upgrading field skills.', 'Techniciens, foreurs, jeunes diplômés et équipes de projet — ainsi que le personnel d’ONG et de municipalités renforçant les compétences terrain.')));
-	$train .= rd_section(
-		rd_head('02', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Named courses from the Advanced WASH Africa brochure. Calendars and fees stay on request.', 'Cours nommés dans la brochure Advanced WASH Africa. Calendriers et tarifs restent sur demande.')) .
+		rd_head('01', $x('Programmes', 'Programmes'), $x('What we offer and how we deliver', 'Ce que nous proposons et comment nous le livrons'), $x('Named courses from the Advanced WASH Africa brochure. For technicians, graduates and project teams — calendars and fees stay on request.', 'Cours nommés dans la brochure Advanced WASH Africa. Pour techniciens, diplômés et équipes de projet — calendriers et tarifs restent sur demande.')) .
 		rd_scope_grid(
 			$x('Programmes offered', 'Programmes proposés'),
 			array(
@@ -568,7 +566,21 @@ function rd_pages_content($lang, array $img) {
 			)
 		), true);
 	$train .= rd_section(
-		rd_head('03', $x('Course sheets', 'Fiches de cours'), $x('Named programmes from the AWA brochure', 'Programmes nommés dans la brochure AWA'), $x('Entry levels and modules follow the brochure. Ask for the full outline of any course.', 'Niveaux d’entrée et modules suivent la brochure. Demandez le plan détaillé de tout cours.')) .
+		rd_head('02', $x('Videos', 'Vidéos'), $x('Meet AWA and the WASH technician path', 'Découvrir AWA et le parcours technicien WASH'), $x('Watch the centre presentation and the WASH technician training overview. Playback loads YouTube only after you press play.', 'Regardez la présentation du centre et l’aperçu de la formation technicien WASH. YouTube ne se charge qu’après un clic sur lecture.')) .
+		rd_yt_videos(array(
+			array(
+				'id'      => 'YfljuKR-FHU',
+				'title'   => $x('AWA presentation', 'Présentation d’AWA'),
+				'caption' => $x('Who AWA is — vision, values and training approach', 'Qui est AWA — vision, valeurs et approche pédagogique'),
+			),
+			array(
+				'id'      => '8bxf-gV7Hhc',
+				'title'   => $x('WASH technician training', 'Formation technicien WASH'),
+				'caption' => $x('WASH technician programme — modules, practice and certificate', 'Programme technicien WASH — modules, pratique et certificat'),
+			),
+		)));
+	$train .= rd_section(
+		rd_head('03', $x('Course sheets', 'Fiches de cours'), $x('Entry levels from the AWA brochure', 'Niveaux d’entrée d’après la brochure AWA'), $x('Ask for the full outline of any course.', 'Demandez le plan détaillé de tout cours.')) .
 		rd_group(
 			rd_group(
 				rd_p('<strong>01 · ' . $x('Water Technician, Hygiene and Sanitation (WASH)', 'Technicien eau, hygiène et assainissement (WASH)') . '</strong>') .
@@ -603,15 +615,10 @@ function rd_pages_content($lang, array $img) {
 			'rd-slots'
 		) .
 		rd_site_shots(array(
-			array('training-awa-review.jpg', $x('Laptop review in PPE', 'Revue sur ordinateur en EPI')),
 			array('training-awa-instruction.jpg', $x('Classroom instruction', 'Instruction en salle')),
 			array('training-awa-field-kit.jpg', $x('Field testing kit', 'Kit de test terrain')),
 			array('training-awa-equipment.jpg', $x('Equipment practice', 'Pratique matériel')),
-			array('training-awa-mentor.jpg', $x('Mentoring at the desk', 'Mentorat au bureau')),
-			array('training-awa-session.jpg', $x('Training session', 'Session de formation')),
-			array('training-awa-banner.jpg', $x('AWA training room', 'Salle de formation AWA')),
-			array('training-awa-laptop-work.jpg', $x('Training workstation', 'Poste de formation')),
-			array('training-awa-desk.jpg', $x('Desk coaching', 'Accompagnement au bureau')),
+			array('training-awa-review.jpg', $x('Laptop review in PPE', 'Revue sur ordinateur en EPI')),
 		), $x('Training sessions', 'Sessions de formation'), 'rd-shots--training'));
 	$train .= rd_section(
 		rd_head('04', $x('How to enrol', 'Comment s’inscrire'), $x('Tell us the audience and topic', 'Indiquez le public et le thème')) .
