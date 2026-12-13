@@ -728,8 +728,11 @@ html[lang^="fr"] .rd-land__title {
 .rd-page .rd-shots--training,
 .rd-page .rd-shots--page { grid-template-columns: 1fr 1fr; }
 @media (min-width: 700px) {
-	.rd-page .rd-shots--training,
 	.rd-page .rd-shots--page { grid-template-columns: repeat(3, 1fr); }
+	.rd-page .rd-shots--training { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1100px) {
+	.rd-page .rd-shots--training { grid-template-columns: repeat(4, 1fr); }
 }
 .rd-recent { margin-top: 2.25rem; }
 .rd-recent > h3 {
